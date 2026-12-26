@@ -1,0 +1,52 @@
+{
+  "name": "bis-connect",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "packages/contracts"
+  ],
+  "engines": {
+    "node": ">=22.15.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "models": "node scripts/ai.mjs models",
+    "models:full": "node scripts/models.mjs",
+    "sources:check": "node scripts/ai.mjs sources",
+    "sources:guides": "node scripts/ai.mjs guides",
+    "reviews:due": "node --import tsx apps/api/src/manage.ts reviews",
+    "test:load": "node --import tsx scripts/load.mjs",
+    "test:recovery": "node --import tsx scripts/recovery.mjs",
+    "eval:search": "node --import tsx scripts/evaluate.mjs",
+    "changes": "node scripts/changes.mjs",
+    "preview:phase3": "npm run build -w @bis/contracts && node scripts/preview.mjs",
+    "predev": "npm run build -w @bis/contracts",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "npm run dev -w @bis/web",
+    "dev:api": "npm run dev -w @bis/api",
+    "dev:ai": "node scripts/ai.mjs serve",
+    "db:migrate": "npm run migrate -w @bis/api",
+    "db:seed": "npm run seed -w @bis/api",
+    "build": "npm run build -w @bis/contracts && npm run build -w @bis/api && npm run build -w @bis/web",
+    "lint": "eslint apps/api/src apps/web/app apps/web/components packages/contracts/src tests --max-warnings 0",
+    "typecheck": "npm run build -w @bis/contracts && npm run typecheck -w @bis/api && npm run typecheck -w @bis/web",
+    "test": "npm run build -w @bis/contracts && npm test -w @bis/api && node scripts/ai.mjs test",
+    "test:e2e": "playwright test",
+    "format": "prettier --write apps packages scripts tests *.mjs *.ts *.json --ignore-path .gitignore",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.15.0",
+    "eslint": "^9.39.2",
+    "eslint-config-next": "16.5.3",
+    "prettier": "^3.10.3",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0"
+  }
+}

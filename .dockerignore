@@ -1,0 +1,12 @@
+**/.venv
+**/.local
+**/.env*
+**/node_modules
+**/dist
+**/.next
+.git
+.github
+test-results
+playwright-report
+**/__pycache__
+**/*.log

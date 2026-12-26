@@ -1,0 +1,31 @@
+{
+  "name": "@bis/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "migrate": "tsx src/manage.ts migrate",
+    "seed": "tsx src/manage.ts seed"
+  },
+  "dependencies": {
+    "@bis/contracts": "0.1.0",
+    "@electric-sql/pglite": "0.6.4",
+    "@electric-sql/pglite-pgvector": "0.2.0",
+    "@simplewebauthn/server": "14.2.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.0",
+    "pino": "^10.1.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/pg": "^8.15.0"
+  }
+}

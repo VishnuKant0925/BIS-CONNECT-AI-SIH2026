@@ -1,0 +1,2010 @@
+[
+  {
+    "scheme": "I",
+    "row": 1,
+    "designation": "IS 12330",
+    "en": "Sulphate-resistant Portland cement",
+    "hi": "सल्फेट प्रतिरोधी पोर्टलैंड सीमेंट",
+    "aliases": "sulphate resistant cement sulfate resistance"
+  },
+  {
+    "scheme": "I",
+    "row": 2,
+    "designation": "IS 12600",
+    "en": "Low-heat Portland cement",
+    "hi": "कम ऊष्मा वाला पोर्टलैंड सीमेंट",
+    "aliases": "low heat cement"
+  },
+  {
+    "scheme": "I",
+    "row": 3,
+    "designation": "IS 1489 (Part 1)",
+    "en": "Fly ash pozzolana cement",
+    "hi": "फ्लाई ऐश वाला पोज़ोलाना सीमेंट",
+    "aliases": "ppc cement fly ash flyash raakh"
+  },
+  {
+    "scheme": "I",
+    "row": 4,
+    "designation": "IS 1489 (Part 2)",
+    "en": "Calcined clay pozzolana cement",
+    "hi": "कैल्साइंड क्ले वाला पोज़ोलाना सीमेंट",
+    "aliases": "ppc cement clay mitti"
+  },
+  {
+    "scheme": "I",
+    "row": 5,
+    "designation": "IS 269",
+    "en": "Ordinary Portland cement",
+    "hi": "साधारण पोर्टलैंड सीमेंट",
+    "aliases": "opc cement sadharan cement"
+  },
+  {
+    "scheme": "I",
+    "row": 6,
+    "designation": "IS 3466",
+    "en": "Cement for masonry",
+    "hi": "चिनाई का सीमेंट",
+    "aliases": "masonry cement chunai"
+  },
+  {
+    "scheme": "I",
+    "row": 7,
+    "designation": "IS 455",
+    "en": "Slag-based Portland cement",
+    "hi": "स्लैग वाला पोर्टलैंड सीमेंट",
+    "aliases": "psc slag cement"
+  },
+  {
+    "scheme": "I",
+    "row": 11,
+    "designation": "IS 8042",
+    "en": "White Portland cement",
+    "hi": "सफेद पोर्टलैंड सीमेंट",
+    "aliases": "safed white cement"
+  },
+  {
+    "scheme": "I",
+    "row": 24,
+    "designation": "IS 302 (Part 2/Sec 201)",
+    "en": "Immersion rod safety",
+    "hi": "पानी गर्म करने वाली रॉड की सुरक्षा",
+    "aliases": "immersion heater rod pani garam"
+  },
+  {
+    "scheme": "I",
+    "row": 25,
+    "designation": "IS 302 (Part 2/Sec 202)",
+    "en": "Electric cooking stoves",
+    "hi": "बिजली का चूल्हा",
+    "aliases": "electric stove bijli ka chulha"
+  },
+  {
+    "scheme": "I",
+    "row": 26,
+    "designation": "IS 302 (Part 2/Sec 30)",
+    "en": "Electric room heater safety",
+    "hi": "कमरे के हीटर की सुरक्षा",
+    "aliases": "room heater heating"
+  },
+  {
+    "scheme": "I",
+    "row": 27,
+    "designation": "IS 3854",
+    "en": "Household electrical switches",
+    "hi": "घरेलू बिजली स्विच",
+    "aliases": "electric switch bijli"
+  },
+  {
+    "scheme": "I",
+    "row": 29,
+    "designation": "IS 694",
+    "en": "PVC insulated cables up to 1100 V",
+    "hi": "1100 वोल्ट तक के पीवीसी तार",
+    "aliases": "pvc insulated electrical wire cable bijli taar बिजली तार"
+  },
+  {
+    "scheme": "I",
+    "row": 33,
+    "designation": "IS 14625",
+    "en": "Plastic baby feeding bottles",
+    "hi": "प्लास्टिक की दूध पिलाने की बोतल",
+    "aliases": "plastic baby feeder doodh bottle"
+  },
+  {
+    "scheme": "I",
+    "row": 34,
+    "designation": "IS 5168",
+    "en": "Glass baby feeding bottles",
+    "hi": "काँच की दूध पिलाने की बोतल",
+    "aliases": "glass baby feeder kaanch doodh bottle"
+  },
+  {
+    "scheme": "I",
+    "row": 39,
+    "designation": "IS 15627",
+    "en": "Tyres for motorised two and three wheelers",
+    "hi": "दोपहिया और तिपहिया वाहनों के टायर",
+    "aliases": "bike motorcycle scooter auto tyres tire tyre"
+  },
+  {
+    "scheme": "I",
+    "row": 40,
+    "designation": "IS 15633",
+    "en": "Passenger car tyres",
+    "hi": "कार के टायर",
+    "aliases": "car tyre tire gaadi"
+  },
+  {
+    "scheme": "I",
+    "row": 41,
+    "designation": "IS 15636",
+    "en": "Commercial vehicle tyres",
+    "hi": "व्यावसायिक वाहन के टायर",
+    "aliases": "truck bus tyre tire"
+  },
+  {
+    "scheme": "I",
+    "row": 70,
+    "designation": "IS 1786:2008",
+    "en": "High-strength reinforcing bars and wire",
+    "hi": "कंक्रीट के लिए उच्च शक्ति के सरिए और तार",
+    "aliases": "steel rebar tmt bars sariya सरिया"
+  },
+  {
+    "scheme": "I",
+    "row": 250,
+    "designation": "IS 15558",
+    "en": "Instant LPG water heater",
+    "hi": "एलपीजी से पानी गर्म करने वाला हीटर",
+    "aliases": "gas geyser lpg instant"
+  },
+  {
+    "scheme": "I",
+    "row": 251,
+    "designation": "IS 1391 (Part 1):2017",
+    "en": "Unitary room air conditioner",
+    "hi": "कमरे का यूनिटरी एसी",
+    "aliases": "window ac air conditioner"
+  },
+  {
+    "scheme": "I",
+    "row": 252,
+    "designation": "IS 1391 (Part 2):2018",
+    "en": "Split room air conditioner",
+    "hi": "स्प्लिट एसी",
+    "aliases": "split ac air conditioner"
+  },
+  {
+    "scheme": "I",
+    "row": 253,
+    "designation": "IS 8148:2018",
+    "en": "Packaged and ducted air conditioning",
+    "hi": "डक्ट और पैकेज वाला एसी",
+    "aliases": "ducted package ac air conditioner"
+  },
+  {
+    "scheme": "I",
+    "row": 256,
+    "designation": "IS 1293:2005",
+    "en": "Plugs and sockets up to 250 V and 16 A",
+    "hi": "250 वोल्ट और 16 एम्पियर तक के प्लग और सॉकेट",
+    "aliases": "electric plug socket outlet"
+  },
+  {
+    "scheme": "I",
+    "row": 258,
+    "designation": "IS 4246:2002",
+    "en": "Household LPG cooking stove",
+    "hi": "घरेलू एलपीजी गैस चूल्हा",
+    "aliases": "gas stove lpg chulha chulha gas burner गैस चूल्हे"
+  },
+  {
+    "scheme": "I",
+    "row": 260,
+    "designation": "IS 2347:2017",
+    "en": "Household pressure cooker",
+    "hi": "घरेलू प्रेशर कुकर",
+    "aliases": "pressure cooker kukar preshar cooker प्रेशर कूकर प्रेशरकुकर"
+  },
+  {
+    "scheme": "I",
+    "row": 280,
+    "designation": "IS 2553 (Part 1):2018",
+    "en": "Building safety glass",
+    "hi": "इमारतों के लिए सुरक्षा काँच",
+    "aliases": "architectural glass building safety"
+  },
+  {
+    "scheme": "I",
+    "row": 281,
+    "designation": "IS 2553 (Part 2):2019",
+    "en": "Safety glass for road vehicles",
+    "hi": "सड़क वाहनों के लिए सुरक्षा काँच",
+    "aliases": "auto windshield safety glass"
+  },
+  {
+    "scheme": "I",
+    "row": 288,
+    "designation": "IS 14490:2018",
+    "en": "Paper for photocopiers",
+    "hi": "फोटोकॉपी का कागज़",
+    "aliases": "copier paper photocopy kagaz"
+  },
+  {
+    "scheme": "I",
+    "row": 314,
+    "designation": "IS 15844 (Part 1):2023",
+    "en": "General sports shoes",
+    "hi": "सामान्य खेल के जूते",
+    "aliases": "sports shoes footwear sneakers jute joote"
+  },
+  {
+    "scheme": "I",
+    "row": 315,
+    "designation": "IS 15844 (Part 2):2023",
+    "en": "Performance sports shoes",
+    "hi": "प्रदर्शन आधारित खेल के जूते",
+    "aliases": "performance sports footwear running shoes"
+  },
+  {
+    "scheme": "I",
+    "row": 316,
+    "designation": "IS 15844 (Part 3):2024",
+    "en": "Professional sports shoes",
+    "hi": "पेशेवर खेल के जूते",
+    "aliases": "professional sports footwear shoes"
+  },
+  {
+    "scheme": "I",
+    "row": 321,
+    "designation": "IS 15298 (Part 2):2016",
+    "en": "Protective safety shoes",
+    "hi": "सुरक्षा के जूते",
+    "aliases": "ppe factory industrial safety boots shoes footwear"
+  },
+  {
+    "scheme": "I",
+    "row": 327,
+    "designation": "IS 4151:2015",
+    "en": "Helmet for motorcycle and scooter riders",
+    "hi": "मोटरसाइकिल और स्कूटर सवारों का हेलमेट",
+    "aliases": "bike rider motorcycle helmet scooter two wheeler bike ka helmet बाइक हेलमेट दोपहिया"
+  },
+  {
+    "scheme": "I",
+    "row": 328,
+    "designation": "IS 17550 (Part 1):2021",
+    "en": "Household refrigerators • general tests",
+    "hi": "घरेलू फ्रिज की सामान्य जाँच",
+    "aliases": "fridge refrigerator freezer"
+  },
+  {
+    "scheme": "I",
+    "row": 334,
+    "designation": "IS 15449 (Part 1):2004",
+    "en": "Zigzag domestic sewing machine head",
+    "hi": "घरेलू ज़िगज़ैग सिलाई मशीन का हेड",
+    "aliases": "zigzag sewing machine silai"
+  },
+  {
+    "scheme": "I",
+    "row": 376,
+    "designation": "IS 17803:2022",
+    "en": "Drinking water bottles in copper, steel or aluminium",
+    "hi": "ताँबे स्टील या एल्युमिनियम की पानी की बोतल",
+    "aliases": "metal stainless steel copper aluminium water bottle pani ki botal तांबे"
+  },
+  {
+    "scheme": "I",
+    "row": 381,
+    "designation": "IS 17790:2022",
+    "en": "Insulated household flask",
+    "hi": "घरेलू इंसुलेटेड फ्लास्क",
+    "aliases": "insulated thermos flask garam"
+  },
+  {
+    "scheme": "I",
+    "row": 382,
+    "designation": "IS 17526:2021",
+    "en": "Steel vacuum bottle or flask",
+    "hi": "स्टील की वैक्यूम बोतल या फ्लास्क",
+    "aliases": "vacuum thermos stainless bottle"
+  },
+  {
+    "scheme": "I",
+    "row": 412,
+    "designation": "IS 15683:2018",
+    "en": "Portable fire extinguisher",
+    "hi": "हाथ में ले जाने वाला अग्निशामक",
+    "aliases": "portable fire extinguisher aag bujhane"
+  },
+  {
+    "scheme": "I",
+    "row": 413,
+    "designation": "IS 16018:2012",
+    "en": "Fire extinguisher on wheels",
+    "hi": "पहियों वाला अग्निशामक",
+    "aliases": "wheeled trolley fire extinguisher"
+  },
+  {
+    "scheme": "I",
+    "row": 414,
+    "designation": "IS 374:2019",
+    "en": "Electric ceiling fan",
+    "hi": "बिजली का छत वाला पंखा",
+    "aliases": "ceiling fan chhat pankha छत पंखे पंखा"
+  },
+  {
+    "scheme": "I",
+    "row": 428,
+    "designation": "IS 303:1989",
+    "en": "General use plywood",
+    "hi": "सामान्य उपयोग की प्लाईवुड",
+    "aliases": "general plywood ply"
+  },
+  {
+    "scheme": "I",
+    "row": 430,
+    "designation": "IS 710:2010",
+    "en": "Marine grade plywood",
+    "hi": "मरीन प्लाईवुड",
+    "aliases": "marine ply plywood"
+  },
+  {
+    "scheme": "I",
+    "row": 431,
+    "designation": "IS 5509:2021",
+    "en": "Fire-retardant plywood",
+    "hi": "आग रोधी प्लाईवुड",
+    "aliases": "fire retardant plywood"
+  },
+  {
+    "scheme": "I",
+    "row": 461,
+    "designation": "IS 5405:2019",
+    "en": "Menstrual pads",
+    "hi": "सैनिटरी पैड",
+    "aliases": "sanitary napkins sanitary pads menstrual hygiene नैपकिन"
+  },
+  {
+    "scheme": "I",
+    "row": 510,
+    "designation": "IS 17681:2022",
+    "en": "Water dispenser for bottles",
+    "hi": "बोतल वाला वाटर डिस्पेंसर",
+    "aliases": "bottled water dispenser"
+  },
+  {
+    "scheme": "I",
+    "row": 511,
+    "designation": "IS 2745:1983",
+    "en": "Non-metal fire service and civil defence helmets",
+    "hi": "दमकल और नागरिक सुरक्षा के गैर धातु हेलमेट",
+    "aliases": "firefighter fireman helmet"
+  },
+  {
+    "scheme": "I",
+    "row": 512,
+    "designation": "IS 2925:1984",
+    "en": "Industrial safety helmet",
+    "hi": "औद्योगिक सुरक्षा हेलमेट",
+    "aliases": "construction factory hard hat industrial safety helmet site majdoor मजदूर कारखाना"
+  },
+  {
+    "scheme": "I",
+    "row": 563,
+    "designation": "IS 302 (Part 2/Sec 80):2017",
+    "en": "Appliance safety for electric fans",
+    "hi": "पंखों की विद्युत सुरक्षा",
+    "aliases": "electric fans fan safety pankha पंखा"
+  },
+  {
+    "scheme": "I",
+    "row": 565,
+    "designation": "IS 302 (Part 2/Sec 7):2010",
+    "en": "Household washing machine safety",
+    "hi": "घरेलू वॉशिंग मशीन की सुरक्षा",
+    "aliases": "washing machine kapde dhone"
+  },
+  {
+    "scheme": "I",
+    "row": 586,
+    "designation": "IS 368:2014",
+    "en": "Electric water-heating rods",
+    "hi": "पानी गरम करने की बिजली की रॉड",
+    "aliases": "immersion heater rod"
+  },
+  {
+    "scheme": "I",
+    "row": 587,
+    "designation": "IS 2082:2018",
+    "en": "Electric storage water heater",
+    "hi": "टंकी वाला इलेक्ट्रिक गीजर",
+    "aliases": "electric storage water heater geyser"
+  },
+  {
+    "scheme": "I",
+    "row": 634,
+    "designation": "IS 17631:2022",
+    "en": "Workplace chairs",
+    "hi": "काम की कुर्सियाँ",
+    "aliases": "office chair kursi कुर्सी"
+  },
+  {
+    "scheme": "I",
+    "row": 635,
+    "designation": "IS 17632:2022",
+    "en": "Everyday chairs and stools",
+    "hi": "सामान्य कुर्सियाँ और स्टूल",
+    "aliases": "general chair stool kursi कुर्सी"
+  },
+  {
+    "scheme": "I",
+    "row": 636,
+    "designation": "IS 17633:2022",
+    "en": "Desks and tables",
+    "hi": "मेज और डेस्क",
+    "aliases": "study table desk mez"
+  },
+  {
+    "scheme": "I",
+    "row": 638,
+    "designation": "IS 17635:2022",
+    "en": "Beds for sleeping",
+    "hi": "सोने के लिए पलंग",
+    "aliases": "bed palang"
+  },
+  {
+    "scheme": "I",
+    "row": 639,
+    "designation": "IS 17636:2022",
+    "en": "Bunk-style beds",
+    "hi": "दो मंज़िला पलंग",
+    "aliases": "bunk bed"
+  },
+  {
+    "scheme": "II",
+    "row": 1,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Video gaming equipment",
+    "hi": "वीडियो गेम उपकरण",
+    "aliases": "video game console gaming"
+  },
+  {
+    "scheme": "II",
+    "row": 2,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Laptops, notebooks and tablets",
+    "hi": "लैपटॉप नोटबुक और टैबलेट",
+    "aliases": "laptop notebook tablet computer"
+  },
+  {
+    "scheme": "II",
+    "row": 7,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Printers and plotting devices",
+    "hi": "प्रिंटर और प्लॉटर",
+    "aliases": "printer plotter"
+  },
+  {
+    "scheme": "II",
+    "row": 9,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Cordless keyboards",
+    "hi": "वायरलेस कीबोर्ड",
+    "aliases": "wireless keyboard"
+  },
+  {
+    "scheme": "II",
+    "row": 14,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "TV set-top receivers",
+    "hi": "टीवी सेट टॉप बॉक्स",
+    "aliases": "set top box stb"
+  },
+  {
+    "scheme": "II",
+    "row": 16,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "IT device power adapters",
+    "hi": "आईटी उपकरणों के पावर अडैप्टर",
+    "aliases": "power adaptor adapter charger computer"
+  },
+  {
+    "scheme": "II",
+    "row": 18,
+    "designation": "IS 16242 (Part 1)",
+    "en": "UPS and inverters up to 5 kVA",
+    "hi": "5 केवीए तक के यूपीएस और इन्वर्टर",
+    "aliases": "ups inverter backup"
+  },
+  {
+    "scheme": "II",
+    "row": 20,
+    "designation": "IS 16046",
+    "en": "Portable sealed secondary batteries with non-acid electrolyte",
+    "hi": "पोर्टेबल सीलबंद गैर अम्लीय रिचार्जेबल बैटरियाँ",
+    "aliases": "rechargeable lithium ion battery cells batteries बैटरी"
+  },
+  {
+    "scheme": "II",
+    "row": 21,
+    "designation": "IS 16102 (Part 1)",
+    "en": "Self-ballasted general lighting LED lamps",
+    "hi": "सामान्य रोशनी के सेल्फ बैलास्टेड एलईडी लैंप",
+    "aliases": "led bulb light lamp बल्ब"
+  },
+  {
+    "scheme": "II",
+    "row": 23,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Mobile phone equipment safety",
+    "hi": "मोबाइल फोन की उपकरण सुरक्षा",
+    "aliases": "mobile phone smartphone cellphone handset मोबाइल फ़ोन स्मार्टफोन"
+  },
+  {
+    "scheme": "II",
+    "row": 25,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Retail point-of-sale terminals",
+    "hi": "बिक्री के पीओएस टर्मिनल",
+    "aliases": "pos terminal card machine"
+  },
+  {
+    "scheme": "II",
+    "row": 31,
+    "designation": "IS 16333 (Part 3)",
+    "en": "Indian language support on mobile phones",
+    "hi": "मोबाइल फोन में भारतीय भाषा समर्थन",
+    "aliases": "mobile phone smartphone languages handset bhasha भाषा"
+  },
+  {
+    "scheme": "II",
+    "row": 33,
+    "designation": "IS 10322 (Part 5/Sec 3):2012",
+    "en": "Street and road LED lights",
+    "hi": "सड़क के एलईडी लैंप",
+    "aliases": "led street light road"
+  },
+  {
+    "scheme": "II",
+    "row": 34,
+    "designation": "IS 10322 (Part 5/Sec 5):2013",
+    "en": "LED floodlighting",
+    "hi": "एलईडी फ्लड लाइट",
+    "aliases": "led flood light"
+  },
+  {
+    "scheme": "II",
+    "row": 37,
+    "designation": "IS 10322 (Part 5/Sec 8):2013",
+    "en": "Emergency LED lighting",
+    "hi": "आपातकालीन एलईडी लाइट",
+    "aliases": "emergency led light"
+  },
+  {
+    "scheme": "II",
+    "row": 41,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "CCTV cameras and recording units",
+    "hi": "सीसीटीवी कैमरे और रिकॉर्डर",
+    "aliases": "cctv security camera recorder"
+  },
+  {
+    "scheme": "II",
+    "row": 44,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Wrist-worn smart watches",
+    "hi": "स्मार्ट घड़ी",
+    "aliases": "smartwatch smart watch स्मार्टवॉच"
+  },
+  {
+    "scheme": "II",
+    "row": 48,
+    "designation": "IS 302 (Part 2/Sec 6):2009",
+    "en": "Induction cooking stove",
+    "hi": "इंडक्शन चूल्हा",
+    "aliases": "induction cooktop stove chulha"
+  },
+  {
+    "scheme": "II",
+    "row": 50,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "External USB hard drives",
+    "hi": "बाहरी यूएसबी हार्ड डिस्क",
+    "aliases": "usb external hdd hard drive"
+  },
+  {
+    "scheme": "II",
+    "row": 51,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Wireless headsets and earphones",
+    "hi": "वायरलेस हेडफोन और ईयरफोन",
+    "aliases": "bluetooth earbuds tws headphone earphones wireless headphones"
+  },
+  {
+    "scheme": "II",
+    "row": 56,
+    "designation": "IS 302 (Part 2/Sec 15):2009",
+    "en": "Electric rice cooker",
+    "hi": "बिजली का राइस कुकर",
+    "aliases": "rice cooker chawal चावल"
+  },
+  {
+    "scheme": "II",
+    "row": 57,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Cordless microphones",
+    "hi": "वायरलेस माइक्रोफोन",
+    "aliases": "wireless mic microphone"
+  },
+  {
+    "scheme": "II",
+    "row": 58,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Digital still cameras",
+    "hi": "डिजिटल कैमरा",
+    "aliases": "digital camera"
+  },
+  {
+    "scheme": "II",
+    "row": 60,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Finished webcams",
+    "hi": "वेब कैमरा",
+    "aliases": "webcam"
+  },
+  {
+    "scheme": "II",
+    "row": 61,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Smart speaker units",
+    "hi": "स्मार्ट स्पीकर",
+    "aliases": "smart speakers"
+  },
+  {
+    "scheme": "II",
+    "row": 63,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Bluetooth audio speakers",
+    "hi": "ब्लूटूथ स्पीकर",
+    "aliases": "bluetooth speaker"
+  },
+  {
+    "scheme": "II",
+    "row": 64,
+    "designation": "IS 18112:2022",
+    "en": "Television receivers",
+    "hi": "टेलीविज़न सेट",
+    "aliases": "television tv टीवी"
+  },
+  {
+    "scheme": "II",
+    "row": 66,
+    "designation": "IS 19348:2025",
+    "en": "Glass screen protectors for smartphones",
+    "hi": "स्मार्टफोन की स्क्रीन का सुरक्षा काँच",
+    "aliases": "tempered glass screen protector mobile phone"
+  },
+  {
+    "scheme": "I",
+    "row": 8,
+    "designation": "IS 6452",
+    "en": "Structural cement with high alumina",
+    "hi": "उच्च एलुमिना वाला संरचनात्मक सीमेंट",
+    "aliases": "alumina structure"
+  },
+  {
+    "scheme": "I",
+    "row": 9,
+    "designation": "IS 6909",
+    "en": "Highly sulphated cement",
+    "hi": "अति सल्फेट युक्त सीमेंट",
+    "aliases": "supersulphated"
+  },
+  {
+    "scheme": "I",
+    "row": 10,
+    "designation": "IS 8041",
+    "en": "Fast-hardening Portland cement",
+    "hi": "जल्दी सख्त होने वाला पोर्टलैंड सीमेंट",
+    "aliases": "rapid hardening jaldi"
+  },
+  {
+    "scheme": "I",
+    "row": 12,
+    "designation": "IS 8043",
+    "en": "Water-repellent Portland cement",
+    "hi": "जल विकर्षी पोर्टलैंड सीमेंट",
+    "aliases": "hydrophobic"
+  },
+  {
+    "scheme": "I",
+    "row": 13,
+    "designation": "IS 8229",
+    "en": "Cement for oil wells",
+    "hi": "तेल के कुओं का सीमेंट",
+    "aliases": "oilwell"
+  },
+  {
+    "scheme": "I",
+    "row": 14,
+    "designation": "IS 16415:2015",
+    "en": "Composite cement blends",
+    "hi": "मिश्रित सीमेंट",
+    "aliases": "composite blend"
+  },
+  {
+    "scheme": "I",
+    "row": 15,
+    "designation": "IS 16993:2018",
+    "en": "Microfine OPC",
+    "hi": "सूक्ष्म साधारण पोर्टलैंड सीमेंट",
+    "aliases": "microfine portland cement"
+  },
+  {
+    "scheme": "I",
+    "row": 16,
+    "designation": "IS 15895:2018",
+    "en": "Refractory cement with high alumina",
+    "hi": "उच्च एलुमिना अग्निसह सीमेंट",
+    "aliases": "heat refractory"
+  },
+  {
+    "scheme": "I",
+    "row": 17,
+    "designation": "IS 12640 (Part 1)",
+    "en": "Residual current breaker without built-in overcurrent protection",
+    "hi": "अतिधारा सुरक्षा रहित अवशिष्ट धारा ब्रेकर",
+    "aliases": "rccb circuit breaker earth leakage"
+  },
+  {
+    "scheme": "I",
+    "row": 18,
+    "designation": "IS 12640 (Part 2)",
+    "en": "Residual current breaker with overcurrent protection",
+    "hi": "अतिधारा सुरक्षा सहित अवशिष्ट धारा ब्रेकर",
+    "aliases": "rcbo circuit breaker integrated"
+  },
+  {
+    "scheme": "I",
+    "row": 19,
+    "designation": "IS 13010",
+    "en": "AC electricity meter classes 0.5, 1 and 2",
+    "hi": "एसी बिजली मीटर श्रेणी 0.5, 1 और 2",
+    "aliases": "energy watt hour kwh bijli meter"
+  },
+  {
+    "scheme": "I",
+    "row": 20,
+    "designation": "IS 13779",
+    "en": "Static AC energy meter classes 1 and 2",
+    "hi": "स्थिर एसी ऊर्जा मीटर श्रेणी 1 और 2",
+    "aliases": "digital electricity meter kwh"
+  },
+  {
+    "scheme": "I",
+    "row": 21,
+    "designation": "IS 14697",
+    "en": "Transformer-fed static AC energy meters",
+    "hi": "ट्रांसफॉर्मर चालित स्थिर ऊर्जा मीटर",
+    "aliases": "electricity watt var meter"
+  },
+  {
+    "scheme": "I",
+    "row": 23,
+    "designation": "IS 302 (Part 2/Sec 3)",
+    "en": "Safety of electric clothes irons",
+    "hi": "कपड़े प्रेस करने की इलेक्ट्रिक इस्त्री",
+    "aliases": "iron press kapde istri कपड़े की प्रेस"
+  },
+  {
+    "scheme": "I",
+    "row": 28,
+    "designation": "IS 418",
+    "en": "Tungsten lighting bulbs up to 100 W",
+    "hi": "100 वाट तक के टंगस्टन बल्ब",
+    "aliases": "incandescent filament bulb"
+  },
+  {
+    "scheme": "I",
+    "row": 31,
+    "designation": "IS 9968 (Part 1)",
+    "en": "Elastomer insulated cables up to 1100 V",
+    "hi": "1100 वोल्ट तक इलास्टोमर केबल",
+    "aliases": "rubber cable wire"
+  },
+  {
+    "scheme": "I",
+    "row": 32,
+    "designation": "IS 8144",
+    "en": "Dry batteries for everyday use",
+    "hi": "सामान्य उपयोग की सूखी बैटरियाँ",
+    "aliases": "dry cell battery torch"
+  },
+  {
+    "scheme": "I",
+    "row": 38,
+    "designation": "IS 13098",
+    "en": "Tubes for pneumatic vehicle tyres",
+    "hi": "वाहन के टायर की ट्यूब",
+    "aliases": "automotive inner tube tyre"
+  },
+  {
+    "scheme": "I",
+    "row": 42,
+    "designation": "IS 14899",
+    "en": "Automotive LPG tanks",
+    "hi": "वाहनों के लिए एलपीजी टैंक",
+    "aliases": "car autogas vehicle container"
+  },
+  {
+    "scheme": "I",
+    "row": 45,
+    "designation": "IS 3196 (Part 1)",
+    "en": "Welded steel LPG cylinders above 5 L water capacity",
+    "hi": "5 लीटर से अधिक जल क्षमता वाले वेल्डेड एलपीजी सिलेंडर",
+    "aliases": "gas cylinder rasoi steel lpg सिलिंडर"
+  },
+  {
+    "scheme": "I",
+    "row": 46,
+    "designation": "IS 3196 (Part 2)",
+    "en": "Welded steel cylinders above 5 L for liquefiable gases other than LPG",
+    "hi": "एलपीजी के अलावा अन्य द्रवणीय गैसों के सिलेंडर",
+    "aliases": "non lpg cylinder"
+  },
+  {
+    "scheme": "I",
+    "row": 55,
+    "designation": "IS 8776",
+    "en": "Valve fittings for LPG cylinders up to 5 L water capacity",
+    "hi": "5 लीटर तक के एलपीजी सिलेंडर के वाल्व",
+    "aliases": "lpg valve fitting"
+  },
+  {
+    "scheme": "I",
+    "row": 56,
+    "designation": "IS 9798",
+    "en": "Low pressure LPG regulators",
+    "hi": "कम दबाव के एलपीजी रेगुलेटर",
+    "aliases": "gas regulator rasoi गैस रेगुलेटर"
+  },
+  {
+    "scheme": "I",
+    "row": 57,
+    "designation": "IS 3055 (Part 1)",
+    "en": "Solid-stem clinical thermometer",
+    "hi": "ठोस डंडी वाला चिकित्सीय थर्मामीटर",
+    "aliases": "body temperature fever thermometer"
+  },
+  {
+    "scheme": "I",
+    "row": 58,
+    "designation": "IS 3055 (Part 2)",
+    "en": "Clinical thermometer with enclosed scale",
+    "hi": "बंद पैमाने वाला चिकित्सीय थर्मामीटर",
+    "aliases": "thermometer scale"
+  },
+  {
+    "scheme": "I",
+    "row": 59,
+    "designation": "IS 7620 (Part 1)",
+    "en": "Medical X-ray diagnostic equipment",
+    "hi": "चिकित्सीय एक्स रे उपकरण",
+    "aliases": "xray machine"
+  },
+  {
+    "scheme": "I",
+    "row": 62,
+    "designation": "IS 6003:2010",
+    "en": "Indented wire for prestressed concrete",
+    "hi": "पूर्व प्रतिबलित कंक्रीट के लिए खाँचेदार तार",
+    "aliases": "concrete wire"
+  },
+  {
+    "scheme": "I",
+    "row": 63,
+    "designation": "IS 6006:2014",
+    "en": "Stress-relieved uncoated concrete strand",
+    "hi": "कंक्रीट के लिए बिना कोटिंग का स्ट्रैंड",
+    "aliases": "prestressed concrete strand"
+  },
+  {
+    "scheme": "I",
+    "row": 64,
+    "designation": "IS 13620:1993",
+    "en": "Rebar with fusion-bonded epoxy coating",
+    "hi": "एपॉक्सी परत वाला सरिया",
+    "aliases": "rebar epoxy tmt coated steel sariya"
+  },
+  {
+    "scheme": "I",
+    "row": 255,
+    "designation": "IS 10617:2018",
+    "en": "Sealed hermetic compressor",
+    "hi": "हर्मेटिक कंप्रेसर",
+    "aliases": "compressor"
+  },
+  {
+    "scheme": "I",
+    "row": 257,
+    "designation": "IS 15884:2010",
+    "en": "Prepaid direct-connected static AC meter",
+    "hi": "प्रीपेड बिजली मीटर",
+    "aliases": "prepayment electricity energy meter"
+  },
+  {
+    "scheme": "I",
+    "row": 259,
+    "designation": "IS 14900:2018",
+    "en": "Clear glass made by the float process",
+    "hi": "पारदर्शी फ्लोट ग्लास",
+    "aliases": "float glass शीशा"
+  },
+  {
+    "scheme": "I",
+    "row": 261,
+    "designation": "IS 1554 (Part 1):1988",
+    "en": "Heavy duty PVC cable up to 1100 V",
+    "hi": "1100 वोल्ट तक भारी उपयोग का पीवीसी केबल",
+    "aliases": "pvc heavy duty"
+  },
+  {
+    "scheme": "I",
+    "row": 262,
+    "designation": "IS 1554 (Part 2):1988",
+    "en": "Heavy duty PVC cable from 3.3 to 11 kV",
+    "hi": "3.3 से 11 केवी का हेवी ड्यूटी पीवीसी केबल",
+    "aliases": "pvc heavy duty high voltage"
+  },
+  {
+    "scheme": "I",
+    "row": 263,
+    "designation": "IS 7098 (Part 1):1988",
+    "en": "PVC sheathed XLPE cables up to 1100 V",
+    "hi": "1100 वोल्ट तक एक्सएलपीई केबल",
+    "aliases": "xlpe insulated cable"
+  },
+  {
+    "scheme": "I",
+    "row": 264,
+    "designation": "IS 7098 (Part 2):2011",
+    "en": "XLPE insulated cable from 3.3 to 33 kV",
+    "hi": "3.3 से 33 केवी एक्सएलपीई केबल",
+    "aliases": "xlpe power cable"
+  },
+  {
+    "scheme": "I",
+    "row": 265,
+    "designation": "IS 7098 (Part 3):1993",
+    "en": "XLPE insulated cable from 66 to 220 kV",
+    "hi": "66 से 220 केवी एक्सएलपीई केबल",
+    "aliases": "xlpe transmission cable"
+  },
+  {
+    "scheme": "I",
+    "row": 266,
+    "designation": "IS 14255:1995",
+    "en": "Bundled aerial cables up to 1100 V",
+    "hi": "1100 वोल्ट तक के हवाई बंडल तार",
+    "aliases": "abc overhead aerial cable"
+  },
+  {
+    "scheme": "I",
+    "row": 267,
+    "designation": "IS 9968 (Part 2):2002",
+    "en": "Elastomer insulated cable from 3.3 to 33 kV",
+    "hi": "3.3 से 33 केवी इलास्टोमर केबल",
+    "aliases": "rubber high voltage cable"
+  },
+  {
+    "scheme": "I",
+    "row": 268,
+    "designation": "IS 8784:1987",
+    "en": "Compensating wire for thermocouples",
+    "hi": "थर्मोकपल का क्षतिपूर्ति तार",
+    "aliases": "thermocouple cable"
+  },
+  {
+    "scheme": "I",
+    "row": 269,
+    "designation": "IS 9857:1990",
+    "en": "Cable for welding equipment",
+    "hi": "वेल्डिंग केबल",
+    "aliases": "welding lead"
+  },
+  {
+    "scheme": "I",
+    "row": 270,
+    "designation": "IS 14494:2019",
+    "en": "Flexible elastomer cables for mines",
+    "hi": "खदान के लिए लचीली केबल",
+    "aliases": "mining flexible cable"
+  },
+  {
+    "scheme": "I",
+    "row": 271,
+    "designation": "IS 2593:1984",
+    "en": "Flexible wiring for miners' cap lamps",
+    "hi": "खनिक की टोपी के लैंप के तार",
+    "aliases": "miner cap lamp cable"
+  },
+  {
+    "scheme": "I",
+    "row": 273,
+    "designation": "IS 17048:2018",
+    "en": "Halogen-free cables with flame resistance",
+    "hi": "हैलोजन रहित ज्वाला रोधी केबल",
+    "aliases": "hffr flame retardant cable"
+  },
+  {
+    "scheme": "I",
+    "row": 274,
+    "designation": "IS 9573 (Part 1):2017",
+    "en": "Industrial rubber LPG hoses",
+    "hi": "औद्योगिक एलपीजी की रबर नली",
+    "aliases": "lpg gas hose pipe industrial"
+  },
+  {
+    "scheme": "I",
+    "row": 275,
+    "designation": "IS 9573 (Part 2):2017",
+    "en": "LPG rubber hose for kitchens and commercial use",
+    "hi": "घरेलू और व्यावसायिक एलपीजी गैस पाइप",
+    "aliases": "lpg gas pipe rubber hose rasoi kitchen domestic नली"
+  },
+  {
+    "scheme": "I",
+    "row": 276,
+    "designation": "IS 15392",
+    "en": "Uncoated aluminium foil for food packaging",
+    "hi": "खाना पैक करने की एल्युमिनियम फॉइल",
+    "aliases": "aluminum foil kitchen food wrapping silver foil"
+  },
+  {
+    "scheme": "I",
+    "row": 297,
+    "designation": "IS 5676:1995",
+    "en": "Solid rubber soles and heels made by moulding",
+    "hi": "ठोस ढले रबर के तले और एड़ियाँ",
+    "aliases": "shoe sole heel"
+  },
+  {
+    "scheme": "I",
+    "row": 298,
+    "designation": "IS 6664:1992",
+    "en": "Microcellular rubber sheet for footwear soles",
+    "hi": "जूते के तले के लिए सूक्ष्मकोशीय रबर शीट",
+    "aliases": "footwear sole sheet"
+  },
+  {
+    "scheme": "I",
+    "row": 299,
+    "designation": "IS 6719:1972",
+    "en": "PVC soles and heels of solid construction",
+    "hi": "पीवीसी के ठोस तले और एड़ियाँ",
+    "aliases": "pvc sole heel"
+  },
+  {
+    "scheme": "I",
+    "row": 300,
+    "designation": "IS 6721:1972",
+    "en": "Sandals of PVC",
+    "hi": "पीवीसी सैंडल",
+    "aliases": "sandal pvc footwear"
+  },
+  {
+    "scheme": "I",
+    "row": 301,
+    "designation": "IS 10702:1992",
+    "en": "Rubber flip-flops",
+    "hi": "रबर की हवाई चप्पल",
+    "aliases": "hawai chappal slippers flip flop"
+  },
+  {
+    "scheme": "I",
+    "row": 302,
+    "designation": "IS 12254:1993",
+    "en": "Industrial PVC boots",
+    "hi": "औद्योगिक पीवीसी बूट",
+    "aliases": "pvc boot gumboot"
+  },
+  {
+    "scheme": "I",
+    "row": 303,
+    "designation": "IS 13893:1994",
+    "en": "Semi-rigid polyurethane soles",
+    "hi": "अर्धकठोर पॉलीयूरेथेन तले",
+    "aliases": "pu sole"
+  },
+  {
+    "scheme": "I",
+    "row": 304,
+    "designation": "IS 13995:1995",
+    "en": "Moulded rubber boots without lining",
+    "hi": "बिना अस्तर के रबर बूट",
+    "aliases": "rubber gumboots boot"
+  },
+  {
+    "scheme": "I",
+    "row": 305,
+    "designation": "IS 16645:2018",
+    "en": "Polyurethane boots with or without lining",
+    "hi": "पॉलीयूरेथेन बूट",
+    "aliases": "plastic pu boot"
+  },
+  {
+    "scheme": "I",
+    "row": 307,
+    "designation": "IS 1989 (Part 1):1986",
+    "en": "Leather boots and safety shoes for miners",
+    "hi": "खनिकों के चमड़े के सुरक्षा जूते",
+    "aliases": "miner leather footwear"
+  },
+  {
+    "scheme": "I",
+    "row": 308,
+    "designation": "IS 1989 (Part 2):1986",
+    "en": "Leather safety shoes for heavy metal industries",
+    "hi": "भारी धातु उद्योग के चमड़े के सुरक्षा जूते",
+    "aliases": "metal industry leather boots"
+  },
+  {
+    "scheme": "I",
+    "row": 309,
+    "designation": "IS 3735:1996",
+    "en": "Rubber-soled canvas shoes",
+    "hi": "रबर तले के कैनवास जूते",
+    "aliases": "canvas shoe"
+  },
+  {
+    "scheme": "I",
+    "row": 310,
+    "designation": "IS 3736:1995",
+    "en": "Canvas boots with rubber soles",
+    "hi": "रबर तले के कैनवास बूट",
+    "aliases": "canvas boot"
+  },
+  {
+    "scheme": "I",
+    "row": 311,
+    "designation": "IS 3976:2018",
+    "en": "Protective canvas rubber boots for mining",
+    "hi": "खनन के लिए रबर कैनवास सुरक्षा बूट",
+    "aliases": "miner safety boot"
+  },
+  {
+    "scheme": "I",
+    "row": 335,
+    "designation": "IS 16240:2023",
+    "en": "Point-of-use reverse osmosis drinking water treatment",
+    "hi": "पेयजल के लिए आरओ जल शोधन यंत्र",
+    "aliases": "ro water purifier filter reverse osmosis pani shuddh आर ओ फिल्टर"
+  },
+  {
+    "scheme": "I",
+    "row": 367,
+    "designation": "IS 15809:2017",
+    "en": "High-visibility warning garments",
+    "hi": "दूर से दिखने वाले चेतावनी वस्त्र",
+    "aliases": "reflective safety jacket vest"
+  },
+  {
+    "scheme": "I",
+    "row": 368,
+    "designation": "IS 16655:2017",
+    "en": "Clothing for welders",
+    "hi": "वेल्डिंग के सुरक्षा कपड़े",
+    "aliases": "welding protective clothing"
+  },
+  {
+    "scheme": "I",
+    "row": 372,
+    "designation": "IS 17286:2019",
+    "en": "Waterproof rain poncho",
+    "hi": "बारिश से बचाव का पोंचो",
+    "aliases": "raincoat waterproof poncho"
+  },
+  {
+    "scheme": "I",
+    "row": 379,
+    "designation": "IS 16444 (Part 1)",
+    "en": "Direct-connected smart electricity meter",
+    "hi": "सीधे जुड़ने वाला स्मार्ट बिजली मीटर",
+    "aliases": "smart meter kwh"
+  },
+  {
+    "scheme": "I",
+    "row": 380,
+    "designation": "IS 16444 (Part 2)",
+    "en": "Transformer-operated smart electricity meter",
+    "hi": "ट्रांसफॉर्मर चालित स्मार्ट बिजली मीटर",
+    "aliases": "smart meter transformer"
+  },
+  {
+    "scheme": "I",
+    "row": 383,
+    "designation": "IS 17569:2021",
+    "en": "Insulated food storage containers",
+    "hi": "खाना रखने का इंसुलेटेड डिब्बा",
+    "aliases": "insulated tiffin lunch box hot case"
+  },
+  {
+    "scheme": "I",
+    "row": 406,
+    "designation": "IS 14756:2022",
+    "en": "Stainless cookware for kitchens",
+    "hi": "स्टेनलेस स्टील के खाना पकाने के बर्तन",
+    "aliases": "stainless steel cookware utensils bartan पतीला"
+  },
+  {
+    "scheme": "I",
+    "row": 407,
+    "designation": "IS 1660:2024",
+    "en": "Utensils of wrought aluminium",
+    "hi": "गढ़े एल्युमिनियम के बर्तन",
+    "aliases": "aluminium utensils bartan"
+  },
+  {
+    "scheme": "I",
+    "row": 408,
+    "designation": "IS 13983:1994",
+    "en": "Stainless kitchen sinks for homes",
+    "hi": "घरेलू स्टेनलेस स्टील सिंक",
+    "aliases": "steel sink kitchen"
+  },
+  {
+    "scheme": "I",
+    "row": 409,
+    "designation": "IS 18427:2024",
+    "en": "Round three-piece metal food and drink cans",
+    "hi": "खाद्य और पेय की तीन हिस्सों वाली धातु की कैन",
+    "aliases": "metal can food packaging"
+  },
+  {
+    "scheme": "I",
+    "row": 410,
+    "designation": "IS 14407:2023",
+    "en": "Aluminium drink cans",
+    "hi": "पेय पदार्थ की एल्युमिनियम कैन",
+    "aliases": "beverage can"
+  },
+  {
+    "scheme": "I",
+    "row": 411,
+    "designation": "IS 17153:2019",
+    "en": "Domestic cooking stove for piped gas",
+    "hi": "पाइप वाली प्राकृतिक गैस का घरेलू चूल्हा",
+    "aliases": "png gas stove chulha natural"
+  },
+  {
+    "scheme": "I",
+    "row": 415,
+    "designation": "IS 1659:2004",
+    "en": "Wooden blockboard",
+    "hi": "लकड़ी का ब्लॉक बोर्ड",
+    "aliases": "block board wood"
+  },
+  {
+    "scheme": "I",
+    "row": 416,
+    "designation": "IS 12823:2015",
+    "en": "Prelaminated particle board",
+    "hi": "पहले से लैमिनेट किया पार्टिकल बोर्ड",
+    "aliases": "pre laminated particle board"
+  },
+  {
+    "scheme": "I",
+    "row": 417,
+    "designation": "IS 3087:2005",
+    "en": "Wood-based particle board",
+    "hi": "लकड़ी का पार्टिकल बोर्ड",
+    "aliases": "chipboard particleboard"
+  },
+  {
+    "scheme": "I",
+    "row": 418,
+    "designation": "IS 12406:2021",
+    "en": "General purpose MDF board",
+    "hi": "सामान्य उपयोग का एमडीएफ बोर्ड",
+    "aliases": "medium density fibreboard fiberboard"
+  },
+  {
+    "scheme": "I",
+    "row": 419,
+    "designation": "IS 3097:2006",
+    "en": "Particle board with veneer",
+    "hi": "विनियर लगा पार्टिकल बोर्ड",
+    "aliases": "veneered"
+  },
+  {
+    "scheme": "I",
+    "row": 426,
+    "designation": "IS 17293:2020",
+    "en": "1500 V DC cable for solar power systems",
+    "hi": "सौर ऊर्जा प्रणाली की 1500 वोल्ट डीसी केबल",
+    "aliases": "pv photovoltaic solar cable"
+  },
+  {
+    "scheme": "I",
+    "row": 427,
+    "designation": "IS 17505 (Part 1):2021",
+    "en": "Fire survival cables with thermosetting insulation",
+    "hi": "आग में काम करने वाली इन्सुलेटेड केबल",
+    "aliases": "fire survival cable"
+  },
+  {
+    "scheme": "I",
+    "row": 460,
+    "designation": "IS 1475 (Part 1):2001",
+    "en": "Energy use of self-contained drinking water coolers",
+    "hi": "पेयजल कूलर की ऊर्जा खपत",
+    "aliases": "water cooler drinking"
+  },
+  {
+    "scheme": "I",
+    "row": 462,
+    "designation": "IS 17509:2021",
+    "en": "Single-use nappies for babies",
+    "hi": "बच्चों के डिस्पोजेबल डायपर",
+    "aliases": "baby diaper diapers nappy"
+  },
+  {
+    "scheme": "I",
+    "row": 463,
+    "designation": "IS 17514:2021",
+    "en": "Reusable menstrual pads and period underwear",
+    "hi": "दोबारा उपयोग के सैनिटरी पैड और पीरियड पैंटी",
+    "aliases": "reusable sanitary napkins washable"
+  },
+  {
+    "scheme": "I",
+    "row": 464,
+    "designation": "IS 17349:2020",
+    "en": "Covers worn over shoes",
+    "hi": "जूते पर चढ़ाने वाले कवर",
+    "aliases": "shoe cover"
+  },
+  {
+    "scheme": "I",
+    "row": 465,
+    "designation": "IS 17354:2020",
+    "en": "Dental treatment bibs",
+    "hi": "दंत उपचार का बिब",
+    "aliases": "dental napkin bib"
+  },
+  {
+    "scheme": "I",
+    "row": 466,
+    "designation": "IS 17630:2021",
+    "en": "Bed linen and pillow covers",
+    "hi": "चादर और तकिए के कवर",
+    "aliases": "bed sheet bedsheet pillowcase"
+  },
+  {
+    "scheme": "I",
+    "row": 503,
+    "designation": "IS 6343:1982",
+    "en": "Pneumatic closer for lightweight doors",
+    "hi": "हल्के दरवाज़े का वायवीय क्लोजर",
+    "aliases": "pneumatic door closer"
+  },
+  {
+    "scheme": "I",
+    "row": 504,
+    "designation": "IS 14912:2001",
+    "en": "Concealed hydraulic door closer",
+    "hi": "छुपा हाइड्रॉलिक डोर क्लोजर",
+    "aliases": "concealed door closer"
+  },
+  {
+    "scheme": "I",
+    "row": 505,
+    "designation": "IS 3564:1995",
+    "en": "Hydraulic door closing devices",
+    "hi": "हाइड्रॉलिक डोर क्लोजर",
+    "aliases": "hydraulic door closer"
+  },
+  {
+    "scheme": "I",
+    "row": 506,
+    "designation": "IS 6315:1992",
+    "en": "Hydraulic floor springs for heavy doors",
+    "hi": "भारी दरवाज़ों के फ्लोर स्प्रिंग",
+    "aliases": "door floor spring"
+  },
+  {
+    "scheme": "I",
+    "row": 507,
+    "designation": "IS 1019:1974",
+    "en": "Door rim latch",
+    "hi": "दरवाज़े की रिम कुंडी",
+    "aliases": "rim latch"
+  },
+  {
+    "scheme": "I",
+    "row": 508,
+    "designation": "IS 208:2020",
+    "en": "Handles for doors",
+    "hi": "दरवाज़ों के हैंडल",
+    "aliases": "door handle darwaza"
+  },
+  {
+    "scheme": "I",
+    "row": 509,
+    "designation": "IS 4992:1975",
+    "en": "Handles for vertical mortice locks",
+    "hi": "मॉर्टिस ताले के हैंडल",
+    "aliases": "mortice lock handle"
+  },
+  {
+    "scheme": "I",
+    "row": 524,
+    "designation": "IS 1269 (Part 2):1997",
+    "en": "Steel measuring tapes",
+    "hi": "स्टील की माप फीता",
+    "aliases": "steel tape measure length"
+  },
+  {
+    "scheme": "I",
+    "row": 530,
+    "designation": "IS 550 (Part 1):2014",
+    "en": "Secure storage safes",
+    "hi": "सुरक्षा तिजोरी",
+    "aliases": "safe tijori"
+  },
+  {
+    "scheme": "I",
+    "row": 531,
+    "designation": "IS 5244:2020",
+    "en": "Safe deposit locker units",
+    "hi": "सेफ डिपॉजिट लॉकर",
+    "aliases": "locker bank cabinet"
+  },
+  {
+    "scheme": "I",
+    "row": 532,
+    "designation": "IS 17566:2021",
+    "en": "Key locks for security hardware",
+    "hi": "सुरक्षा उपकरणों के चाबी वाले ताले",
+    "aliases": "key lock"
+  },
+  {
+    "scheme": "I",
+    "row": 533,
+    "designation": "IS 12817:2020",
+    "en": "Stainless butt hinges",
+    "hi": "स्टेनलेस स्टील के बट कब्जे",
+    "aliases": "stainless steel hinge"
+  },
+  {
+    "scheme": "I",
+    "row": 534,
+    "designation": "IS 1341:2018",
+    "en": "Steel butt door hinges",
+    "hi": "स्टील के बट कब्जे",
+    "aliases": "steel hinge"
+  },
+  {
+    "scheme": "I",
+    "row": 538,
+    "designation": "IS 3818:1992",
+    "en": "Full-length piano hinges",
+    "hi": "लंबे पियानो कब्जे",
+    "aliases": "continuous hinge"
+  },
+  {
+    "scheme": "I",
+    "row": 541,
+    "designation": "IS 18297:2023",
+    "en": "Hinges for cabinets",
+    "hi": "कैबिनेट के कब्जे",
+    "aliases": "cabinet hinge"
+  },
+  {
+    "scheme": "I",
+    "row": 542,
+    "designation": "IS 2414:2005",
+    "en": "Pneumatic cycle and rickshaw tyres",
+    "hi": "साइकिल और रिक्शे के टायर",
+    "aliases": "cycle bicycle tyre tire"
+  },
+  {
+    "scheme": "I",
+    "row": 543,
+    "designation": "IS 2415:2015",
+    "en": "Rubber inner tubes for bicycles",
+    "hi": "साइकिल की रबर ट्यूब",
+    "aliases": "cycle bicycle tube"
+  },
+  {
+    "scheme": "I",
+    "row": 544,
+    "designation": "IS 7466:1994",
+    "en": "Replacement rubber seals for pressure cookers",
+    "hi": "प्रेशर कुकर की रबर गैसकेट",
+    "aliases": "pressure cooker gasket ring seal rubber"
+  },
+  {
+    "scheme": "I",
+    "row": 545,
+    "designation": "IS 878:2008",
+    "en": "Graduated lab cylinders",
+    "hi": "अंशांकित मापक सिलेंडर",
+    "aliases": "measuring cylinder laboratory"
+  },
+  {
+    "scheme": "I",
+    "row": 546,
+    "designation": "IS 915:2012",
+    "en": "Single-mark volumetric flasks",
+    "hi": "एक निशान वाला आयतन फ्लास्क",
+    "aliases": "volumetric flask lab"
+  },
+  {
+    "scheme": "I",
+    "row": 547,
+    "designation": "IS 1381 (Part 1):2003",
+    "en": "Boiling flasks with narrow necks",
+    "hi": "पतली गर्दन का उबालने वाला फ्लास्क",
+    "aliases": "boiling flask lab"
+  },
+  {
+    "scheme": "I",
+    "row": 548,
+    "designation": "IS 1117:2018",
+    "en": "Pipettes for one fixed volume",
+    "hi": "एक निश्चित आयतन की पिपेट",
+    "aliases": "pipette laboratory"
+  },
+  {
+    "scheme": "I",
+    "row": 549,
+    "designation": "IS 2619:2018",
+    "en": "Laboratory beakers made of glass",
+    "hi": "काँच के प्रयोगशाला बीकर",
+    "aliases": "beaker glassware"
+  },
+  {
+    "scheme": "I",
+    "row": 550,
+    "designation": "IS 14772:2020",
+    "en": "Home electrical junction boxes and enclosures",
+    "hi": "घरेलू बिजली उपकरणों के बॉक्स",
+    "aliases": "electrical box enclosure"
+  },
+  {
+    "scheme": "I",
+    "row": 551,
+    "designation": "IS 14927 (Part 2):2001",
+    "en": "Electrical cable trunking and ducts",
+    "hi": "बिजली के तारों की डक्ट",
+    "aliases": "cable trunking duct"
+  },
+  {
+    "scheme": "I",
+    "row": 552,
+    "designation": "IS 1258:2005",
+    "en": "Lamp holders with bayonet fitting",
+    "hi": "बेयोनेट लैंप होल्डर",
+    "aliases": "bulb socket bayonet"
+  },
+  {
+    "scheme": "I",
+    "row": 553,
+    "designation": "IS 15787:2008",
+    "en": "Switch and socket combinations without interlock",
+    "hi": "बिना इंटरलॉक के स्विच सॉकेट",
+    "aliases": "switch socket outlet"
+  },
+  {
+    "scheme": "I",
+    "row": 554,
+    "designation": "IS 13774:2021",
+    "en": "Insulated gloves for live electrical work",
+    "hi": "बिजली के काम के कुचालक दस्ताने",
+    "aliases": "electrical insulating gloves"
+  },
+  {
+    "scheme": "I",
+    "row": 555,
+    "designation": "IS 15652:2006",
+    "en": "Insulation mats for electrical work",
+    "hi": "विद्युत सुरक्षा की कुचालक चटाई",
+    "aliases": "insulated electrical mat"
+  },
+  {
+    "scheme": "I",
+    "row": 556,
+    "designation": "IS 16012:2012",
+    "en": "Laminated aluminium wrapping for cables",
+    "hi": "केबल का लैमिनेटेड एल्युमिनियम आवरण",
+    "aliases": "cable wrap"
+  },
+  {
+    "scheme": "I",
+    "row": 558,
+    "designation": "IS 3315:2019",
+    "en": "Evaporative room air cooler",
+    "hi": "पानी से हवा ठंडी करने वाला कूलर",
+    "aliases": "desert air cooler room cooler hawa"
+  },
+  {
+    "scheme": "I",
+    "row": 560,
+    "designation": "IS 302 (Part 2/Sec 9):2009",
+    "en": "Toaster, grill and roaster safety",
+    "hi": "टोस्टर ग्रिल और रोस्टर की सुरक्षा",
+    "aliases": "bread toaster grill"
+  },
+  {
+    "scheme": "I",
+    "row": 561,
+    "designation": "IS 302 (Part 2/Sec 31):2009",
+    "en": "Kitchen range hood safety",
+    "hi": "रसोई की चिमनी की सुरक्षा",
+    "aliases": "kitchen chimney exhaust hood"
+  },
+  {
+    "scheme": "I",
+    "row": 562,
+    "designation": "IS 302 (Part 2/Sec 23):2009",
+    "en": "Electrical hair and skin care equipment safety",
+    "hi": "बाल और त्वचा की देखभाल के उपकरण",
+    "aliases": "hair dryer hairdryer straightener"
+  },
+  {
+    "scheme": "I",
+    "row": 564,
+    "designation": "IS 302 (Part 2/Sec 75):2018",
+    "en": "Commercial vending and dispensing machine safety",
+    "hi": "व्यावसायिक वेंडिंग मशीन की सुरक्षा",
+    "aliases": "vending machine dispenser"
+  },
+  {
+    "scheme": "I",
+    "row": 577,
+    "designation": "IS 2373:1981",
+    "en": "Bulk supply water meters",
+    "hi": "थोक जल आपूर्ति के मीटर",
+    "aliases": "bulk water meter"
+  },
+  {
+    "scheme": "I",
+    "row": 578,
+    "designation": "IS 779:1994",
+    "en": "Domestic water consumption meter",
+    "hi": "घर का पानी का मीटर",
+    "aliases": "domestic water meter home"
+  },
+  {
+    "scheme": "I",
+    "row": 579,
+    "designation": "IS 2692:1989",
+    "en": "Water service ferrules",
+    "hi": "जलापूर्ति की फेरूल फिटिंग",
+    "aliases": "pipe ferrule"
+  },
+  {
+    "scheme": "I",
+    "row": 580,
+    "designation": "IS 2095 (Part 1):2011",
+    "en": "Plain gypsum plasterboard",
+    "hi": "सादा जिप्सम बोर्ड",
+    "aliases": "gypsum drywall plaster board"
+  },
+  {
+    "scheme": "I",
+    "row": 581,
+    "designation": "IS 17400:2021",
+    "en": "Gypsum panels reinforced with glass fibre",
+    "hi": "काँच के रेशे वाला जिप्सम पैनल",
+    "aliases": "gfrg gypsum panel"
+  },
+  {
+    "scheme": "I",
+    "row": 582,
+    "designation": "IS 2095 (Part 2):2022",
+    "en": "Laminated or coated gypsum board",
+    "hi": "लेपित जिप्सम बोर्ड",
+    "aliases": "laminated plaster board"
+  },
+  {
+    "scheme": "I",
+    "row": 583,
+    "designation": "IS 2095 (Part 3):2022",
+    "en": "Reinforced gypsum plasterboard",
+    "hi": "प्रबलित जिप्सम बोर्ड",
+    "aliases": "reinforced gypsum board"
+  },
+  {
+    "scheme": "I",
+    "row": 608,
+    "designation": "IS 4123:1982",
+    "en": "Chain wrench for pipes",
+    "hi": "पाइप का चेन रिंच",
+    "aliases": "chain pipe wrench"
+  },
+  {
+    "scheme": "I",
+    "row": 611,
+    "designation": "IS 6149:1984",
+    "en": "Adjustable open-jaw wrench",
+    "hi": "समायोज्य खुले मुँह का पाना",
+    "aliases": "adjustable spanner wrench"
+  },
+  {
+    "scheme": "I",
+    "row": 612,
+    "designation": "IS 2028:2004",
+    "en": "Open-jaw spanners",
+    "hi": "खुले मुँह के पाना",
+    "aliases": "open end wrench"
+  },
+  {
+    "scheme": "I",
+    "row": 613,
+    "designation": "IS 2029:1998",
+    "en": "Ring type spanners",
+    "hi": "रिंग पाना",
+    "aliases": "ring wrench"
+  },
+  {
+    "scheme": "I",
+    "row": 614,
+    "designation": "IS 4003 (Part 1):1978",
+    "en": "General-purpose pipe wrench",
+    "hi": "सामान्य पाइप रिंच",
+    "aliases": "pipe wrench"
+  },
+  {
+    "scheme": "I",
+    "row": 615,
+    "designation": "IS 4003 (Part 2):1986",
+    "en": "Heavy-duty pipe wrench",
+    "hi": "भारी उपयोग वाला पाइप रिंच",
+    "aliases": "heavy duty pipe wrench"
+  },
+  {
+    "scheme": "I",
+    "row": 616,
+    "designation": "IS 3650:1981",
+    "en": "Combination pliers with side cutter",
+    "hi": "साइड कटर वाला प्लास",
+    "aliases": "combination pliers"
+  },
+  {
+    "scheme": "I",
+    "row": 628,
+    "designation": "IS 16544:2016",
+    "en": "Glass evacuated tube solar water heater",
+    "hi": "काँच की निर्वात ट्यूब वाला सौर जल हीटर",
+    "aliases": "solar water heater evacuated tube"
+  },
+  {
+    "scheme": "I",
+    "row": 629,
+    "designation": "IS 16542:2016",
+    "en": "Storage tank for evacuated tube solar water heaters",
+    "hi": "सौर जल हीटर का भंडारण टैंक",
+    "aliases": "solar water tank"
+  },
+  {
+    "scheme": "I",
+    "row": 631,
+    "designation": "IS 2083:2024",
+    "en": "Handheld electric torch",
+    "hi": "हाथ में पकड़ने वाली टॉर्च",
+    "aliases": "flashlight torch"
+  },
+  {
+    "scheme": "I",
+    "row": 632,
+    "designation": "IS 17875:2022",
+    "en": "Seamless stainless piping for general use",
+    "hi": "बिना जोड़ के स्टेनलेस स्टील पाइप",
+    "aliases": "seamless pipe tube"
+  },
+  {
+    "scheme": "I",
+    "row": 633,
+    "designation": "IS 17876:2022",
+    "en": "Welded stainless piping for general use",
+    "hi": "वेल्डेड स्टेनलेस स्टील पाइप",
+    "aliases": "welded pipe tube"
+  },
+  {
+    "scheme": "I",
+    "row": 637,
+    "designation": "IS 17634:2022",
+    "en": "Storage furniture units",
+    "hi": "सामान रखने का फर्नीचर",
+    "aliases": "storage furniture unit"
+  },
+  {
+    "scheme": "II",
+    "row": 3,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Plasma, LCD and LED TVs from 32 inches",
+    "hi": "32 इंच से प्लाज़्मा एलसीडी और एलईडी टीवी",
+    "aliases": "tv television led lcd"
+  },
+  {
+    "scheme": "II",
+    "row": 6,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Video monitors from 32 inches",
+    "hi": "32 इंच से वीडियो मॉनिटर",
+    "aliases": "display monitor screen"
+  },
+  {
+    "scheme": "II",
+    "row": 8,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Document scanning equipment",
+    "hi": "दस्तावेज़ स्कैनर",
+    "aliases": "scanner"
+  },
+  {
+    "scheme": "II",
+    "row": 15,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Automated data processing equipment",
+    "hi": "स्वचालित डेटा प्रोसेसिंग उपकरण",
+    "aliases": "computer processing"
+  },
+  {
+    "scheme": "II",
+    "row": 17,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Adapters for audio and video devices",
+    "hi": "ऑडियो वीडियो का पावर अडैप्टर",
+    "aliases": "power adapter av"
+  },
+  {
+    "scheme": "II",
+    "row": 24,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Retail cash registers",
+    "hi": "दुकान की कैश रजिस्टर मशीन",
+    "aliases": "cash register"
+  },
+  {
+    "scheme": "II",
+    "row": 26,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Document copiers and duplicators",
+    "hi": "फोटोकॉपी मशीन",
+    "aliases": "photocopier copier"
+  },
+  {
+    "scheme": "II",
+    "row": 27,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Readers for smart cards",
+    "hi": "स्मार्ट कार्ड रीडर",
+    "aliases": "card reader"
+  },
+  {
+    "scheme": "II",
+    "row": 28,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Mail handling and franking equipment",
+    "hi": "डाक की फ्रैंकिंग मशीन",
+    "aliases": "postage machine"
+  },
+  {
+    "scheme": "II",
+    "row": 29,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Readers for passports",
+    "hi": "पासपोर्ट रीडर",
+    "aliases": "passport reader"
+  },
+  {
+    "scheme": "II",
+    "row": 32,
+    "designation": "IS 10322 (Part 5/Sec 2):2012",
+    "en": "Recessed ceiling LED lighting",
+    "hi": "धँसी हुई एलईडी लाइट",
+    "aliases": "recessed led downlight"
+  },
+  {
+    "scheme": "II",
+    "row": 35,
+    "designation": "IS 10322 (Part 5/Sec 6):2013",
+    "en": "LED lamps for handheld use",
+    "hi": "हाथ से पकड़ा एलईडी लैंप",
+    "aliases": "led hand lamp"
+  },
+  {
+    "scheme": "II",
+    "row": 36,
+    "designation": "IS 10322 (Part 5/Sec 7):2013",
+    "en": "LED decorative light chains",
+    "hi": "एलईडी लाइट की झालर",
+    "aliases": "led string chain lights"
+  },
+  {
+    "scheme": "II",
+    "row": 38,
+    "designation": "IS 16242 (Part 1):2014",
+    "en": "UPS and inverter units up to 10 kVA",
+    "hi": "10 केवीए तक के यूपीएस और इन्वर्टर",
+    "aliases": "ups inverter"
+  },
+  {
+    "scheme": "II",
+    "row": 39,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Plasma, LCD and LED TVs up to 32 inches",
+    "hi": "32 इंच तक के प्लाज़्मा एलसीडी और एलईडी टीवी",
+    "aliases": "tv television led lcd"
+  },
+  {
+    "scheme": "II",
+    "row": 40,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Video monitors up to 32 inches",
+    "hi": "32 इंच तक के वीडियो मॉनिटर",
+    "aliases": "display monitor"
+  },
+  {
+    "scheme": "II",
+    "row": 42,
+    "designation": "IS 302 (Part 1):2008",
+    "en": "Power adapters for household appliances",
+    "hi": "घरेलू उपकरणों का पावर अडैप्टर",
+    "aliases": "appliance adapter"
+  },
+  {
+    "scheme": "II",
+    "row": 45,
+    "designation": "IS 16103 (Part 1):2012",
+    "en": "Independent LED modules for lighting",
+    "hi": "स्वतंत्र एलईडी मॉड्यूल",
+    "aliases": "standalone led module"
+  },
+  {
+    "scheme": "II",
+    "row": 46,
+    "designation": "IS 10322 (Part 5/Sec 9):2017",
+    "en": "Lighting rope assemblies",
+    "hi": "रस्सी वाली सजावटी लाइट",
+    "aliases": "rope light"
+  },
+  {
+    "scheme": "II",
+    "row": 47,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Computer keyboards",
+    "hi": "कंप्यूटर कीबोर्ड",
+    "aliases": "keyboard"
+  },
+  {
+    "scheme": "II",
+    "row": 49,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Automatic cash dispensing terminals",
+    "hi": "नकद निकासी की एटीएम मशीन",
+    "aliases": "atm cash machine"
+  },
+  {
+    "scheme": "II",
+    "row": 59,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Cameras for video recording",
+    "hi": "वीडियो कैमरा",
+    "aliases": "video camera"
+  },
+  {
+    "scheme": "II",
+    "row": 65,
+    "designation": "IS/IEC 62368 (Part 1):2023",
+    "en": "Augmented, virtual and mixed reality devices",
+    "hi": "वर्चुअल और ऑगमेंटेड रियलिटी उपकरण",
+    "aliases": "vr headset ar xr"
+  }
+]

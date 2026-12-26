@@ -1,0 +1,472 @@
+[
+  {
+    "id": "find-number",
+    "source": "products",
+    "locator": "Q2",
+    "check": "corresponding Indian Standard Number",
+    "en": "Finding the IS number",
+    "hi": "IS संख्या खोजना",
+    "phrases": [
+      "unknown is number",
+      "find is number",
+      "which is number",
+      "standard number by product",
+      "मानक संख्या कैसे",
+      "आईएस नंबर कैसे",
+      "standard number kaise"
+    ],
+    "body_en": "Search Manakonline by product. If the corresponding standard is unclear, contact the relevant BIS technical department.",
+    "body_hi": "उत्पाद के नाम से मानकऑनलाइन पर खोजें। सही मानक स्पष्ट न हो तो BIS के संबंधित तकनीकी विभाग से पूछें।"
+  },
+  {
+    "id": "prepare",
+    "source": "products",
+    "locator": "Q4",
+    "check": "manufacturing infrastructure",
+    "en": "Preparing a factory",
+    "hi": "कारखाने की तैयारी",
+    "phrases": [
+      "factory preparation",
+      "prepare my factory",
+      "licence requirements",
+      "license requirements",
+      "manufacturing infrastructure",
+      "कारखाने की तैयारी",
+      "लाइसेंस की तैयारी",
+      "factory ki taiyari"
+    ],
+    "body_en": "For product certification, review your factory equipment, process controls, quality checks and ability to test the product against the relevant standard.",
+    "body_hi": "उत्पाद प्रमाणन के लिए कारखाने के उपकरण, प्रक्रिया नियंत्रण, गुणवत्ता जाँच और संबंधित मानक के अनुसार परीक्षण क्षमता की समीक्षा करें।"
+  },
+  {
+    "id": "inspection",
+    "source": "products",
+    "locator": "Q5",
+    "check": "visit to its manufacturing premises",
+    "en": "Factory assessment",
+    "hi": "कारखाने का आकलन",
+    "phrases": [
+      "factory assessment",
+      "factory inspection",
+      "inspection for licence",
+      "factory visit",
+      "फैक्ट्री निरीक्षण",
+      "कारखाने का निरीक्षण",
+      "factory ka inspection"
+    ],
+    "body_en": "BIS describes an assessment at the manufacturing site. Evidence of conformity may come from factory testing, third-party testing or both.",
+    "body_hi": "BIS निर्माण स्थल का आकलन बताता है। अनुरूपता की जाँच कारखाने में, बाहरी प्रयोगशाला में या दोनों जगह हो सकती है।"
+  },
+  {
+    "id": "portal",
+    "source": "products",
+    "locator": "Q7",
+    "check": "online mode only",
+    "en": "Submitting a Scheme I application",
+    "hi": "योजना I का आवेदन",
+    "phrases": [
+      "where to apply for isi",
+      "apply for isi",
+      "submit isi application",
+      "isi mark application",
+      "isi ke liye apply",
+      "आईएसआई के लिए आवेदन",
+      "आईएसआई आवेदन"
+    ],
+    "body_en": "Use Manakonline for the product certification application and payments. Read the applicant instructions before registering.",
+    "body_hi": "उत्पाद प्रमाणन के आवेदन और भुगतान के लिए मानकऑनलाइन का उपयोग करें। पंजीकरण से पहले आवेदक निर्देश पढ़ें।"
+  },
+  {
+    "id": "manual",
+    "source": "products",
+    "locator": "Q8",
+    "check": "sampling guidelines",
+    "en": "What a product manual covers",
+    "hi": "उत्पाद मैनुअल में क्या है",
+    "phrases": [
+      "product manual",
+      "sampling guidelines",
+      "inspection and testing scheme",
+      "उत्पाद मैनुअल",
+      "प्रोडक्ट मैनुअल",
+      "sampling kaise"
+    ],
+    "body_en": "Look for the relevant product manual. It describes sampling, test equipment, inspection arrangements and the scope of the licence.",
+    "body_hi": "संबंधित उत्पाद मैनुअल देखें। उसमें नमूने लेने, परीक्षण उपकरण, निरीक्षण और लाइसेंस के दायरे की जानकारी मिलती है।"
+  },
+  {
+    "id": "products",
+    "source": "products",
+    "locator": "Q10",
+    "check": "each product and ISS",
+    "en": "Multiple products at one facility",
+    "hi": "एक कारखाने में कई उत्पाद",
+    "phrases": [
+      "two products",
+      "multiple products",
+      "different products",
+      "two standards",
+      "different standards",
+      "दो उत्पाद",
+      "अलग उत्पाद",
+      "एक कारखाने में कई",
+      "do products",
+      "alag products"
+    ],
+    "body_en": "The BIS product certification FAQ calls for a separate application per product and relevant Indian Standard even at one factory.",
+    "body_hi": "BIS के उत्पाद प्रमाणन FAQ के अनुसार एक ही कारखाने में भी प्रत्येक उत्पाद और संबंधित भारतीय मानक के लिए अलग आवेदन चाहिए।"
+  },
+  {
+    "id": "sites",
+    "source": "products",
+    "locator": "Q11",
+    "check": "each factory location",
+    "en": "One product at multiple sites",
+    "hi": "एक उत्पाद के कई कारखाने",
+    "phrases": [
+      "two factories",
+      "second factory",
+      "multiple factories",
+      "different factories",
+      "different factory locations",
+      "two plants",
+      "more than one factory",
+      "two manufacturing sites",
+      "दो कारखाने",
+      "दो कारखानों",
+      "दो फैक्ट्री",
+      "अलग कारखानों",
+      "do factory",
+      "do factories",
+      "dusri factory",
+      "দুটি কারখানা",
+      "இரண்டு தொழிற்சாலை"
+    ],
+    "body_en": "The BIS product certification FAQ specifies one application per manufacturing location even when both the product and standard are identical.",
+    "body_hi": "BIS के उत्पाद प्रमाणन FAQ के अनुसार उत्पाद और मानक समान होने पर भी हर निर्माण स्थल के लिए अलग आवेदन चाहिए।"
+  },
+  {
+    "id": "accepted-lab",
+    "source": "products",
+    "locator": "Q12",
+    "check": "empanelled laboratory",
+    "en": "Reports for Option 2",
+    "hi": "विकल्प 2 की रिपोर्ट",
+    "phrases": [
+      "option 2 lab",
+      "option 2 laboratory",
+      "accepted lab report",
+      "acceptable test report",
+      "whose test report",
+      "किस लैब की रिपोर्ट",
+      "मान्य परीक्षण रिपोर्ट"
+    ],
+    "body_en": "For Option 2, check that the report comes from BIS or a laboratory recognised or empanelled by BIS for the product. Confirm the exact scope.",
+    "body_hi": "विकल्प 2 में जाँचें कि रिपोर्ट BIS या उस उत्पाद के लिए BIS द्वारा मान्यता प्राप्त या सूचीबद्ध प्रयोगशाला की हो। दायरे की पुष्टि करें।"
+  },
+  {
+    "id": "report-age",
+    "source": "products",
+    "locator": "Q13",
+    "check": "generally be more than 90 days",
+    "en": "Option 2 report age",
+    "hi": "विकल्प 2 की रिपोर्ट की आयु",
+    "phrases": [
+      "option 2 report",
+      "option 2 test report",
+      "option 2 validity",
+      "age of test report",
+      "विकल्प 2 की रिपोर्ट",
+      "विकल्प 2 परीक्षण रिपोर्ट"
+    ],
+    "body_en": "BIS gives a general 90-day age limit for a test report under Option 2. Check current grant guidelines for the precise conditions before applying.",
+    "body_hi": "BIS विकल्प 2 की परीक्षण रिपोर्ट के लिए सामान्यतः 90 दिन की सीमा बताता है। आवेदन से पहले मौजूदा दिशानिर्देशों में शर्तें देखें।"
+  },
+  {
+    "id": "duration",
+    "source": "products",
+    "locator": "Q18",
+    "check": "initially upto two years",
+    "en": "Scheme I licence duration",
+    "hi": "योजना I लाइसेंस की अवधि",
+    "phrases": [
+      "licence validity",
+      "license validity",
+      "validity of bis licence",
+      "how long is a bis licence",
+      "how long is an isi",
+      "लाइसेंस की वैधता",
+      "लाइसेंस कितने समय",
+      "licence kitne saal"
+    ],
+    "body_en": "The FAQ describes an initial Scheme I term of up to two years for listed varieties. Check your licence for its actual end date.",
+    "body_hi": "FAQ में योजना I के सूचीबद्ध प्रकारों के लिए शुरुआती अवधि अधिकतम दो साल बताई है। वास्तविक अंतिम तिथि अपने लाइसेंस पर देखें।"
+  },
+  {
+    "id": "renew",
+    "source": "products",
+    "locator": "Q19",
+    "check": "dashboard of the licence holder",
+    "en": "Renewing a product licence",
+    "hi": "उत्पाद लाइसेंस का नवीनीकरण",
+    "phrases": [
+      "renew licence",
+      "renew license",
+      "renew a licence",
+      "renew my bis",
+      "renew my licence",
+      "renew my license",
+      "licence renewal",
+      "license renewal",
+      "renewal of licence",
+      "renewal of bis",
+      "नवीनीकरण",
+      "लाइसेंस रिन्यू",
+      "licence renew",
+      "license renew",
+      "লাইসেন্স নবায়ন",
+      "உரிமம் புதுப்பிப்பு"
+    ],
+    "body_en": "Start renewal from the licence holder’s Manakonline dashboard. Prepare production data for the relevant period and check the fees there.",
+    "body_hi": "लाइसेंसधारी के मानकऑनलाइन डैशबोर्ड से नवीनीकरण शुरू करें। संबंधित अवधि के उत्पादन आँकड़े तैयार रखें और शुल्क जाँचें।"
+  },
+  {
+    "id": "surveillance",
+    "source": "products",
+    "locator": "Q21",
+    "check": "surprise factory surveillance",
+    "en": "Checks after grant",
+    "hi": "लाइसेंस के बाद निरीक्षण",
+    "phrases": [
+      "factory surveillance",
+      "surprise inspection",
+      "after grant inspection",
+      "औचक निरीक्षण",
+      "फैक्ट्री निगरानी"
+    ],
+    "body_en": "BIS describes unannounced factory visits after grant. The visit may include observing sample tests at the factory.",
+    "body_hi": "BIS लाइसेंस के बाद बिना पूर्व सूचना के कारखाना निरीक्षण का उल्लेख करता है। नमूनों का परीक्षण भी देखा जा सकता है।"
+  },
+  {
+    "id": "varieties",
+    "source": "products",
+    "locator": "Q24",
+    "check": "scope of licence changed",
+    "en": "Variants and sizes",
+    "hi": "प्रकार और आकार",
+    "phrases": [
+      "new variant",
+      "add a model",
+      "additional model",
+      "all varieties",
+      "different sizes",
+      "scope of licence",
+      "scope of license",
+      "नया मॉडल",
+      "लाइसेंस का दायरा",
+      "नया प्रकार",
+      "naya model"
+    ],
+    "body_en": "Compare the variant with the granted scope. Additional grades or sizes may require an application to change that scope.",
+    "body_hi": "प्रकार का मिलान स्वीकृत दायरे से करें। अतिरिक्त ग्रेड या आकार जोड़ने के लिए दायरे में बदलाव का आवेदन लग सकता है।"
+  },
+  {
+    "id": "move",
+    "source": "products",
+    "locator": "Q25",
+    "check": "shifting of the manufacturing unit",
+    "en": "Moving a factory",
+    "hi": "कारखाना स्थानांतरण",
+    "phrases": [
+      "factory relocation",
+      "moving my factory",
+      "shift my factory",
+      "change factory address",
+      "shift factory",
+      "change of factory address",
+      "कारखाना बदल",
+      "फैक्ट्री शिफ्ट",
+      "factory shift"
+    ],
+    "body_en": "Notify BIS before relocating and prepare documents for the new premises. Check the full suspension and reinstatement procedure before using the mark.",
+    "body_hi": "स्थान बदलने से पहले BIS को सूचित करें और नए परिसर के दस्तावेज़ तैयार रखें। चिह्न के उपयोग से पहले निलंबन और बहाली की पूरी प्रक्रिया पढ़ें।"
+  },
+  {
+    "id": "committee",
+    "source": "products",
+    "locator": "Q28",
+    "check": "technical committees",
+    "en": "Contributing to a standard",
+    "hi": "मानक बनाने में योगदान",
+    "phrases": [
+      "join technical committee",
+      "standards committee",
+      "revision process",
+      "comment on a standard",
+      "तकनीकी समिति",
+      "मानक संशोधन प्रक्रिया"
+    ],
+    "body_en": "A licensee can seek technical committee participation or send comments to the relevant BIS technical department.",
+    "body_hi": "लाइसेंसधारी तकनीकी समिति में भागीदारी का अनुरोध कर सकता है या संबंधित BIS तकनीकी विभाग को सुझाव भेज सकता है।"
+  },
+  {
+    "id": "air",
+    "source": "fmcs",
+    "locator": "How to apply · AIR",
+    "check": "Nominate an Authorized Indian Representative",
+    "en": "Indian representative for FMCS",
+    "hi": "एफएमसीएस के लिए भारतीय प्रतिनिधि",
+    "phrases": [
+      "authorised indian representative",
+      "authorized indian representative",
+      "fmcs air",
+      "air for fmcs",
+      "nominate air",
+      "भारतीय प्रतिनिधि"
+    ],
+    "body_en": "For FMCS, BIS directs the applicant to nominate an Indian representative using its designated form. Check eligibility before appointment.",
+    "body_hi": "एफएमसीएस में BIS निर्धारित फॉर्म से भारतीय प्रतिनिधि नामित करने का निर्देश देता है। नियुक्ति से पहले पात्रता जाँचें।"
+  },
+  {
+    "id": "foreign",
+    "source": "fmcs",
+    "locator": "How to apply · online submission",
+    "check": "Manakonline",
+    "en": "Foreign manufacturing route",
+    "hi": "विदेशी निर्माता का आवेदन",
+    "phrases": [
+      "foreign manufacturer",
+      "foreign factory",
+      "fmcs application",
+      "apply for fmcs",
+      "विदेशी निर्माता",
+      "विदेशी कारखाना",
+      "videshi manufacturer"
+    ],
+    "body_en": "For an FMCS application, check the BIS document list and use the online Manakonline instructions. Confirm the scheme for your particular product first.",
+    "body_hi": "एफएमसीएस आवेदन के लिए BIS दस्तावेज़ सूची और मानकऑनलाइन के निर्देश देखें। पहले अपने उत्पाद की योजना जाँचें।"
+  },
+  {
+    "id": "crs-test",
+    "source": "registration",
+    "locator": "Test request and laboratory selection",
+    "check": "select available laboratory",
+    "en": "CRS laboratory selection",
+    "hi": "सीआरएस प्रयोगशाला चयन",
+    "phrases": [
+      "crs test request",
+      "crs lab",
+      "crs laboratory",
+      "सीआरएस लैब",
+      "सीआरएस परीक्षण अनुरोध"
+    ],
+    "body_en": "On the CRS portal enter the sample details, choose an approved lab and wait for its confirmation.",
+    "body_hi": "सीआरएस पोर्टल पर नमूने का विवरण भरें, स्वीकृत प्रयोगशाला चुनें और उसकी पुष्टि की प्रतीक्षा करें।"
+  },
+  {
+    "id": "crs-sample",
+    "source": "registration",
+    "locator": "How to submit the sample",
+    "check": "within 60 days",
+    "en": "Sending a CRS sample",
+    "hi": "सीआरएस नमूना भेजना",
+    "phrases": [
+      "crs sample",
+      "crs mein sample",
+      "sample for crs",
+      "crs submit sample",
+      "सीआरएस नमूना",
+      "सीआरएस सैंपल"
+    ],
+    "body_en": "The CRS instructions specify sending the sample and test request to the lab within 60 days of generating the request. Include the QR code as instructed.",
+    "body_hi": "सीआरएस निर्देशों में अनुरोध बनने के 60 दिनों के भीतर नमूना और परीक्षण अनुरोध लैब को भेजने को कहा गया है। निर्देशानुसार क्यूआर कोड लगाएँ।"
+  },
+  {
+    "id": "crs-report",
+    "source": "registration",
+    "locator": "Steps involved in registration",
+    "check": "within 90 days",
+    "en": "CRS report and application",
+    "hi": "सीआरएस रिपोर्ट और आवेदन",
+    "phrases": [
+      "crs test report",
+      "crs report",
+      "crs registration steps",
+      "सीआरएस रिपोर्ट",
+      "सीआरएस पंजीकरण चरण"
+    ],
+    "body_en": "The CRS registration page says to verify the issued test report and apply within 90 days of its issue. Check the current portal instructions before filing.",
+    "body_hi": "सीआरएस पंजीकरण पृष्ठ के अनुसार रिपोर्ट सत्यापित करके उसके जारी होने के 90 दिन के भीतर आवेदन करें। दाखिल करने से पहले वर्तमान निर्देश जाँचें।"
+  },
+  {
+    "id": "crs-search",
+    "source": "registration",
+    "locator": "Registered manufacturers",
+    "check": "registered manufacturers",
+    "en": "Looking up a registered manufacturer",
+    "hi": "पंजीकृत निर्माता खोजना",
+    "phrases": [
+      "crs registered manufacturer",
+      "search crs registration",
+      "crs manufacturer list",
+      "सीआरएस निर्माता सूची"
+    ],
+    "body_en": "Use the registered manufacturer search linked from the CRS registration page to check the licence and product entry directly.",
+    "body_hi": "लाइसेंस और उत्पाद प्रविष्टि जाँचने के लिए सीआरएस पंजीकरण पृष्ठ की पंजीकृत निर्माता खोज का उपयोग करें।"
+  },
+  {
+    "id": "marks",
+    "source": "hallmark",
+    "locator": "Q9",
+    "check": "purity of the article",
+    "en": "Reading a gold hallmark",
+    "hi": "सोने का हॉलमार्क पढ़ना",
+    "phrases": [
+      "parts of a hallmark",
+      "hallmark consist",
+      "hallmark symbols",
+      "gold hallmark marks",
+      "हॉलमार्क के घटक",
+      "हॉलमार्क में क्या"
+    ],
+    "body_en": "For HUID-era gold jewellery, the FAQ identifies the BIS logo, purity in carats and fineness, and the item’s HUID. Verify the identifier separately.",
+    "body_hi": "HUID वाले सोने के गहने में BIS लोगो, कैरेट और शुद्धता तथा वस्तु का HUID देखें। पहचान की पुष्टि अलग से करें।"
+  },
+  {
+    "id": "huid",
+    "source": "hallmark",
+    "locator": "Q8",
+    "check": "unique for each hallmarked item",
+    "en": "Understanding HUID",
+    "hi": "HUID को समझना",
+    "phrases": [
+      "what is huid",
+      "huid meaning",
+      "huid full form",
+      "huid kya hai",
+      "एचयूआईडी क्या",
+      "HUID क्या",
+      "এইচইউআইডি কী"
+    ],
+    "body_en": "HUID is a six-character code of letters and digits assigned to a hallmarked item. Use Verify HUID in BIS Care to check it. Keep the code out of chat.",
+    "body_hi": "HUID हॉलमार्क वाली वस्तु का छह अक्षरों और अंकों वाला कोड है। जाँच के लिए BIS Care में Verify HUID चुनें। कोड चैट में न दें।"
+  },
+  {
+    "id": "metals",
+    "source": "hallmark",
+    "locator": "Q2",
+    "check": "gold and silver",
+    "en": "Metals in the hallmarking FAQ",
+    "hi": "हॉलमार्किंग में धातुएँ",
+    "phrases": [
+      "which metals are hallmarked",
+      "metals under hallmarking",
+      "silver hallmarking",
+      "hallmark for silver",
+      "चांदी की हॉलमार्किंग",
+      "चाँदी का हॉलमार्क"
+    ],
+    "body_en": "The BIS general FAQ discusses hallmarking for gold and silver. Check the current rules for the metal and item you are dealing with.",
+    "body_hi": "BIS के सामान्य FAQ में सोने और चाँदी की हॉलमार्किंग का उल्लेख है। संबंधित धातु और वस्तु के वर्तमान नियम देखें।"
+  }
+]

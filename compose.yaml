@@ -1,0 +1,67 @@
+name: bis-connect
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: bis
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a URL-safe POSTGRES_PASSWORD}
+      POSTGRES_DB: bis
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U bis -d bis"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  init:
+    build: {context: ., target: api}
+    environment:
+      DATABASE_URL: postgresql://bis:${POSTGRES_PASSWORD}@db:5432/bis
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["sh","-c","node apps/api/dist/manage.js migrate && node apps/api/dist/manage.js seed"]
+  ai:
+    build: services/ai
+    environment:
+      BIS_E5_DIR: /models/encoder/e5
+      BIS_QWEN_DIR: /models/generator/qwen
+    volumes:
+      - ./.local/e5:/models/encoder/e5:ro
+      - ./.local/qwen:/models/generator/qwen:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as r;r.urlopen('http://localhost:8000/health',timeout=4)"]
+      interval: 30s
+      timeout: 6s
+      retries: 4
+  api:
+    build: {context: ., target: api}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://bis:${POSTGRES_PASSWORD}@db:5432/bis
+      EDITOR_KEY: ${EDITOR_KEY:?Set an editor key}
+      REVIEWER_KEY: ${REVIEWER_KEY:?Set a reviewer key}
+      AI_URL: http://ai:8000
+      ENABLE_FIXTURES: "false"
+      BIS_ORIGIN: ${BIS_ORIGIN:?Configure the canonical HTTPS origin}
+      EDITOR_ACCOUNT: ${EDITOR_ACCOUNT:-}
+      REVIEWER_ACCOUNT: ${REVIEWER_ACCOUNT:-}
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4000/health/ready').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  web:
+    build: {context: ., target: web}
+    restart: unless-stopped
+    environment:
+      API_ORIGIN: http://api:4000
+      BIS_ORIGIN: ${BIS_ORIGIN:?Configure the canonical HTTPS origin}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  data:

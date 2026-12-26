@@ -1,0 +1,126 @@
+import express, { type ErrorRequestHandler } from "express";
+import { randomUUID } from "node:crypto";
+import helmet from "helmet";
+import { rateLimit } from "express-rate-limit";
+import { z } from "zod";
+import { lang, query, report } from "@bis/contracts";
+import { admin, Failure } from "./admin.js";
+import { answer } from "./assistant.js";
+import { search } from "./search.js";
+import { records } from "./catalogue.js";
+import { privateApi, principal } from "./private.js";
+import { labLeads } from "./directory.js";
+import { matchLabs } from "./labs.js";
+import type { Database } from "./db.js";
+
+type Options = {
+  ai: string;
+  fixtures: boolean;
+  editor?: string;
+  reviewer?: string;
+  origin?: string;
+  requireAccounts?: boolean;
+  editorAccount?: string;
+  reviewerAccount?: string;
+};
+export function createApp(db: Database, options: Options) {
+  const app = express();
+  app.disable("x-powered-by");
+  app.use(helmet(), express.json({ limit: "8kb", strict: true }));
+  app.use((_, res, next) => {
+    res.set("Cache-Control", "no-store");
+    res.set("X-Request-ID", randomUUID());
+    next();
+  });
+  app.get("/health/live", (_, res) => res.json({ ok: true }));
+  app.get("/health/ready", async (_, res) => {
+    await db.rows("SELECT id FROM sources LIMIT 1");
+    res.json({ ok: true });
+  });
+  app.use(
+    "/v1",
+    rateLimit({
+      windowMs: 60000,
+      limit: 180,
+      legacyHeaders: false,
+      standardHeaders: "draft-8",
+      message: { error: "Rate limit exceeded" },
+    }),
+  );
+  app.get("/v1/standards", async (req, res) => {
+    const { q, language, offset, limit } = z
+      .strictObject({
+        limit: z.coerce.number().int().min(1).max(30).default(12),
+        offset: z.coerce.number().int().min(0).max(10000).default(0),
+        q: z.string().max(120).default(""),
+        language: lang.default("en"),
+      })
+      .parse(req.query);
+    res.json((await search(db, language, q, options.ai, offset, limit)).items);
+  });
+  app.post("/v1/ask", async (req, res) =>
+    res.json(await answer(db, query.parse(req.body), options.ai)),
+  );
+  app.get("/v1/labs", async (req, res) => {
+    const { edition, tests, city } = z
+      .strictObject({
+        edition: z.enum(["2019", "2025"]),
+        tests: z.enum(["A", "B", "A,B"]),
+        city: z.enum(["Jodhpur", "Jaipur"]),
+      })
+      .parse(req.query);
+    const { byId } = await records(db, "en");
+    const source = byId.get("labs");
+    res.json({
+      source,
+      leads: labLeads(byId.get("limsToys"), edition),
+      example: options.fixtures,
+      sites: options.fixtures ? matchLabs(edition, tests.split(","), city) : [],
+    });
+  });
+  app.post("/v1/feedback", async (req, res) => {
+    const { interactionId, reason } = report.parse(req.body);
+    const [row] = await db.rows(
+      `INSERT INTO feedback(id,interaction_id,reason)
+    SELECT $1,id,$3 FROM interactions WHERE id=$2 ON CONFLICT(interaction_id,reason)
+    DO UPDATE SET reason=EXCLUDED.reason RETURNING id`,
+      [randomUUID(), interactionId, reason],
+    );
+    if (!row) throw new Failure(404, "Interaction not found");
+    res.status(201).json(row);
+  });
+  if (options.origin) app.use("/v1/private", privateApi(db, options.origin));
+  app.use(
+    "/v1/admin",
+    async (req, res, next) => {
+      if (options.requireAccounts) {
+        res.locals.account = await principal(db, req.get("x-case-token"));
+        if (!res.locals.account) throw new Failure(401, "Passkey session required");
+      }
+      next();
+    },
+    admin(
+      db,
+      options.editor,
+      options.reviewer,
+      options.requireAccounts
+        ? { editor: options.editorAccount, reviewer: options.reviewerAccount }
+        : undefined,
+    ),
+  );
+  app.use((_, res) => res.status(404).json({ error: "Not found" }));
+  const handler: ErrorRequestHandler = (err, _req, res, _next) => {
+    if (err instanceof Failure) {
+      res.status(err.status).json({ error: err.message });
+      return;
+    }
+    if (err instanceof z.ZodError || err.status === 400 || err.status === 413) {
+      res.status(err.status === 413 ? 413 : 400).json({ error: "Invalid request" });
+      return;
+    }
+    console.error("Request failed", res.getHeader("X-Request-ID"), err?.code ?? "internal");
+    res.status(500).json({ error: "Unable to complete request" });
+  };
+  app.use(handler);
+  return app;
+}

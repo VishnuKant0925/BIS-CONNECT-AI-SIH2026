@@ -1,0 +1,40 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: ci-only-local
+          POSTGRES_DB: test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U test" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: npm ci
+      - run: npm run setup
+      - run: npm run models:full
+      - run: npm run eval:search
+      - run: npm run test:recovery
+      - run: npm run check
+        env:
+          TEST_DATABASE_URL: postgresql://test:ci-only-local@localhost:5432/test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: docker compose build
+        env:
+          POSTGRES_PASSWORD: ci-only-local
+          BIS_ORIGIN: https://bis.example.org
+          EDITOR_KEY: ci-build-only-never-used-at-runtime-1
+          REVIEWER_KEY: ci-build-only-never-used-at-runtime-2

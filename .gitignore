@@ -1,0 +1,47 @@
+node_modules/
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.*
+!.env.example
+.local/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.agent/
+
+# Downloaded model weights outside .local
+*.onnx
+*.onnx.data
+*.gguf
+
+# Local TLS keys, credential bundles and PostgreSQL backups
+*.key
+*.pem
+*.p12
+*.pfx
+*.pgdump
+*.dump
+*.sql.gz
+
+# Additional local build and test artifacts
+out/
+.vercel/
+.eslintcache
+.nyc_output/
+.coverage
+.coverage.*
+htmlcov/
+blob-report/
+playwright/.cache/
