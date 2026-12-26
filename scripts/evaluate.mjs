@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import { database, migrate } from "../apps/api/src/db.ts";
 import { seed } from "../apps/api/src/seed.ts";
@@ -7,6 +8,8 @@ import { search, denseBaseline } from "../apps/api/src/search.ts";
 import { answer } from "../apps/api/src/assistant.ts";
 import assert from "node:assert/strict";
 
+const results = [];
+const grounded = [];
 const previous = JSON.parse(await readFile("tests/search-cases.json", "utf8"));
 // The Phase 2 fixture stays frozen. The new release includes evaporative air coolers.
 const sets = {
@@ -77,7 +80,7 @@ try {
           console.log(mode, "miss", language, q, id, "got", ids.slice(0, 3));
       }
       const positive = cases.length - negative;
-      console.log({
+      const result = {
         mode,
         suite,
         recallAt5: r5,
@@ -88,7 +91,9 @@ try {
         reject,
         modelMatches: hybrid,
         p95ms: Math.ceil(latency.sort((a, b) => a - b)[Math.floor(latency.length * 0.95)]),
-      });
+      };
+      results.push(result);
+      console.log(result);
       if (mode === "hybrid")
         assert.ok(
           hybrid >= Math.min(20, Math.ceil(positive / 2)) &&
@@ -108,7 +113,53 @@ try {
     assert.equal(a.standards[0].id, id);
     assert.ok(a.blocks[0].text.includes(a.standards[0].designation));
     assert.equal(a.blocks[0].sources[0].locator, a.standards[0].source.locator);
+    grounded.push({
+      id,
+      language,
+      generation: a.retrieval.generation,
+      version: a.standards[0].source.version,
+    });
   }
+  const inputs = {};
+  for (const name of [
+    "apps/api/data/release.json",
+    "apps/api/data/guide-index.json",
+    "apps/api/src/search.ts",
+    "apps/api/src/language.ts",
+    "apps/api/src/evidence.ts",
+    "apps/api/src/guidance.ts",
+    "apps/api/src/rag.ts",
+    "services/ai/weights.py",
+    "tests/expanded-search.json",
+    "tests/search-cases.json",
+    "tests/paraphrases.json",
+  ]) {
+    const contents = (await readFile(name, "utf8")).replaceAll("\r\n", "\n");
+    inputs[name] = createHash("sha256").update(contents).digest("hex");
+  }
+  const data = async (f) => JSON.parse(await readFile("apps/api/data/" + f + ".json", "utf8"));
+  const products = await data("release"),
+    guides = await data("guide-index");
+  await mkdir(".local", { recursive: true });
+  await writeFile(
+    ".local/release-evaluation.json",
+    JSON.stringify(
+      {
+        time: new Date().toISOString(),
+        commit: process.env.GITHUB_SHA ?? null,
+        suite: "development regression",
+        independentReview: false,
+        products: products.version,
+        guides: guides.version,
+        encoder: products.model,
+        inputs,
+        results,
+        grounded,
+      },
+      null,
+      2,
+    ) + "\n",
+  );
 } finally {
   child.kill("SIGTERM");
   await db.close();

@@ -1,14 +1,17 @@
 import { reminders } from "./reviews.js";
 import { mkdir } from "node:fs/promises";
 import pino from "pino";
-import { config, embedded } from "./config.js";
+import { verifyRuntime } from "./runtime.js";
+import { config, embedded, requireServerConfig } from "./config.js";
 import { database, migrate } from "./db.js";
 import { seed } from "./seed.js";
 import { createApp } from "./app.js";
+requireServerConfig();
 const log = pino();
 const path = config.NODE_ENV === "test" ? "memory://" : embedded;
 if (!config.DATABASE_URL && path !== "memory://") await mkdir(path, { recursive: true });
-const db = await database(config.DATABASE_URL, path);
+const db = await database(config.DATABASE_URL, path, undefined, config.DB_POOL_SIZE);
+if (config.NODE_ENV === "production") await verifyRuntime(db);
 if (!config.DATABASE_URL) {
   await migrate(db);
   await seed(db, true);
@@ -24,7 +27,17 @@ async function reviewNotice() {
 await reviewNotice();
 const reviewTimer = setInterval(() => void reviewNotice(), 6 * 60 * 60 * 1000);
 reviewTimer.unref();
+let stopping = false;
+const cleanup = setInterval(() => {
+  void db
+    .rows("DELETE FROM request_budgets WHERE expires_at < now()")
+    .catch(() => log.error("Rate budget cleanup failed"));
+}, 5 * 60000);
+cleanup.unref();
 const app = createApp(db, {
+  draining: () => stopping,
+  maxInflight: config.MAX_INFLIGHT,
+  shared: config.NODE_ENV === "production" ? { key: config.RATE_KEY! } : undefined,
   ai: config.AI_URL,
   origin:
     config.BIS_ORIGIN ?? (config.NODE_ENV === "production" ? undefined : "http://localhost:3000"),
@@ -44,6 +57,9 @@ const server = app.listen(
 server.requestTimeout = 15000;
 server.headersTimeout = 10000;
 function stop() {
+  if (stopping) return;
+  stopping = true;
+  clearInterval(cleanup);
   clearInterval(reviewTimer);
   server.close(async () => {
     await db.close();

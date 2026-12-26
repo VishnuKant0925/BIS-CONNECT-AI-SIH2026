@@ -13,7 +13,7 @@ test("toy clarification, changed product and issue report", async ({ page }) => 
   await expect(page.getByText("IS 9873 (Part 1):2019", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Battery-powered toy" }).click();
   await expect(page.getByText("IS 15644", { exact: true })).toBeVisible();
-  await page.getByText("Report an issue").click();
+  await page.getByRole("button", { name: "Report an issue", exact: true }).click();
   await page.getByText("Unclear").click();
   await expect(page.getByText(/Your report/)).toBeVisible();
   expect(errors).toEqual([]);

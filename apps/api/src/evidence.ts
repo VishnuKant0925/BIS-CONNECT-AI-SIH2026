@@ -34,7 +34,7 @@ export async function validateClaims(s: Sql, a: Answer) {
    JOIN source_versions v ON (s.id,s.version)=(v.source_id,v.version)
    WHERE s.state='published' AND CURRENT_DATE BETWEEN v.checked AND review_until(s.id,v.checked)
    AND s.id IN (SELECT jsonb_array_elements_text($1::jsonb))
-   ORDER BY s.id FOR SHARE OF s,v`,
+   ORDER BY s.id FOR SHARE OF s`,
     [JSON.stringify(keys)],
   );
   if (keys.length !== active.length) return false;

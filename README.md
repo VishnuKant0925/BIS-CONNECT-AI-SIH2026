@@ -1,12 +1,12 @@
 # BIS Connect AI
 
-An independent bilingual assistant for the SIH26107 problem statement. This Phase 3 build helps users identify candidate Indian Standards, see the provenance of a response and reach the appropriate official service. It cannot grant a licence, authenticate a mark or determine legal compliance.
+An independent bilingual assistant for the SIH26107 problem statement. This Phase 4 build helps users identify candidate Indian Standards, see the provenance of a response and reach the appropriate official service. It cannot grant a licence, authenticate a mark or determine legal compliance.
 
-See the [developer notebook](.agent/README.md) for the plan, coding strategy, measured results and a file-by-file change record. Run `npm.cmd run changes -- --phase3` for the Phase 3 change list. Use `npm.cmd run changes` to find subsequent edits.
+Start with the [Phase 4 deployment runbook](docs/phase-4.md) and [release decision record](docs/release-review.md). Run `npm.cmd run changes` to inspect changes. The original workstation also has a private development notebook under `.agent`. It stays out of Git.
 
-## Phase 3 preview
+## Local preview
 
-On this configured machine run `npm.cmd run preview:phase3` with ports 3000, 4000 and 8000 available. It uses a dedicated local PGlite directory and refuses hosted database configuration. The regular development command keeps the earlier cases and source decisions. There, the new version of an existing product list stays staged until the reviewer approves it. Do not start both modes at once.
+On this configured machine run `npm.cmd run preview` with ports 3000, 4000 and 8000 available. It uses a dedicated local PGlite directory and refuses hosted database configuration. The regular development command keeps the earlier cases and source decisions. There, the new version of an existing product list stays staged until the reviewer approves it. Do not start both modes at once.
 
 Try **Two factories, one licence?**, **CRS sample and CRS test report**, **दो कारखाने, एक लाइसेंस?** or search for **IS १६२४०:२०२३**. Support varies by product and script. English and Hindi are the two answer languages.
 
@@ -54,26 +54,18 @@ npm.cmd run eval:search
 npm.cmd run test:recovery
 npm.cmd run build
 npm.cmd run test:e2e
+npm.cmd run test:gateway
+npm.cmd run test:pilot
 .\.venv\Scripts\python.exe services/ai/evaluate.py
 ```
 
-The check command runs TypeScript checks, ESLint, API integration tests and Python tests. The Python evaluation measures intent routing. The search command compares keyword, dense and hybrid search and checks two generated answers. [Phase 3 verification](.agent/04-validation.md) and [the original validation notes](docs/validation.md) describe its limits and the field pilot. [Architecture](docs/architecture.md) covers routes, data flows, roles and security.
+The check command runs TypeScript checks, ESLint, API integration tests and Python tests. The Python evaluation measures intent routing. The search command compares keyword, dense and hybrid search and checks two generated answers. [Phase 4 verification](docs/phase-4.md) and [the original validation notes](docs/validation.md) describe its limits and the field pilot. [Architecture](docs/architecture.md) covers routes, data flows, roles and security.
 
 ## Deployment rehearsal
 
 The stack uses Next.js, React, Tailwind, strict TypeScript, Express, FastAPI, scikit-learn and PostgreSQL with pgvector. Libraries and fonts are installed locally. There is no third-party AI request in the default path.
 
-For Docker Compose, use a separate private environment file with POSTGRES_PASSWORD (URL-safe), EDITOR_KEY and REVIEWER_KEY (different random secrets of at least 32 characters) and BIS_ORIGIN (canonical HTTPS origin without trailing slash). Bind separate accounts as explained in [Phase 2 operations](docs/phase-2.md). Supply fresh staging values, never the OneDrive development credentials. With Docker running, use
-
-```powershell
-docker compose --env-file .env.staging up --build -d
-docker compose --env-file .env.staging ps
-docker compose --env-file .env.staging down
-```
-
-Compose creates a persistent database volume and runs a migration and seed job before starting the API. Production-mode seed records are staged until a reviewer approves them. The fictional lab directory cannot be enabled in production. The web port is bound to loopback. Database, API and AI ports are private to the Compose network.
-
-For managed PostgreSQL, provision pgvector, configure DATABASE_URL with verified TLS, run the compiled apps/api/dist/manage.js migrate and seed commands in separate deployment jobs using the owner role, and run the application with a restricted role. The prune command deletes interactions older than 30 days except those with unresolved feedback. Review retention obligations before scheduling it. CI includes a PostgreSQL service and image builds. The local checks do not establish that a Docker host has run them.
+The Compose stack is designed for an invited Linux x64 rehearsal. It binds the TLS gateway to loopback, reads separate secret files, stages imported evidence and uses a restricted API role. The previous environment-only deployment instructions have changed. Follow the [deployment runbook](docs/phase-4.md) before starting containers. Local development remains on port 3000.
 
 ## Public release blockers
 

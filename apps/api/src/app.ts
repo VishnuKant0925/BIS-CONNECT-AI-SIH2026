@@ -1,4 +1,5 @@
 import express, { type ErrorRequestHandler } from "express";
+import { concurrency, coverage, sharedLimits, telemetry, type SharedLimits } from "./operations.js";
 import { randomUUID } from "node:crypto";
 import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
@@ -14,6 +15,9 @@ import { matchLabs } from "./labs.js";
 import type { Database } from "./db.js";
 
 type Options = {
+  maxInflight?: number;
+  shared?: SharedLimits;
+  draining?: () => boolean;
   ai: string;
   fixtures: boolean;
   editor?: string;
@@ -26,7 +30,8 @@ type Options = {
 export function createApp(db: Database, options: Options) {
   const app = express();
   app.disable("x-powered-by");
-  app.use(helmet(), express.json({ limit: "8kb", strict: true }));
+  app.use(helmet());
+  const metrics = telemetry();
   app.use((_, res, next) => {
     res.set("Cache-Control", "no-store");
     res.set("X-Request-ID", randomUUID());
@@ -34,19 +39,33 @@ export function createApp(db: Database, options: Options) {
   });
   app.get("/health/live", (_, res) => res.json({ ok: true }));
   app.get("/health/ready", async (_, res) => {
-    await db.rows("SELECT id FROM sources LIMIT 1");
-    res.json({ ok: true });
+    if (options.draining?.()) {
+      res.status(503).json({ ok: false });
+      return;
+    }
+    try {
+      await db.rows("SELECT 1 FROM active_evidence,request_budgets LIMIT 0");
+      res.json({ ok: true });
+    } catch {
+      res.status(503).json({ ok: false });
+    }
   });
+  app.get("/metrics", (_, res) => res.type("text/plain").send(metrics.render()));
+  app.use("/v1", metrics.observe, concurrency(options.maxInflight ?? 64));
   app.use(
     "/v1",
-    rateLimit({
-      windowMs: 60000,
-      limit: 180,
-      legacyHeaders: false,
-      standardHeaders: "draft-8",
-      message: { error: "Rate limit exceeded" },
-    }),
+    options.shared
+      ? sharedLimits(db, options.shared)
+      : rateLimit({
+          windowMs: 60000,
+          limit: 180,
+          legacyHeaders: false,
+          standardHeaders: "draft-8",
+          message: { error: "Rate limit exceeded" },
+        }),
   );
+  app.use(express.json({ limit: "8kb", strict: true, inflate: false }));
+  app.get("/v1/coverage", async (_, res) => res.json(await coverage(db)));
   app.get("/v1/standards", async (req, res) => {
     const { q, language, offset, limit } = z
       .strictObject({
@@ -89,7 +108,7 @@ export function createApp(db: Database, options: Options) {
     if (!row) throw new Failure(404, "Interaction not found");
     res.status(201).json(row);
   });
-  if (options.origin) app.use("/v1/private", privateApi(db, options.origin));
+  if (options.origin) app.use("/v1/private", privateApi(db, options.origin, !!options.shared));
   app.use(
     "/v1/admin",
     async (req, res, next) => {
@@ -106,12 +125,17 @@ export function createApp(db: Database, options: Options) {
       options.requireAccounts
         ? { editor: options.editorAccount, reviewer: options.reviewerAccount }
         : undefined,
+      !!options.shared,
     ),
   );
   app.use((_, res) => res.status(404).json({ error: "Not found" }));
   const handler: ErrorRequestHandler = (err, _req, res, _next) => {
     if (err instanceof Failure) {
       res.status(err.status).json({ error: err.message });
+      return;
+    }
+    if (err.status === 415) {
+      res.status(415).json({ error: "Unsupported content" });
       return;
     }
     if (err instanceof z.ZodError || err.status === 400 || err.status === 413) {

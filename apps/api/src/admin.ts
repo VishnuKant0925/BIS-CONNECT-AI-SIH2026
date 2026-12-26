@@ -27,9 +27,10 @@ export function admin(
   editor?: string,
   reviewer?: string,
   accounts?: { editor?: string; reviewer?: string },
+  shared = false,
 ) {
   const router = Router();
-  router.use(rateLimit({ limit: 40, windowMs: 60000, legacyHeaders: false }));
+  if (!shared) router.use(rateLimit({ limit: 40, windowMs: 60000, legacyHeaders: false }));
   router.use(async (req, res, next) => {
     const token = req.get("authorization")?.match(/^Bearer (.+)$/)?.[1] ?? "";
     const actor = matches(token, editor) ? "editor" : matches(token, reviewer) ? "reviewer" : null;

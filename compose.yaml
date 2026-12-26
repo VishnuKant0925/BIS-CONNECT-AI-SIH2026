@@ -1,13 +1,26 @@
 name: bis-connect
+
+x-hardened: &hardened
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=128m,mode=1777"]
+  init: true
+  pids_limit: 256
+  logging:
+    driver: local
+    options: {max-size: "10m", max-file: "3"}
+
 services:
   db:
-    image: pgvector/pgvector:pg17
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
     environment:
       POSTGRES_USER: bis
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a URL-safe POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD_FILE: /run/secrets/owner
       POSTGRES_DB: bis
-    volumes:
-      - data:/var/lib/postgresql/data
+    secrets: [owner]
+    volumes: ["data:/var/lib/postgresql/data"]
+    networks: [database]
     healthcheck:
       test: ["CMD-SHELL","pg_isready -U bis -d bis"]
       interval: 5s
@@ -15,38 +28,55 @@ services:
       retries: 12
     restart: unless-stopped
   init:
+    <<: *hardened
     build: {context: ., target: api}
+    networks: [database]
     environment:
-      DATABASE_URL: postgresql://bis:${POSTGRES_PASSWORD}@db:5432/bis
+      BIS_DB_ROLE: bis
+      BIS_DB_PASSWORD_FILE: /run/secrets/owner
+      RUNTIME_PASSWORD_FILE: /run/secrets/runtime
+    secrets: [owner,runtime]
     depends_on:
       db: {condition: service_healthy}
-    command: ["sh","-c","node apps/api/dist/manage.js migrate && node apps/api/dist/manage.js seed"]
+    command: ["sh","-ec","node apps/api/dist/manage.js migrate && node apps/api/dist/manage.js seed && node apps/api/dist/manage.js provision"]
   ai:
+    <<: *hardened
     build: services/ai
+    networks: [inference]
     environment:
       BIS_E5_DIR: /models/encoder/e5
       BIS_QWEN_DIR: /models/generator/qwen
+      HOME: /tmp
     volumes:
       - ./.local/e5:/models/encoder/e5:ro
       - ./.local/qwen:/models/generator/qwen:ro
     restart: unless-stopped
     healthcheck:
-      test: ["CMD","python","-c","import urllib.request as r;r.urlopen('http://localhost:8000/health',timeout=4)"]
+      test: ["CMD","python","-c","import urllib.request as r;r.urlopen('http://127.0.0.1:8000/health',timeout=8)"]
       interval: 30s
-      timeout: 6s
+      timeout: 10s
+      start_period: 90s
       retries: 4
   api:
+    <<: *hardened
     build: {context: ., target: api}
+    networks: [backend,database,inference]
     restart: unless-stopped
+    stop_grace_period: 25s
+    secrets: [runtime,editor,reviewer,rate]
     environment:
-      DATABASE_URL: postgresql://bis:${POSTGRES_PASSWORD}@db:5432/bis
-      EDITOR_KEY: ${EDITOR_KEY:?Set an editor key}
-      REVIEWER_KEY: ${REVIEWER_KEY:?Set a reviewer key}
+      BIS_DB_ROLE: bis_runtime
+      BIS_DB_PASSWORD_FILE: /run/secrets/runtime
+      EDITOR_KEY_FILE: /run/secrets/editor
+      REVIEWER_KEY_FILE: /run/secrets/reviewer
+      RATE_KEY_FILE: /run/secrets/rate
       AI_URL: http://ai:8000
       ENABLE_FIXTURES: "false"
-      BIS_ORIGIN: ${BIS_ORIGIN:?Configure the canonical HTTPS origin}
+      BIS_ORIGIN: ${BIS_ORIGIN:?Configure canonical HTTPS origin}
       EDITOR_ACCOUNT: ${EDITOR_ACCOUNT:-}
       REVIEWER_ACCOUNT: ${REVIEWER_ACCOUNT:-}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+      MAX_INFLIGHT: ${MAX_INFLIGHT:-64}
     depends_on:
       init: {condition: service_completed_successfully}
     healthcheck:
@@ -55,13 +85,50 @@ services:
       timeout: 5s
       retries: 6
   web:
+    <<: *hardened
     build: {context: ., target: web}
+    networks: [frontend,backend]
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777
+      - /srv/apps/web/.next/cache:rw,nosuid,nodev,noexec,size=64m,mode=1777
     restart: unless-stopped
     environment:
       API_ORIGIN: http://api:4000
-      BIS_ORIGIN: ${BIS_ORIGIN:?Configure the canonical HTTPS origin}
-    ports: ["127.0.0.1:3000:3000"]
+      BIS_EDGE: "1"
+      BIS_ORIGIN: ${BIS_ORIGIN:?Configure canonical HTTPS origin}
     depends_on:
       api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+  edge:
+    <<: *hardened
+    image: nginxinc/nginx-unprivileged:stable@sha256:ec0f7ecb1fbd84959ac114e65fb36074ffc97d4d51db0f18ee925162d889dcef
+    entrypoint: ["nginx","-g","daemon off;"]
+    networks: [frontend,ingress]
+    secrets: [certificate,private_key,invites]
+    volumes: ["./deploy/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    ports: ["127.0.0.1:${BIS_PORT:-8443}:8443"]
+    restart: unless-stopped
+    depends_on:
+      web: {condition: service_healthy}
+
+networks:
+  ingress: {}
+  frontend: {internal: true}
+  backend: {internal: true}
+  database: {internal: true}
+  inference: {internal: true}
 volumes:
   data:
+secrets:
+  owner: {file: "${BIS_SECRET_DIR:?Set private secret directory}/owner"}
+  runtime: {file: "${BIS_SECRET_DIR}/runtime"}
+  editor: {file: "${BIS_SECRET_DIR}/editor"}
+  reviewer: {file: "${BIS_SECRET_DIR}/reviewer"}
+  rate: {file: "${BIS_SECRET_DIR}/rate"}
+  certificate: {file: "${BIS_SECRET_DIR}/fullchain.pem"}
+  private_key: {file: "${BIS_SECRET_DIR}/private.key"}
+  invites: {file: "${BIS_SECRET_DIR}/invites"}

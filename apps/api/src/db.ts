@@ -21,13 +21,16 @@ export async function database(
   url?: string,
   folder = "memory://",
   restore?: Blob,
+  poolSize = 10,
 ): Promise<Database> {
   if (restore && (url || folder !== "memory://"))
     throw Error("Recovery drill requires a disposable embedded database");
   if (url) {
     const pool = new pg.Pool({
       connectionString: url,
-      max: 10,
+      max: poolSize,
+      idleTimeoutMillis: 30000,
+      idle_in_transaction_session_timeout: 15000,
       connectionTimeoutMillis: 5000,
       statement_timeout: 10000,
     });

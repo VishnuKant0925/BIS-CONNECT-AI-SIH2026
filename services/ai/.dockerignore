@@ -1,4 +1,8 @@
-__pycache__
-*.pyc
-.env*
-.venv
+**
+!requirements.txt
+!requirements-llm.txt
+!main.py
+!examples.json
+!generator.py
+!encoder.py
+!weights.py

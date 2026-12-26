@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 const permitted =
-  /^(private\/(start|finish|logout|close|cases|cases\/remove)|ask|standards|labs|feedback|admin|admin\/sources\/[a-zA-Z0-9]+|admin\/feedback\/[a-f0-9-]+\/resolve)$/;
+  /^(private\/(start|finish|logout|close|cases|cases\/remove)|coverage|ask|standards|labs|feedback|admin|admin\/sources\/[a-zA-Z0-9]+|admin\/feedback\/[a-f0-9-]+\/resolve)$/;
 type Context = { params: Promise<{ path: string[] }> };
 async function proxy(request: NextRequest, ctx: Context) {
   const target = (await ctx.params).path.join("/");
@@ -11,6 +11,12 @@ async function proxy(request: NextRequest, ctx: Context) {
   );
   url.search = request.nextUrl.search;
   const headers = new Headers();
+  if (process.env.BIS_EDGE === "1") {
+    const invite = request.headers.get("x-bis-invite");
+    if (!invite || !/^[a-zA-Z0-9_.-]{1,64}$/.test(invite))
+      return new Response(null, { status: 403 });
+    headers.set("x-bis-invite", invite);
+  }
   const secure = process.env.BIS_ORIGIN?.startsWith("https://") ?? false;
   const name = secure ? "__Host-bis" : "bis-local";
   const accountRoute = target.startsWith("private/");
@@ -23,7 +29,7 @@ async function proxy(request: NextRequest, ctx: Context) {
     if (token) headers.set("x-case-token", token);
   }
   if (target.startsWith("admin"))
-    headers.set("authorization", request.headers.get("authorization") ?? "");
+    headers.set("authorization", "Bearer " + (request.headers.get("x-bis-role-key") ?? ""));
   let body: string | undefined;
   if (request.method === "POST") {
     if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
@@ -54,6 +60,17 @@ async function proxy(request: NextRequest, ctx: Context) {
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
+    const diagnostic: Record<string, string> = {};
+    for (const name of [
+      "x-request-id",
+      "retry-after",
+      "ratelimit-limit",
+      "ratelimit-remaining",
+      "ratelimit",
+    ]) {
+      const value = response.headers.get(name);
+      if (value) diagnostic[name] = value;
+    }
     const token = response.headers.get("x-session-token");
     const setCookie = target === "private/finish" && response.ok && !!token;
     const clearCookie = target === "private/logout" || (target === "private/close" && response.ok);
@@ -62,6 +79,7 @@ async function proxy(request: NextRequest, ctx: Context) {
       headers: {
         "content-type": response.headers.get("content-type") ?? "application/json",
         "cache-control": "no-store",
+        ...diagnostic,
         ...(setCookie || clearCookie
           ? {
               "Set-Cookie":

@@ -24,11 +24,11 @@ export async function principal(db: Database, token?: string) {
   );
   return session?.owner_id;
 }
-export function privateApi(db: Database, origin: string) {
+export function privateApi(db: Database, origin: string, shared = false) {
   const router = Router(),
     rpID = new URL(origin).hostname;
   const fail = () => new Failure(401, "Passkey verification failed");
-  router.use(rateLimit({ limit: 60, windowMs: 60000, legacyHeaders: false }));
+  if (!shared) router.use(rateLimit({ limit: 60, windowMs: 60000, legacyHeaders: false }));
   router.post("/start", async (req, res) => {
     const { kind } = z.strictObject({ kind: z.enum(["create", "login"]) }).parse(req.body);
     const account = randomUUID(),

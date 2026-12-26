@@ -5,10 +5,10 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     services:
       postgres:
-        image: pgvector/pgvector:pg17
+        image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
         env:
           POSTGRES_USER: test
           POSTGRES_PASSWORD: ci-only-local
@@ -22,6 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run setup
       - run: npm run models:full
       - run: npm run eval:search
@@ -32,9 +33,16 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      - run: docker compose build
-        env:
-          POSTGRES_PASSWORD: ci-only-local
-          BIS_ORIGIN: https://bis.example.org
-          EDITOR_KEY: ci-build-only-never-used-at-runtime-1
-          REVIEWER_KEY: ci-build-only-never-used-at-runtime-2
+      - run: npm run test:gateway
+      - run: npm run test:pilot
+      - run: bash deploy/rehearse.sh
+      - name: Save non-sensitive release evaluation
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-evaluation
+          path: |
+            .local/release-evaluation.json
+            .local/load-40.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

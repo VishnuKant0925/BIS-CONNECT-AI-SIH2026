@@ -60,9 +60,11 @@ for (const [bin, args, cwd] of services.reverse()) {
   }
   const env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1" };
   if (cwd !== "apps/api") {
-    delete env.EDITOR_KEY;
-    delete env.REVIEWER_KEY;
-    delete env.DATABASE_URL;
+    for (const key of Object.keys(env))
+      if (
+        /^(?:EDITOR_|REVIEWER_|RATE_KEY|BIS_DB_|POSTGRES_|RUNTIME_PASSWORD|DATABASE_URL)/.test(key)
+      )
+        delete env[key];
   }
   if (env.BIS_E2E) {
     delete env.DATABASE_URL;

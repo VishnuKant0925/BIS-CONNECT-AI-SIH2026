@@ -7,7 +7,7 @@ export async function request<T>(path: string, body?: unknown, key?: string): Pr
     cache: "no-store",
     headers: {
       "Content-Type": "application/json",
-      ...(key ? { Authorization: "Bearer " + key } : {}),
+      ...(key ? { "X-BIS-Role-Key": key } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,
   });

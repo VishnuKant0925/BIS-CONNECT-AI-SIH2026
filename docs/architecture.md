@@ -4,7 +4,7 @@ The public client calls only the Next.js same-origin route under /api. That prox
 
 ## Phase 3 evidence lifecycle
 
-Versioned products and short original service answers reference published pages. Migration 004 defines the review window and active view. Search admits only current evidence. Exact identifiers bypass vector ranking. Guide aliases can select an answer while a dense-only suggestion requires confirmation. Before writing the anonymous interaction, the API validates links, versions and row or guide locators again inside a transaction. See the [coding walkthrough](../.agent/02-coding-strategy.md) and [operations record](../.agent/04-validation.md) for detailed controls and their limits.
+Versioned products and short original service answers reference published pages. Migration 004 defines the review window and active view. Search admits only current evidence. Exact identifiers bypass vector ranking. Guide aliases can select an answer while a dense-only suggestion requires confirmation. Before writing the anonymous interaction, the API validates links, versions and row or guide locators again inside a transaction. See the [deployment runbook](phase-4.md) for controls and remaining limits.
 
 ## Component map
 
@@ -30,12 +30,14 @@ Versioned products and short original service answers reference published pages.
 
 Development uses one PGlite owner process. Hosted environments require PostgreSQL with pgvector. The database reserves a vector column for permitted passages and rejects inserts against link-only sources. The five legacy navigation records remain bounded. The product index joins active source versions, uses exact, GIN and HNSW indexes, and pages results. See [Phase 2](phase-2.md) for releases, private accounts and retrieval evaluation. Do not turn a link-only entry into licensed content through the API.
 
-The production-like Compose stack exposes only the web port on loopback. Production review requires both the assigned passkey session and a role key. Validate the identity binding and recovery process before public access. Set per-client rate limits at the trusted ingress. Express currently also enforces a shared in-process limit for the web proxy. Use a shared limiter for replicas. Apply TLS, secret management, least-privilege database roles, redacted logs, container image scanning, tested backups and incident procedures before a real deployment.
+The Compose gateway is the only published port. It terminates TLS, authenticates invitees, strips their Basic credentials and replaces the invite header. The web proxy passes the resulting identity to the API on an isolated network. Per-minute, keyed counters are shared by API replicas through PostgreSQL. Operator endpoints also require a passkey session bound to the role and an independent operator key. The API role cannot alter indexed evidence, edit existing source versions or erase audit history. A separate deployment job owns migrations, data imports and role provisioning. See [Phase 4](phase-4.md) before changing network or role boundaries.
 
 ## Interface summary
 
 | Route on Express | Purpose |
 | --- | --- |
+| GET /v1/coverage | Live published product and guide counts and next review date |
+| GET /metrics | Internal aggregate request and timing metrics |
 | GET /health/live and /health/ready | Process and database health |
 | GET /v1/standards?q=IS%209873&language=en | Exact, multilingual and hybrid search |
 | POST /v1/ask | Text, language, optional facts and ISO asOf date for the illustrative toy window |

@@ -761,3 +761,79 @@ input {
   padding: 12px;
   background: white;
 }
+footer .wrap > div {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.scopeLink:hover {
+  color: var(--blue);
+}
+.scopeSheet {
+  margin: auto;
+  border: 0;
+  background: white;
+  color: var(--navy);
+  border-radius: 22px;
+  padding: clamp(20px, 4vw, 32px);
+  width: min(92vw, 560px);
+  max-height: 88dvh;
+  overscroll-behavior: contain;
+  font-size: 15px;
+  line-height: 1.55;
+  box-shadow: 0 25px 70px #071c4840;
+}
+.scopeSheet::backdrop {
+  background: #0a1d41a6;
+}
+.scopeSheet h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.scopeSheet h3 {
+  font-weight: 800;
+  margin-top: 18px;
+}
+.scopeSheet p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.scopeHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.scopeHeading > svg {
+  color: var(--blue);
+}
+.scopeHeading button {
+  margin-left: auto;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--light);
+}
+.scopeStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  background: var(--light);
+  padding: 16px 20px;
+  border-radius: 14px;
+  margin: 18px 0;
+  font-size: 14px;
+}
+.scopeStats b {
+  display: block;
+  font-size: 25px;
+  color: var(--blue);
+}
+.scopeStats small {
+  width: 100%;
+  font-size: 13px;
+  color: var(--muted);
+}
+.scopeSheet a {
+  margin-top: 18px;
+  font-weight: 700;
+  color: var(--blue);
+}

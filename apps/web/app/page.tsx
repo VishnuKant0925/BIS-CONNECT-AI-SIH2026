@@ -25,6 +25,7 @@ import { Cases, CasePanel } from "../components/cases";
 import { Catalogue, Consumer, LabsPanel } from "../components/tools";
 import { Logo, request, Result, Source, type Tr } from "../components/shared";
 import Link from "next/link";
+import { Scope } from "../components/scope";
 
 type View = "home" | "catalogue" | "lab" | "consumer" | "cases";
 function Feedback({ id, tr }: { id: string; tr: Tr }) {
@@ -436,6 +437,7 @@ export default function Home() {
             )}
           </span>
           <div className="flex gap-6">
+            <Scope tr={tr} />
             <Link href="/review">{tr("Source review", "स्रोत समीक्षा")}</Link>
             <a href="https://www.bis.gov.in/" target="_blank" rel="noreferrer">
               {tr("BIS website", "BIS वेबसाइट")}

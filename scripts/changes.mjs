@@ -3,7 +3,18 @@ import { createHash } from "node:crypto";
 import { readFile, lstat, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
+import { existsSync } from "node:fs";
 const inventory = ".agent/phase3-inventory.json";
+// Fresh GitHub clones deliberately omit the local notebook.
+if (!existsSync(inventory) && process.argv[2] !== "--record") {
+  if (process.argv.includes("--phase3"))
+    throw Error("The historical comparison requires the original local Phase 3 inventory");
+  const status = execFileSync("git", ["status", "--short", "--untracked-files=all"], {
+    encoding: "utf8",
+  });
+  console.log(status.trimEnd() || "Working tree clean");
+  process.exit(process.argv.includes("--check") && status ? 1 : 0);
+}
 const rootFiles = new Set([
   ".dockerignore",
   ".env.example",
@@ -35,8 +46,10 @@ function included(path) {
   )
     return false;
   return (
-    /^(?:\.agent|\.github\/workflows|apps|packages|services|scripts|tests|docs)\//.test(path) &&
-    /(?:\.(?:mjs|js|tsx?|py|sql|in|txt|json|md|css|svg|yaml|yml)|(?:^|\/)(?:Dockerfile|\.dockerignore))$/.test(
+    /^(?:\.agent|\.github\/workflows|apps|packages|services|scripts|tests|docs|deploy)\//.test(
+      path,
+    ) &&
+    /(?:\.(?:mjs|js|sh|conf|tsx?|py|sql|in|txt|json|md|css|svg|yaml|yml)|(?:^|\/)(?:Dockerfile|\.dockerignore))$/.test(
       path,
     )
   );
@@ -93,7 +106,11 @@ if (process.argv[2] === "--record" && process.argv[3]) {
   console.log("Inventory created", original.size, current.size);
 } else {
   const saved = JSON.parse(await readFile(inventory, "utf8"));
-  const previous = new Map(saved.records.filter((r) => r.after).map((r) => [r.path, r.after]));
+  const previous = new Map(
+    saved.records
+      .filter((r) => r.after && !r.path.startsWith(".agent/"))
+      .map((r) => [r.path, r.after]),
+  );
   const changes = (
     process.argv.includes("--phase3") ? saved.records : compare(previous, current)
   ).filter((r) => r.status !== "same");
