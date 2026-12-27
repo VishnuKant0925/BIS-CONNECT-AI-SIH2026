@@ -1,6 +1,8 @@
 import { seedProducts } from "./release.js";
+import { changesRelease } from "./changes.js";
+import { labData } from "./scope.js";
 import { seedGuides } from "./guide-release.js";
-import type { Database } from "./db.js";
+import type { Database, Sql } from "./db.js";
 
 export const references: Record<string, string[]> = {
   limsToys: [
@@ -97,6 +99,63 @@ export const references: Record<string, string[]> = {
     "Question 1",
   ],
 };
+// Bundled data files. A new version waits for a reviewer, like product and guide releases.
+const bundles: Record<string, { ref: [string, string, string]; version: number; checked: string }> =
+  {
+    limsScope: {
+      ref: [
+        "BIS LIMS laboratory scope",
+        "https://lims.bis.gov.in/home/search_is_number/",
+        "Search by IS number",
+      ],
+      version: labData.version,
+      checked: labData.checked,
+    },
+    upcomingOrders: {
+      ref: [
+        "BIS upcoming quality control orders",
+        "https://www.bis.gov.in/upcoming-qcos-notified-and-due-for-implementation/?lang=en",
+        "Enforcement dates",
+      ],
+      ...changesRelease,
+    },
+    endedOrders: {
+      ref: [
+        "BIS Scheme I list, ended orders",
+        "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-1/?lang=en",
+        "Rescinded and withdrawn orders",
+      ],
+      ...changesRelease,
+    },
+    endedMachinery: {
+      ref: [
+        "BIS Scheme X list, machinery",
+        "https://www.bis.gov.in/products-under-compulsory-certification-scheme-x/?lang=en",
+        "Machinery and electrical equipment table",
+      ],
+      ...changesRelease,
+    },
+  };
+async function seedBundles(s: Sql, publish: boolean) {
+  for (const [id, { ref, version, checked }] of Object.entries(bundles)) {
+    const [existing] = await s.rows<{ latest: number }>(
+      "SELECT max(version)::int AS latest FROM source_versions WHERE source_id=$1 HAVING count(*)>0",
+      [id],
+    );
+    if ((existing?.latest ?? 0) >= version) continue;
+    if (!existing)
+      await s.rows("INSERT INTO sources VALUES($1,$2,$3,$4)", [
+        id,
+        ref[0],
+        version,
+        publish ? "published" : "staged",
+      ]);
+    await s.rows(
+      "INSERT INTO source_versions(source_id,version,url,locator,checked,rights) VALUES($1,$2,$3,$4,$5,'link_only')",
+      [id, version, ref[1], ref[2], checked],
+    );
+  }
+}
 // Original navigation labels, not a licensed copy of any standard.
 const catalogue = [
   [
@@ -144,6 +203,7 @@ export async function seed(db: Database, publish: boolean) {
   await db.tx(async (s) => {
     await seedProducts(s, publish);
     await seedGuides(s, publish);
+    await seedBundles(s, publish);
     for (const [key, ref] of Object.entries(references)) {
       await s.rows("INSERT INTO sources VALUES($1,$2,1,$3) ON CONFLICT DO NOTHING", [
         key,

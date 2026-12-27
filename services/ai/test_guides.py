@@ -45,5 +45,5 @@ class GuideEvidence(unittest.TestCase):
             read.side_effect = exc
             with self.assertRaises(type(exc)):
                 listings.fetch_html(url)
-            read.assert_called_once_with(url)
+            read.assert_called_once_with(url, kind="text/html")
         self.assertIsNone(listings.NoRedirect().redirect_request())

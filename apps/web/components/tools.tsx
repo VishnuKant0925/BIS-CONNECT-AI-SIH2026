@@ -1,16 +1,34 @@
 "use client";
 import { useState, useEffect } from "react";
 import { LocalComplaint, VerifiedLabs } from "./preparation";
-import type { Evidence, Lab, LabLead, Standard } from "@bis/contracts";
+import type { Category, Evidence, Lab, LabLead, Standard } from "@bis/contracts";
 import { Search, FlaskConical, ArrowRight } from "lucide-react";
+import { LabFinder } from "./lab-finder";
+import { OrderChangesPanel } from "./order-changes";
 import { request, Result, Source, type Tr } from "./shared";
 export function Catalogue({ tr }: { tr: Tr }) {
   const [term, setTerm] = useState("");
   const [page, setPage] = useState(0);
+  const [scheme, setScheme] = useState("");
+  const [category, setCategory] = useState("");
+  const [groups, setGroups] = useState<Category[]>([]);
   const pageSize = 10;
   const [rows, setRows] = useState<Standard[] | null>(null);
   const [error, setError] = useState(false);
   const language = tr("en", "hi");
+  useEffect(() => {
+    let live = true;
+    request<Category[]>("categories?language=" + language)
+      .then((v) => {
+        if (live) setGroups(v);
+      })
+      .catch(() => {
+        // Browsing by group is optional. Search still works without it.
+      });
+    return () => {
+      live = false;
+    };
+  }, [language]);
   useEffect(() => {
     let stale = false;
     const timer = setTimeout(() => {
@@ -22,7 +40,9 @@ export function Catalogue({ tr }: { tr: Tr }) {
           "&limit=" +
           (pageSize + 1) +
           "&offset=" +
-          page * pageSize,
+          page * pageSize +
+          (scheme && !term.trim() ? "&scheme=" + scheme : "") +
+          (category && !term.trim() ? "&category=" + category : ""),
       )
         .then((v) => {
           if (!stale) {
@@ -38,14 +58,14 @@ export function Catalogue({ tr }: { tr: Tr }) {
       stale = true;
       clearTimeout(timer);
     };
-  }, [term, language, page]);
+  }, [term, language, page, scheme, category]);
   return (
     <>
       <h1>{tr("Standards catalogue", "मानक सूची")}</h1>
       <p>
         {tr(
-          "Search by product in Indian languages, English or Hinglish. Include the IS number, part and year for an exact match.",
-          "उत्पाद भारतीय भाषाओं, अंग्रेज़ी या हिंग्लिश में खोजें। सटीक मिलान के लिए IS संख्या, भाग और वर्ष दें।",
+          "Search by product in English, Hindi or Hinglish. Include the IS number, part and year for an exact match.",
+          "उत्पाद हिंदी, अंग्रेज़ी या हिंग्लिश में खोजें। सटीक मिलान के लिए IS संख्या, भाग और वर्ष दें।",
         )}
       </p>
       <label className="field">
@@ -63,24 +83,19 @@ export function Catalogue({ tr }: { tr: Tr }) {
         />
       </label>
       <div className="prompts followups">
-        {[
-          "Bike helmet",
-          "प्रेशर कुकर",
-          "மடிக்கணினி",
-          "RO purifier",
-          "সিলিং ফ্যান",
-          "IS 302-2-7:2010",
-        ].map((example) => (
-          <button
-            key={example}
-            onClick={() => {
-              setTerm(example);
-              setPage(0);
-            }}
-          >
-            {example}
-          </button>
-        ))}
+        {["Bike helmet", "प्रेशर कुकर", "लैपटॉप", "RO purifier", "छत का पंखा", "IS 302-2-7:2010"].map(
+          (example) => (
+            <button
+              key={example}
+              onClick={() => {
+                setTerm(example);
+                setPage(0);
+              }}
+            >
+              {example}
+            </button>
+          ),
+        )}
         {term && (
           <button
             onClick={() => {
@@ -92,6 +107,49 @@ export function Catalogue({ tr }: { tr: Tr }) {
           </button>
         )}
       </div>
+      {!term.trim() && (
+        <div className="filters">
+          <label>
+            {tr("Browse by scheme", "योजना के अनुसार देखें")}
+            <select
+              value={scheme}
+              onChange={(e) => {
+                setScheme(e.target.value);
+                setRows(null);
+                setPage(0);
+              }}
+            >
+              <option value="">{tr("All entries", "सभी प्रविष्टियाँ")}</option>
+              <option value="I">{tr("Scheme I · ISI mark", "योजना I · ISI चिह्न")}</option>
+              <option value="II">{tr("Scheme II · registration", "योजना II · पंजीकरण")}</option>
+              <option value="IV">
+                {tr("Scheme IV · certificate of conformity", "योजना IV · अनुरूपता प्रमाणपत्र")}
+              </option>
+              <option value="X">{tr("Scheme X · switchgear", "योजना X · स्विचगियर")}</option>
+            </select>
+          </label>
+          {!!groups.length && (
+            <label>
+              {tr("Product group", "उत्पाद समूह")}
+              <select
+                value={category}
+                onChange={(e) => {
+                  setCategory(e.target.value);
+                  setRows(null);
+                  setPage(0);
+                }}
+              >
+                <option value="">{tr("All groups", "सभी समूह")}</option>
+                {groups.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    {g.name} ({g.count})
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
+      )}
       <div aria-live="polite" aria-busy={!rows && !error}>
         {error ? (
           <p role="alert">{tr("Catalogue unavailable. Please try again.", "सूची उपलब्ध नहीं है।")}</p>
@@ -127,6 +185,7 @@ export function Catalogue({ tr }: { tr: Tr }) {
           <p>{tr("No match in the pilot collection.", "इस संग्रह में कोई मिलान नहीं है।")}</p>
         )}
       </div>
+      <OrderChangesPanel key={language} tr={tr} />
       <a
         className="link"
         href="https://www.bis.gov.in/know-your-standard/?lang=en"
@@ -139,7 +198,8 @@ export function Catalogue({ tr }: { tr: Tr }) {
   );
 }
 type Labs = { source?: Evidence; example: boolean; leads: LabLead[]; sites: Lab[] };
-export function LabsPanel({ tr }: { tr: Tr }) {
+export function LabsPanel({ tr, initial = "" }: { tr: Tr; initial?: string }) {
+  const [designation, setDesignation] = useState(initial);
   const [edition, setEdition] = useState("2025"),
     [tests, setTests] = useState("A,B"),
     [city, setCity] = useState("Jodhpur");
@@ -166,15 +226,16 @@ export function LabsPanel({ tr }: { tr: Tr }) {
       <h1>{tr("Find a testing lab", "परीक्षण लैब खोजें")}</h1>
       <p>
         {tr(
-          "Use BIS LIMS to search by IS number. Confirm the exact edition, testing scope, exclusions and recognition with the lab before sending a sample.",
-          "BIS LIMS में IS नंबर खोजें। नमूना भेजने से पहले संस्करण, मान्यता और परीक्षणों की पुष्टि करें।",
+          "Search BIS LIMS entries by product or IS number. Confirm the exact edition, testing scope, exclusions and recognition with the lab before sending a sample.",
+          "BIS LIMS की प्रविष्टियाँ उत्पाद या IS नंबर से खोजें। नमूना भेजने से पहले संस्करण, मान्यता और परीक्षणों की पुष्टि करें।",
         )}
       </p>
       <a className="primary" target="_blank" rel="noreferrer" href="https://lims.bis.gov.in/">
         {tr("Open BIS LIMS", "BIS LIMS खोलें")}
         <ArrowRight size={17} />
       </a>
-      {failed ? (
+      <LabFinder tr={tr} designation={designation} choose={setDesignation} />
+      {designation ? null : failed ? (
         <p role="alert">{tr("Directory unavailable.", "सूची उपलब्ध नहीं है।")}</p>
       ) : (
         data && (

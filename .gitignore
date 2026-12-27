@@ -45,3 +45,36 @@ out/
 htmlcov/
 blob-report/
 playwright/.cache/
+
+# Deployment secrets and private settings
+*.env
+secrets/
+credentials/
+.htpasswd
+/invites
+*.crt
+*.cer
+compose.override.yaml
+
+# Local databases, dumps and backup archives
+*.db
+*.sqlite
+*.sqlite3
+dump.sql
+*.bak
+*.zip
+
+# Other Python environments, caches and model formats
+venv/
+env/
+.mypy_cache/
+.ipynb_checkpoints/
+*.safetensors
+
+# Editor, operating system and Office temporary files
+.idea/
+.claude/settings.local.json
+*.swp
+*.tmp
+[Dd]esktop.ini
+~$*

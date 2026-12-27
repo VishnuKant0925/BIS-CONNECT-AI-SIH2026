@@ -10,7 +10,7 @@ import {
 } from "@simplewebauthn/server";
 import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
-import { lang } from "@bis/contracts";
+import { lang, listingId } from "@bis/contracts";
 import { Failure } from "./admin.js";
 import { followup, savedProducts } from "./search.js";
 import type { Database } from "./db.js";
@@ -160,7 +160,7 @@ export function privateApi(db: Database, origin: string, shared = false) {
   router.post("/cases", async (req, res) => {
     const c = z
       .strictObject({
-        listing: z.string().regex(/^I{1,2}[1-9][0-9]{0,5}$/),
+        listing: listingId,
         version: z.number().int().positive().max(2147483647),
         variant: z.string().trim().min(1).max(100),
       })

@@ -1,10 +1,11 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import type { AdminSource, Review } from "@bis/contracts";
+import type { AdminSource, Insight, Review } from "@bis/contracts";
 import { Logo, request } from "../../components/shared";
 type Desk = Review & {
   actor: string;
+  insights: Insight[];
   drafts: { source_id: string; locator: string; url: string; checked: string }[];
   audit: { id: number; action: string; subject: string; actor: string; reason: string }[];
 };
@@ -111,6 +112,39 @@ export default function Page() {
             Expired evidence is hidden from new answers. Review the source and any affected cases
             before publishing a replacement.
           </p>
+          <h2>Usage, last 30 days</h2>
+          {desk.insights.length ? (
+            <>
+              <p>
+                Topics with many limited or clarifying answers may need more evidence. Counts only.
+                Question text is never stored.
+              </p>
+              <table className="insights">
+                <thead>
+                  <tr>
+                    <th scope="col">Topic</th>
+                    <th scope="col">Answers</th>
+                    <th scope="col">Limited</th>
+                    <th scope="col">Needed detail</th>
+                    <th scope="col">Reported</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {desk.insights.map((row) => (
+                    <tr key={row.intent}>
+                      <th scope="row">{row.intent}</th>
+                      <td>{row.total}</td>
+                      <td>{row.limited}</td>
+                      <td>{row.clarify}</td>
+                      <td>{row.reported}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          ) : (
+            <p>No answers recorded yet.</p>
+          )}
           <h2>Feedback</h2>
           {!desk.issues.length && <p>No reports yet.</p>}
           {desk.issues.map((i) => (

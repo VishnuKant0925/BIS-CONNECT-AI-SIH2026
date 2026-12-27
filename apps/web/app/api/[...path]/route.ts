@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 const permitted =
-  /^(private\/(start|finish|logout|close|cases|cases\/remove)|coverage|ask|standards|labs|feedback|admin|admin\/sources\/[a-zA-Z0-9]+|admin\/feedback\/[a-f0-9-]+\/resolve)$/;
+  /^(private\/(start|finish|logout|close|cases|cases\/remove)|coverage|related|plan|ask|standards|categories|changes|labs|labs\/search|feedback|admin|admin\/sources\/[a-zA-Z0-9]+|admin\/feedback\/[a-f0-9-]+\/resolve)$/;
 type Context = { params: Promise<{ path: string[] }> };
 async function proxy(request: NextRequest, ctx: Context) {
   const target = (await ctx.params).path.join("/");

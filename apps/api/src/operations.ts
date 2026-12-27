@@ -1,6 +1,9 @@
 import { createHmac } from "node:crypto";
 import type { RequestHandler } from "express";
 import type { Sql } from "./db.js";
+import { categories } from "./facts.js";
+import { labData } from "./scope.js";
+import type { Category, Lang } from "@bis/contracts";
 
 export type SharedLimits = { key: string; general?: number; ask?: number };
 const budgets = { general: 180, ask: 30, admin: 40, private: 30, feedback: 20 };
@@ -110,14 +113,33 @@ export function telemetry() {
   return { observe, render };
 }
 
+export async function browse(db: Sql, lang: Lang): Promise<Category[]> {
+  const rows = await db.rows<{ id: string; count: number }>(
+    `SELECT p.category AS id,count(*)::int AS count FROM product_index p
+   JOIN active_evidence s ON (p.source_id,p.version)=(s.id,s.version)
+   WHERE p.category IS NOT NULL GROUP BY p.category`,
+  );
+  return rows
+    .flatMap(({ id, count }) => {
+      const name = categories[id]?.[lang];
+      return name ? [{ id, name, count }] : [];
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, lang));
+}
 export async function coverage(db: Sql) {
-  const [result] = await db.rows<{ products: number; guides: number; nextReview: string | null }>(`
+  const [result] = await db.rows<{
+    products: number;
+    guides: number;
+    labs: boolean;
+    nextReview: string | null;
+  }>(`
   SELECT
    (SELECT count(*)::int FROM product_index p JOIN active_evidence s ON (p.source_id,p.version)=(s.id,s.version)) AS products,
    (SELECT count(*)::int FROM service_guides g JOIN active_evidence s ON (g.source_id,g.version)=(s.id,s.version)) AS guides,
-   (SELECT min(review_until(id,checked))::text FROM active_evidence WHERE id LIKE 'products%' OR id LIKE 'guide%') AS "nextReview"`);
+   EXISTS(SELECT 1 FROM active_evidence WHERE id='limsScope' AND version=${labData.version}) AS labs,
+   (SELECT min(review_until(id,checked))::text FROM active_evidence WHERE id LIKE 'products%' OR id LIKE 'guide%' OR id='limsScope') AS "nextReview"`);
   if (!result) throw Error("Coverage unavailable");
-  return result;
+  return { ...result, labs: result.labs ? labData.labs.length : 0 };
 }
 export function alertConditions(input: {
   api: boolean;

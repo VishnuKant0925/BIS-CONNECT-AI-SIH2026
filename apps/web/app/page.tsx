@@ -26,8 +26,12 @@ import { Catalogue, Consumer, LabsPanel } from "../components/tools";
 import { Logo, request, Result, Source, type Tr } from "../components/shared";
 import Link from "next/link";
 import { Scope } from "../components/scope";
+import { AnswerTools } from "../components/answer-tools";
+import { Certification, type Listing } from "../components/certification";
+import { RelatedPanel } from "../components/related";
 
-type View = "home" | "catalogue" | "lab" | "consumer" | "cases";
+type View = "home" | "catalogue" | "plan" | "lab" | "consumer" | "cases";
+type Turn = { text: string; answer: Answer };
 function Feedback({ id, tr }: { id: string; tr: Tr }) {
   const [state, setState] = useState("closed");
   async function send(reason: string) {
@@ -83,12 +87,16 @@ export default function Home() {
     [error, setError] = useState(false),
     [menu, setMenu] = useState(false);
   const [previous, setPrevious] = useState<{ text: string; context: Facts } | null>(null);
+  // Kept in page memory only. New question or leaving the page clears it.
+  const [history, setHistory] = useState<Turn[]>([]);
+  const [tested, setTested] = useState("");
+  const [planned, setPlanned] = useState<Listing | undefined>();
   const seq = useRef(0);
   const tr: Tr = (en, hi) => (lang === "hi" ? hi : en);
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
-  function go(dest: View) {
+  function go(dest: View, listing?: Listing, designation = "") {
     seq.current++;
     setView(dest);
     setMenu(false);
@@ -97,10 +105,16 @@ export default function Home() {
     setError(false);
     setBusy(false);
     setPrevious(null);
+    setHistory([]);
+    setPlanned(listing);
+    setTested(designation);
     window.scrollTo(0, 0);
   }
   async function ask(text: string, context: Facts = {}, language = lang) {
     if (!text.trim()) return;
+    // A language change repeats the current question, so it is not a new turn.
+    if (previous && result && language === lang)
+      setHistory([...history, { text: previous.text, answer: result }].slice(-10));
     const n = ++seq.current;
     setBusy(true);
     setView("home");
@@ -127,6 +141,7 @@ export default function Home() {
   const nav: [View, string][] = [
     ["home", tr("Assistant", "सहायक")],
     ["catalogue", tr("Standards", "मानक")],
+    ["plan", tr("Certification", "प्रमाणन")],
     ["lab", tr("Testing labs", "परीक्षण लैब")],
     ["consumer", tr("Consumer help", "उपभोक्ता सहायता")],
     ["cases", tr("My cases", "मेरे केस")],
@@ -144,7 +159,7 @@ export default function Home() {
       copy: tr("Explore schemes and application steps.", "योजनाएँ और आवेदन के चरण देखें।"),
       icon: BadgeCheck,
       color: "green",
-      action: "certify" as const,
+      action: "plan" as const,
     },
     {
       name: tr("Testing labs", "परीक्षण लैब"),
@@ -284,15 +299,7 @@ export default function Home() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {explore.map(({ icon: Icon, name, copy, color, action }) => (
-                  <button
-                    key={name}
-                    className="tile"
-                    onClick={() =>
-                      action === "certify"
-                        ? ask(tr("Certification for toys", "खिलौना प्रमाणन"))
-                        : go(action)
-                    }
-                  >
+                  <button key={name} className="tile" onClick={() => go(action)}>
                     <span className={"tileIcon " + color}>
                       <Icon size={23} />
                     </span>
@@ -319,14 +326,42 @@ export default function Home() {
             </div>
             {view === "catalogue" ? (
               <Catalogue tr={tr} />
+            ) : view === "plan" ? (
+              <Certification tr={tr} ask={(text) => ask(text)} initial={planned} />
             ) : view === "lab" ? (
-              <LabsPanel tr={tr} />
+              <LabsPanel key={tested} tr={tr} initial={tested} />
             ) : view === "cases" ? (
               <Cases tr={tr} ask={(text) => ask(text)} />
             ) : view === "consumer" ? (
               <Consumer tr={tr} ask={(x) => ask(x)} />
             ) : (
               <>
+                {!!history.length && (
+                  <section aria-label={tr("Earlier in this conversation", "इस बातचीत में पहले")}>
+                    {history.map((turn) => (
+                      <details key={turn.answer.id} className="turn">
+                        <summary>
+                          {turn.text}
+                          <small>{turn.answer.title}</small>
+                        </summary>
+                        {turn.answer.blocks.map((block, i) => (
+                          <div key={i} className="block">
+                            <h3>{block.heading}</h3>
+                            <p>{block.text}</p>
+                            <div className="citations">
+                              {block.sources.map((s) => (
+                                <Source key={s.id + s.locator} value={s} tr={tr} />
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                        {turn.answer.standards.map((s) => (
+                          <Result key={s.id} item={s} tr={tr} />
+                        ))}
+                      </details>
+                    ))}
+                  </section>
+                )}
                 <div className="bubble">{previous?.text}</div>
                 <section aria-live="polite" aria-busy={busy}>
                   {busy ? (
@@ -394,13 +429,30 @@ export default function Home() {
                               <ArrowRight size={15} />
                             </button>
                           ))}
+                          {result.context.listing && (
+                            <button onClick={() => go("plan", result.context.listing)}>
+                              {tr("Plan certification", "प्रमाणन की योजना")}
+                              <ArrowRight size={15} />
+                            </button>
+                          )}
                           {result.intent === "lab" && (
-                            <button onClick={() => go("lab")}>
+                            <button
+                              onClick={() => go("lab", undefined, result.standards[0]?.designation)}
+                            >
                               {tr("Open lab finder", "लैब खोजें")}
                               <ArrowRight size={15} />
                             </button>
                           )}
                         </div>
+                        <AnswerTools key={"tools" + result.id} answer={result} tr={tr} />
+                        {result.context.listing && (
+                          <RelatedPanel
+                            key={"related" + result.id}
+                            listing={result.context.listing.id}
+                            version={result.context.listing.version}
+                            tr={tr}
+                          />
+                        )}
                         {result.context.listing && (
                           <CasePanel
                             key={"cases" + result.id}

@@ -15,7 +15,10 @@ export async function routeQuestion(text: string, ai: string): Promise<Route> {
       "consumer",
       /complain|grievance|misuse|शिकायत|शिक़ायत|shikayat|cm\s*\/\s*l|r[- ]?number|आर नंबर|verify licence|लाइसेंस जाँच/,
     ],
-    ["hallmark", /hallmark|huid|jewell|\bring\b|gold|सोना|सोने|हॉलमार्क|अंगूठी|anguthi/],
+    [
+      "hallmark",
+      /hallmark|huid|jewell|\bring\b(?! (?:type|slugging|spanner|frame))|gold|सोना|सोने(?! के लिए (?:पलंग|गद्द))|हॉलमार्क|अंगूठी|anguthi/,
+    ],
     ["learning", /training|standards? clubs?|प्रशिक्षण|क्लब/],
     [
       "certification",

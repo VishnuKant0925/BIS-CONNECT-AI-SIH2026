@@ -1,72 +1,181 @@
-# BIS Connect AI
+  # BIS Connect AI
 
-An independent bilingual assistant for the SIH26107 problem statement. This Phase 4 build helps users identify candidate Indian Standards, see the provenance of a response and reach the appropriate official service. It cannot grant a licence, authenticate a mark or determine legal compliance.
+A bilingual assistant that helps people find Indian Standards and use Bureau of Indian Standards (BIS) services. Every answer links to an official source.
 
-Start with the [Phase 4 deployment runbook](docs/phase-4.md) and [release decision record](docs/release-review.md). Run `npm.cmd run changes` to inspect changes. The original workstation also has a private development notebook under `.agent`. It stays out of Git.
+Built for Smart India Hackathon 2026, problem statement [SIH26107](https://sih.gov.in/sih2026PS): *AI-powered Intelligent Assistant for Indian Standards and BIS Services for Industries and Consumers*.
 
-## Local preview
+> **Independent pilot.** This is not a BIS product. It cannot grant a licence, verify a mark or decide legal compliance. Public release is on hold until the [release review](docs/release-review.md) is complete.
 
-On this configured machine run `npm.cmd run preview` with ports 3000, 4000 and 8000 available. It uses a dedicated local PGlite directory and refuses hosted database configuration. The regular development command keeps the earlier cases and source decisions. There, the new version of an existing product list stays staged until the reviewer approves it. Do not start both modes at once.
+**Contents** · [Features](#features) · [Architecture](#architecture) · [Project flowchart](#project-flowchart) · [Quick start](#quick-start) · [Try it](#try-it) · [Commands](#commands) · [Project structure](#project-structure) · [Documentation](#documentation) · [Limits](#limits)
 
-Try **Two factories, one licence?**, **CRS sample and CRS test report**, **दो कारखाने, एक लाइसेंस?** or search for **IS १६२४०:२०२३**. Support varies by product and script. English and Hindi are the two answer languages.
+## Features
 
-## Start locally
+| Who it helps | What they can do |
+| --- | --- |
+| Manufacturers, MSMEs and startups | Describe a product and find candidate standards. Get a certification checklist for Schemes I, II, IV and X or foreign manufacture. Find laboratories by product, state and edition. See which orders are upcoming or ended. |
+| Consumers | Learn how to check a gold HUID, a CM/L licence or an R-number. Draft a complaint that stays on their device. |
+| Students and teachers | Find BIS training and Standards Clubs. |
+| Everyone | Ask in English or Hindi, browse by scheme or product group, listen to an answer or copy it with its sources. |
+| Returning users | Save products to a private account protected by a passkey. |
+| Editors and reviewers | Stage, approve and withdraw sources, handle reports and see which topics lack evidence. |
 
-Use Node 22.15 or newer in the Node 22 line, npm 10 or newer and Python 3.12. Development uses a local database. The full CPU path uses two pinned public models, Python 3.12 and x64 Windows or Linux. Skip the models command for keyword search and extractive responses. See [Phase 2 operations](docs/phase-2.md) for deployment, data refresh and account setup. In the repository root run
+The collection holds:
+
+- **712 product mappings**: 636 in Scheme I, 66 in Scheme II, 2 in Scheme IV and 8 in Scheme X
+- **47 bilingual service guides**
+- **349 laboratories** with 8,157 scope entries for 651 standards, read from the public BIS LIMS search
+- **83 order changes**: 30 enforcement dates and 53 ended orders
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U["User's browser"] --> W["Web app<br/>Next.js, port 3000"]
+    W -->|"approved routes only"| A["API<br/>Express, port 4000"]
+    A --> D[("PostgreSQL + pgvector<br/>PGlite on a local machine")]
+    A -->|"scrubbed text"| M["AI service<br/>FastAPI, port 8000"]
+    M --> C["Intent classifier<br/>TF-IDF + logistic regression"]
+    M --> E["Multilingual E5<br/>search vectors"]
+    M --> Q["Qwen2.5 0.5B<br/>picks an approved sentence"]
+    U -.->|"source links"| B["Official BIS websites"]
+```
+
+The API makes every decision. The AI service has no database access, and all its models run locally, so questions are not sent to an outside AI provider.
+
+## Project flowchart
+
+How one question becomes an answer:
+
+```mermaid
+flowchart TD
+    A["User asks a question<br/>in English or Hindi"] --> B["Check the input and<br/>normalise digits and script"]
+    B --> C{"What is it about?"}
+    C -->|"known words"| D["Rules choose the topic"]
+    C -->|"unclear"| E["Local classifier<br/>suggests the topic"]
+    D --> F{"Asks for clause text or<br/>tries to override the rules?"}
+    E --> F
+    F -->|Yes| G["Limited answer with a link<br/>to the official document"]
+    F -->|No| H{"Which evidence fits?"}
+    H -->|"IS number"| I["Exact match on number,<br/>part and edition"]
+    H -->|"product"| J["Keyword + vector search"]
+    H -->|"BIS process"| K["Reviewed service guide"]
+    H -->|"lab, hallmark, complaint"| L["Guidance and<br/>official service link"]
+    I --> M{"One clear match?"}
+    J --> M
+    M -->|No| N["Ask the user to choose, or<br/>say that nothing matched"]
+    M -->|Yes| O["Qwen picks one of three<br/>approved sentences"]
+    G --> P{"Are all sources still<br/>published and in date?"}
+    K --> P
+    L --> P
+    N --> P
+    O --> P
+    P -->|Yes| Q["Show the answer with sources"]
+    P -->|No| R["Remove the content and<br/>ask the user to search again"]
+```
+
+If the AI service is off, the app still works with keyword search and stored wording.
+
+## Quick start
+
+**You need** Node 22.15 or newer in the 22 line, npm 10 or newer, and Python 3.12. The AI models need 64-bit Windows or Linux.
 
 ```powershell
+git clone https://github.com/VishnuKant0925/BIS-CONNECT-AI-SIH2026.git
+cd BIS-CONNECT-AI-SIH2026
 npm.cmd ci
 npm.cmd run setup
 npm.cmd run models:full
-npm.cmd run dev
+npm.cmd run preview
 ```
 
-Use npm instead of npm.cmd on Linux or macOS. Setup creates .venv, installs pinned Python dependencies, compiles shared contracts and creates .env with two random local review keys if the file does not already exist. Keep that file private. The existing workstation is already set up. For subsequent runs use only the last command. Stop with Ctrl+C. Restart after changing the server, model or shared contracts. Next.js refreshes frontend edits.
+Open <http://localhost:3000>. Use `localhost` rather than `127.0.0.1`, because passkeys depend on it. Press Ctrl+C to stop.
 
-| Service | Local address |
+- On Linux or macOS, type `npm` instead of `npm.cmd`.
+- `models:full` downloads about 630 MB. Skip it to use keyword search only.
+- `setup` creates `.env` with random local review keys. Never commit or share that file.
+- No cloud account or API key is needed.
+
+| Service | Address |
 | --- | --- |
-| App | http://localhost:3000 |
-| Review console | http://localhost:3000/review |
-| API readiness | http://127.0.0.1:4000/health/ready |
-| AI health | http://127.0.0.1:8000/health |
+| App | <http://localhost:3000> |
+| Review console | <http://localhost:3000/review> |
+| API readiness | <http://127.0.0.1:4000/health/ready> |
+| AI health | <http://127.0.0.1:8000/health> |
 
-The API opens local PGlite and applies migrations on startup. Keep a single running owner for the local data directory. For a machine with OneDrive, do not open the same active database on two machines or rely on file sync for a transactional backup. Use a separate hosted database for team use.
+`preview` and `dev` use separate local databases. Do not run them together. An older `dev` database may need a reviewer to publish the newest product list first.
 
-## Walkthrough
+## Try it
 
-1. Select **Wooden toy safety**. Confirm **Non-electric toy**. Compare the 2019 and 2025 references. Select **Battery-powered toy** and check the new primary candidate.
-2. Search for **IS 9873 (Part 1):2019** under Standards. Repeat with Hindi numerals. The pilot has 251 product-to-standard mappings from BIS, 24 bilingual service guides plus five earlier navigation entries. A standard can appear for more than one product.
-3. Ask about a **USB power bank**. Compare the Scheme II list with the dated FAQ. Inspect the limitations before opening the registration service.
-4. Switch to Hindi, open the gold HUID guide and use the official verification channel. Do not paste a real number or personal information.
-5. Under **Testing labs**, change the edition, required tests and city. Look for the listed OSL codes. Confirm current recognition and exclusions directly in LIMS. Fictional examples live in a separate development-only panel.
-6. Report a stale answer. Open **Source review** with the locally generated REVIEWER_KEY. Review an issue or withdraw an entry, then repeat the question in a fresh session. Stage a reviewed revision with EDITOR_KEY, sign out and publish with the reviewer key. Actions are audited. Production additionally requires a verified session bound to the operator's assigned account.
+1. Ask **Bike helmet**, then choose **Is certification compulsory?** The first answer stays above the second.
+2. Open **Related standards**, then **Plan certification**. Switch the place of manufacture and download the plan.
+3. Ask **दो कारखाने, एक लाइसेंस?** in Hindi and open the cited source.
+4. Under **Standards**, search **IS १६२४०:२०२३** or **लैपटॉप**, or browse by scheme and product group. Open **Upcoming and ended orders**.
+5. Ask **helmet** to see the assistant request more detail.
+6. Under **Testing labs**, search **pressure cooker** and filter by state. You can also ask **Industrial safety helmet testing lab in Haryana**.
+7. Use **My cases** to create a passkey and save a product.
+8. Report an answer, then open **Source review** with the `REVIEWER_KEY` from your `.env`.
 
-7. Ask **Bike helmet** and choose **Is certification compulsory?** to inspect the order. Try **helmet** to see the clarification. Search **மடிக்கணினி** under Standards.
-8. Use **My cases** on localhost to create a passkey. Open a product answer to export a preparation sheet or explicitly save a variant. The complaint draft stays in the browser.
+Do not enter real HUIDs, licence numbers, receipts or personal details.
 
-## Development checks
+## Commands
 
-Run the following with ports 3000, 4000 and 8000 free. E2E tests use a built web app, a separate in-memory database and local Chrome. CI uses Playwright Chromium.
+Prefix each with `npm.cmd run` on Windows or `npm run` elsewhere.
 
-```powershell
-npm.cmd run check
-npm.cmd run eval:search
-npm.cmd run test:recovery
-npm.cmd run build
-npm.cmd run test:e2e
-npm.cmd run test:gateway
-npm.cmd run test:pilot
-.\.venv\Scripts\python.exe services/ai/evaluate.py
+| Command | Purpose |
+| --- | --- |
+| `preview` | Start everything with the preview database |
+| `dev` | Start everything with the development database |
+| `check` | Type checks, lint, API tests and Python tests |
+| `build` | Production build |
+| `test:e2e` | Browser tests. Run `build` first. |
+| `test:gateway` | Invitation, role and session checks. Run `build` first. |
+| `eval:search` | Search quality on the project's own test questions |
+| `test:recovery` | Backup and restore rehearsal |
+| `test:pilot` | 40-second mixed load test |
+| `sources:check`, `sources:guides` | Compare stored evidence with the live BIS pages |
+| `sources:labs` | Collect laboratory scope from LIMS. Slow, and safe to stop and resume. |
+| `reviews:due` | List sources close to expiry. Stop the app first. |
+
+Browser tests need ports 3000, 4000 and 8000 free.
+
+## Project structure
+
+```text
+apps/
+  web/              Next.js interface, review console and API proxy
+  api/
+    src/            Search, answers, evidence checks, accounts and review
+    data/           Product labels, guides, search vectors, laboratories and order changes
+    migrations/     Numbered database changes
+    test/           API and database tests
+packages/contracts/ Shared request rules and types
+services/ai/        Intent classifier, encoder, generator and source checkers
+scripts/            Setup, start, evaluation, load and recovery tools
+tests/              Browser tests and search questions
+deploy/             TLS gateway configuration and Linux rehearsal
+docs/               Technical and operating documents
 ```
 
-The check command runs TypeScript checks, ESLint, API integration tests and Python tests. The Python evaluation measures intent routing. The search command compares keyword, dense and hybrid search and checks two generated answers. [Phase 4 verification](docs/phase-4.md) and [the original validation notes](docs/validation.md) describe its limits and the field pilot. [Architecture](docs/architecture.md) covers routes, data flows, roles and security.
+## Documentation
 
-## Deployment rehearsal
+| Document | Read it for |
+| --- | --- |
+| [Technical documentation](docs/technical-documentation.md) | Design, data model, API, security, configuration and testing |
+| [Architecture notes](docs/architecture.md) | Trust boundaries and component responsibilities |
+| [Phase 5](docs/phase-5.md) | Latest features and the match with SIH26107 |
+| [Phase 4](docs/phase-4.md) | Private deployment and operations |
+| [Phase 2](docs/phase-2.md) | Data refresh, retrieval and accounts |
+| [Phase 1](docs/phase-1.md) and [validation](docs/validation.md) | Original scope, model baseline and field study plan |
+| [Release review](docs/release-review.md) | Decisions needed before public access |
 
-The stack uses Next.js, React, Tailwind, strict TypeScript, Express, FastAPI, scikit-learn and PostgreSQL with pgvector. Libraries and fonts are installed locally. There is no third-party AI request in the default path.
+## Limits
 
-The Compose stack is designed for an invited Linux x64 rehearsal. It binds the TLS gateway to loopback, reads separate secret files, stages imported evidence and uses a restricted API role. The previous environment-only deployment instructions have changed. Follow the [deployment runbook](docs/phase-4.md) before starting containers. Local development remains on port 3000.
+- Answers cover selected products only. An empty result does not mean that no standard applies.
+- Standards and clause text are not included, because the project has no permission to index them.
+- Laboratory entries are a dated copy of LIMS, not a live lookup. They cover the listed products only. Confirm with the laboratory before sending a sample.
+- Sources expire unless they are reviewed: 30 days after checking for laboratories and 90 days for the rest. The toy laboratory shortlist is valid through 25 January 2027 and the wider laboratory data through 26 January 2027.
+- A lost passkey cannot be recovered.
+- Search scores come from questions written by the project team. Independent testing is still needed.
+- Public release also needs content permissions, expert review, a supervised pilot and a successful Linux deployment rehearsal.
 
-## Public release blockers
-
-The current build is a working private pilot. Resolve data permissions and obtain domain sign-off. Broaden independently labelled queries, review the expiry windows, expand and revalidate the LIMS shortlist, verify operator identity and rehearse passkey recovery, use least-privilege database roles and trusted edge controls, and validate backups, performance and incident procedures. Keep public deployment disabled until this review is complete.
+No licence file has been added yet, so reuse terms are not defined. BIS names, listings and linked documents belong to their owners.

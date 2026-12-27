@@ -1,4 +1,4 @@
-import { reviewQueue } from "./reviews.js";
+import { insights, reviewQueue } from "./reviews.js";
 import { timingSafeEqual } from "node:crypto";
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
@@ -54,7 +54,14 @@ export function admin(
       await db.rows(`SELECT f.id,reason,intent,resolved,ARRAY(SELECT jsonb_object_keys(i.evidence)) AS "sourceIds"
      FROM feedback f JOIN interactions i ON f.interaction_id=i.id ORDER BY f.created_at DESC LIMIT 100`);
     const audit = await db.rows("SELECT * FROM audit_events ORDER BY id DESC LIMIT 100");
-    res.json({ actor: res.locals.actor, sources, drafts, issues, audit });
+    res.json({
+      actor: res.locals.actor,
+      sources,
+      drafts,
+      issues,
+      audit,
+      insights: await insights(db),
+    });
   });
   router.post("/sources/:id", async (req, res) => {
     const id = z
@@ -70,7 +77,11 @@ export function admin(
       if (!src) throw new Failure(404, "Unknown source");
       if (src.version !== expectedVersion) throw new Failure(409, "Refresh source before acting");
       if (action === "stage") {
-        if (/^(?:productsI{1,2}|guide[A-Z][a-z]+)$/.test(id))
+        if (
+          /^(?:products(?:IV|X|I{1,2})|limsScope|endedOrders|endedMachinery|upcomingOrders|guide[A-Z][a-z]+)$/.test(
+            id,
+          )
+        )
           throw new Failure(409, "Stage a validated evidence release instead");
         if (!draft || src.staged)
           throw new Failure(409, "A new draft is required and only one may be pending");
@@ -98,8 +109,14 @@ export function admin(
       } else if (action === "publish") {
         if (!src.staged && src.state !== "staged")
           throw new Failure(409, "No reviewed draft to publish");
-        const [target] = await s.rows<{ staged_by: string | null; future: boolean }>(
-          "SELECT staged_by,NOT (CURRENT_DATE BETWEEN checked AND review_until(source_id,checked)) AS future FROM source_versions WHERE source_id=$1 AND version=$2",
+        // Versions can have gaps when an older database skipped a release.
+        const [target] = await s.rows<{
+          version: number;
+          staged_by: string | null;
+          future: boolean;
+        }>(
+          `SELECT version,staged_by,NOT (CURRENT_DATE BETWEEN checked AND review_until(source_id,checked)) AS future
+   FROM source_versions WHERE source_id=$1 AND version>=$2 ORDER BY version LIMIT 1`,
           [id, src.version + Number(src.staged)],
         );
         if (!target || target.future) throw new Failure(409, "Invalid publication date");
@@ -112,7 +129,7 @@ export function admin(
         }
         await s.rows("UPDATE sources SET state='published',version=$2 WHERE id=$1", [
           id,
-          src.version + Number(src.staged),
+          target.version,
         ]);
       } else {
         await s.rows("UPDATE sources SET state='withdrawn' WHERE id=$1", [id]);

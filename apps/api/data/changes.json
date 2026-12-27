@@ -1,0 +1,668 @@
+{
+  "version": 1,
+  "checked": "2026-12-27",
+  "upcoming": [
+    {
+      "row": 1,
+      "designation": "IS 12795:2020",
+      "en": "Linear alkyl benzene",
+      "hi": "लीनियर एल्काइल बेंजीन",
+      "date": "2026-12-31",
+      "listing": "I242"
+    },
+    {
+      "row": 2,
+      "designation": "IS 11652:2017",
+      "en": "HDPE and PP woven sacks for 50 kg cement",
+      "hi": "50 किलो सीमेंट के लिए एचडीपीई और पीपी बुने बोरे",
+      "date": "2027-01-06",
+      "listing": "I526"
+    },
+    {
+      "row": 3,
+      "designation": "IS 17399:2020",
+      "en": "Laminated woven sacks for mail",
+      "hi": "डाक के लिए लैमिनेटेड बुने बोरे",
+      "date": "2027-01-06",
+      "listing": "I529"
+    },
+    {
+      "row": 4,
+      "designation": "IS 16709:2017",
+      "en": "Block bottom valve sacks for 50 kg cement",
+      "hi": "50 किलो सीमेंट के लिए ब्लॉक बॉटम वाल्व बोरे",
+      "date": "2027-01-06",
+      "listing": "I527"
+    },
+    {
+      "row": 5,
+      "designation": "IS 18112:2022",
+      "en": "Digital TV receivers for satellite broadcast",
+      "hi": "सैटेलाइट प्रसारण के लिए डिजिटल टीवी रिसीवर",
+      "date": "2027-01-26",
+      "listing": "II64"
+    },
+    {
+      "row": 6,
+      "designation": "IS 733:1983",
+      "en": "Aluminium bars, rods and sections",
+      "hi": "एल्युमिनियम बार, रॉड और सेक्शन",
+      "date": "2027-03-01",
+      "listing": "I445"
+    },
+    {
+      "row": 7,
+      "designation": "IS 736:1986",
+      "en": "Aluminium plate",
+      "hi": "एल्युमिनियम प्लेट",
+      "date": "2027-03-01",
+      "listing": "I447"
+    },
+    {
+      "row": 8,
+      "designation": "IS 737:2008",
+      "en": "Aluminium sheet and strip",
+      "hi": "एल्युमिनियम शीट और स्ट्रिप",
+      "date": "2027-03-01",
+      "listing": "I448"
+    },
+    {
+      "row": 9,
+      "designation": "IS 1285:2002",
+      "en": "Extruded aluminium tubes",
+      "hi": "एल्युमिनियम एक्सट्रूडेड ट्यूब",
+      "date": "2027-03-01",
+      "listing": "I454"
+    },
+    {
+      "row": 10,
+      "designation": "IS 21:1992",
+      "en": "Aluminium for utensils",
+      "hi": "बर्तनों के लिए एल्युमिनियम",
+      "date": "2027-03-01"
+    },
+    {
+      "row": 11,
+      "designation": "IS 5082:1998",
+      "en": "Aluminium for electrical applications",
+      "hi": "विद्युत उपयोग के लिए एल्युमिनियम",
+      "date": "2027-03-01",
+      "listing": "I451"
+    },
+    {
+      "row": 12,
+      "designation": "IS 19348:2025",
+      "en": "Glass screen protectors",
+      "hi": "ग्लास स्क्रीन प्रोटेक्टर",
+      "date": "2027-04-01",
+      "listing": "II66"
+    },
+    {
+      "row": 13,
+      "designation": "IS 4003 (Part 1):1978",
+      "en": "General purpose pipe wrenches",
+      "hi": "सामान्य पाइप रिंच",
+      "date": "2027-04-01",
+      "listing": "I614"
+    },
+    {
+      "row": 14,
+      "designation": "IS 4003 (Part 2):1986",
+      "en": "Heavy duty pipe wrenches",
+      "hi": "हेवी ड्यूटी पाइप रिंच",
+      "date": "2027-04-01",
+      "listing": "I615"
+    },
+    {
+      "row": 15,
+      "designation": "IS 2028:2004",
+      "en": "Open-jaw spanners",
+      "hi": "ओपन-जॉ स्पैनर",
+      "date": "2027-04-01",
+      "listing": "I612"
+    },
+    {
+      "row": 16,
+      "designation": "IS 2029:1998",
+      "en": "Ring spanners",
+      "hi": "रिंग स्पैनर",
+      "date": "2027-04-01",
+      "listing": "I613"
+    },
+    {
+      "row": 17,
+      "designation": "IS 6149:1984",
+      "en": "Adjustable wrenches",
+      "hi": "एडजस्टेबल रिंच",
+      "date": "2027-04-01",
+      "listing": "I611"
+    },
+    {
+      "row": 18,
+      "designation": "IS 4123:1982",
+      "en": "Chain pipe wrenches",
+      "hi": "चेन पाइप रिंच",
+      "date": "2027-04-01",
+      "listing": "I608"
+    },
+    {
+      "row": 19,
+      "designation": "IS 4508:1992",
+      "en": "Open ended slugging spanners",
+      "hi": "ओपन एंड स्लगिंग स्पैनर",
+      "date": "2027-04-01",
+      "listing": "I609"
+    },
+    {
+      "row": 20,
+      "designation": "IS 4509:1992",
+      "en": "Ring slugging spanners",
+      "hi": "रिंग स्लगिंग स्पैनर",
+      "date": "2027-04-01",
+      "listing": "I610"
+    },
+    {
+      "row": 21,
+      "designation": "IS 3650:1981",
+      "en": "Combination side cutting pliers",
+      "hi": "कॉम्बिनेशन प्लायर",
+      "date": "2027-04-01",
+      "listing": "I616"
+    },
+    {
+      "row": 22,
+      "designation": "IS 1664",
+      "en": "Mineral mixtures for cattle feed",
+      "hi": "पशु आहार के लिए खनिज मिश्रण",
+      "date": "2027-04-01"
+    },
+    {
+      "row": 23,
+      "designation": "IS 5470",
+      "en": "Feed grade dicalcium phosphate",
+      "hi": "पशु आहार ग्रेड डाइकैल्शियम फॉस्फेट",
+      "date": "2027-04-01"
+    },
+    {
+      "row": 24,
+      "designation": "IS 920",
+      "en": "Salt and cattle licks for animals",
+      "hi": "पशुओं के लिए नमक और चाट",
+      "date": "2027-04-01"
+    },
+    {
+      "row": 25,
+      "designation": "IS 14407:2023",
+      "en": "Aluminium cans for beverages",
+      "hi": "पेय पदार्थों के लिए एल्युमिनियम कैन",
+      "date": "2027-04-01",
+      "listing": "I410"
+    },
+    {
+      "row": 26,
+      "designation": "IS/IEC 62368 (Part 1):2023",
+      "en": "USB external hard disk drives",
+      "hi": "यूएसबी एक्सटर्नल हार्ड डिस्क",
+      "date": "2027-05-01",
+      "listing": "II50"
+    },
+    {
+      "row": 27,
+      "designation": "IS 734:1975",
+      "en": "Aluminium forging stock and forgings",
+      "hi": "एल्युमिनियम फोर्जिंग",
+      "date": "2027-12-01",
+      "listing": "I446"
+    },
+    {
+      "row": 28,
+      "designation": "IS 740:1977",
+      "en": "Aluminium wire for general engineering",
+      "hi": "सामान्य उपयोग के लिए एल्युमिनियम तार",
+      "date": "2027-12-01",
+      "listing": "I450"
+    },
+    {
+      "row": 29,
+      "designation": "IS 739:1992",
+      "en": "Aluminium rivet stock",
+      "hi": "एल्युमिनियम रिवेट स्टॉक",
+      "date": "2027-12-01",
+      "listing": "I449"
+    },
+    {
+      "row": 30,
+      "designation": "IS 2067:1975",
+      "en": "Aluminium wire for electrical purposes",
+      "hi": "विद्युत उपयोग के लिए एल्युमिनियम तार",
+      "date": "2027-12-01",
+      "listing": "I455"
+    }
+  ],
+  "ended": [
+    {
+      "designation": "IS 695:2020",
+      "en": "Acetic acid",
+      "hi": "एसिटिक एसिड",
+      "ref": "S.O. 3378(E)",
+      "date": "2025-07-23",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 2833:2019",
+      "en": "Aniline",
+      "hi": "एनिलीन",
+      "ref": "S.O. 3380(E)",
+      "date": "2025-07-23",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 517:2020",
+      "en": "Methanol",
+      "hi": "मेथनॉल",
+      "ref": "S.O. 3379(E)",
+      "date": "2025-07-23",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 8058:2018",
+      "en": "Pyridine",
+      "hi": "पिरिडीन",
+      "ref": "S.O. 5307(E)",
+      "date": "2025-11-20",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 16112:2013",
+      "en": "Beta picoline",
+      "hi": "बीटा पिकोलीन",
+      "ref": "S.O. 5308(E)",
+      "date": "2025-11-20",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 6100:1984",
+      "en": "Sodium tripolyphosphate",
+      "hi": "सोडियम ट्राइपॉलीफॉस्फेट",
+      "ref": "S.O. 5309(E)",
+      "date": "2025-11-20",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 5295:1985",
+      "en": "Ethylene glycol",
+      "hi": "एथिलीन ग्लाइकॉल",
+      "ref": "S.O. 5130(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 537:2011",
+      "en": "Toluene",
+      "hi": "टॉलुइन",
+      "ref": "S.O. 5528(E)",
+      "date": "2025-12-01",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 15030:2001",
+      "en": "Terephthalic acid",
+      "hi": "टेरेफ्थैलिक एसिड",
+      "ref": "S.O. 5129(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 14707:1999",
+      "en": "Methyl acrylate",
+      "hi": "मिथाइल एक्रिलेट",
+      "ref": "S.O. 5529(E)",
+      "date": "2025-12-01",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 14708:1999",
+      "en": "Ethyl acrylate",
+      "hi": "एथिल एक्रिलेट",
+      "ref": "S.O. 5529(E)",
+      "date": "2025-12-01",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 12345:1988",
+      "en": "Vinyl acetate monomer",
+      "hi": "विनाइल एसीटेट मोनोमर",
+      "ref": "S.O. 5530(E)",
+      "date": "2025-12-01",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 4105:2020",
+      "en": "Styrene",
+      "hi": "स्टाइरीन",
+      "ref": "S.O. 4864(E)",
+      "date": "2025-10-24",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 5149:2020",
+      "en": "Maleic anhydride",
+      "hi": "मैलिक एनहाइड्राइड",
+      "ref": "S.O. 4863(E)",
+      "date": "2025-10-24",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 12540:1988",
+      "en": "Acrylonitrile",
+      "hi": "एक्रिलोनाइट्राइल",
+      "ref": "S.O. 4862(E)",
+      "date": "2025-10-24",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 17265:2019",
+      "en": "Polyester spun yarn (PSY)",
+      "hi": "पॉलिएस्टर स्पन यार्न",
+      "ref": "S.O. 5131(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 17261:2019",
+      "en": "Polyester fully drawn yarn (FDY)",
+      "hi": "पॉलिएस्टर फुली ड्रॉन यार्न",
+      "ref": "S.O. 5134(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 17264:2019",
+      "en": "Polyester industrial yarn (IDY)",
+      "hi": "पॉलिएस्टर इंडस्ट्रियल यार्न",
+      "ref": "S.O. 5132(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 17262:2019",
+      "en": "Polyester partially oriented yarn (POY)",
+      "hi": "पॉलिएस्टर पार्शियली ओरिएंटेड यार्न",
+      "ref": "S.O. 5135(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 17263:2019",
+      "en": "Polyester staple fibres (PSF)",
+      "hi": "पॉलिएस्टर स्टेपल फाइबर",
+      "ref": "S.O. 5133(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 7328:2020",
+      "en": "Polyethylene for moulding (LDPE, LLDPE, HDPE)",
+      "hi": "मोल्डिंग के लिए पॉलीएथिलीन",
+      "ref": "S.O. 5136(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 13601:1993",
+      "en": "Ethylene vinyl acetate (EVA)",
+      "hi": "एथिलीन विनाइल एसीटेट (ईवीए)",
+      "ref": "S.O. 5140(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 17077:2019",
+      "en": "Acrylonitrile butadiene styrene (ABS)",
+      "hi": "एबीएस प्लास्टिक",
+      "ref": "S.O. 5137(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 869:2020",
+      "en": "Ethylene dichloride",
+      "hi": "एथिलीन डाइक्लोराइड",
+      "ref": "S.O. 5531(E)",
+      "date": "2025-12-01",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 17370:2020",
+      "en": "p-Xylene",
+      "hi": "पी-ज़ाइलीन",
+      "ref": "S.O. 5527(E)",
+      "date": "2025-12-01",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 14434:1998",
+      "en": "Polycarbonate",
+      "hi": "पॉलीकार्बोनेट",
+      "ref": "S.O. 5142(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 17397 (Part 1):2020",
+      "en": "Polyurethanes",
+      "hi": "पॉलीयूरेथेन",
+      "ref": "S.O. 5141(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 17442:2020",
+      "en": "Vinyl chloride monomer",
+      "hi": "विनाइल क्लोराइड मोनोमर",
+      "ref": "S.O. 5532(E)",
+      "date": "2025-12-01",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 10931:1984",
+      "en": "Lauric acid",
+      "hi": "लॉरिक एसिड",
+      "ref": "S.O. 4780(E)",
+      "date": "2025-10-22",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 12029:1986",
+      "en": "Acid oil",
+      "hi": "एसिड ऑयल",
+      "ref": "S.O. 4781(E)",
+      "date": "2025-10-22",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 12067:1987",
+      "en": "Palm fatty acids",
+      "hi": "पाम फैटी एसिड",
+      "ref": "S.O. 4782(E)",
+      "date": "2025-10-22",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 12068:1987",
+      "en": "Rice bran fatty acids",
+      "hi": "राइस ब्रान फैटी एसिड",
+      "ref": "S.O. 4783(E)",
+      "date": "2025-10-22",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 12069:1987",
+      "en": "Coconut fatty acids",
+      "hi": "कोकोनट फैटी एसिड",
+      "ref": "S.O. 4784(E)",
+      "date": "2025-10-22",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 12361:1988",
+      "en": "Hydrogenated rice bran fatty acids",
+      "hi": "हाइड्रोजनीकृत राइस ब्रान फैटी एसिड",
+      "ref": "S.O. 4785(E)",
+      "date": "2025-10-22",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 17266:2019",
+      "en": "Viscose staple fibres",
+      "hi": "विस्कोस स्टेपल फाइबर",
+      "ref": "S.O. 5267(E)",
+      "date": "2025-11-18",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 617:1994",
+      "en": "Cast aluminium alloys and ingots",
+      "hi": "एल्युमिनियम ढलाई और इंगट",
+      "ref": "S.O. 5173(E)",
+      "date": "2025-11-13",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 11890:1987",
+      "en": "High purity aluminium ingots",
+      "hi": "उच्च शुद्धता वाला एल्युमिनियम इंगट",
+      "ref": "S.O. 5173(E)",
+      "date": "2025-11-13",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 6754:1972",
+      "en": "Aluminium alloy ingots",
+      "hi": "एल्युमिनियम मिश्रधातु इंगट",
+      "ref": "S.O. 5173(E)",
+      "date": "2025-11-13",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 2590:1987",
+      "en": "Primary aluminium ingots",
+      "hi": "प्राथमिक एल्युमिनियम इंगट",
+      "ref": "S.O. 5173(E)",
+      "date": "2025-11-13",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 4026:2023",
+      "en": "EC grade aluminium ingots and billets",
+      "hi": "ईसी ग्रेड एल्युमिनियम इंगट और बिलेट",
+      "ref": "S.O. 5173(E)",
+      "date": "2025-11-13",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 191:2007",
+      "en": "Copper",
+      "hi": "ताँबा",
+      "ref": "S.O. 5174(E)",
+      "date": "2025-11-13",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 7506:1987",
+      "en": "Nickel powder",
+      "hi": "निकल पाउडर",
+      "ref": "S.O. 5166(E)",
+      "date": "2025-11-13",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 1921:2005",
+      "en": "Flux cored solder wire",
+      "hi": "फ्लक्स कोर्ड सोल्डर वायर",
+      "ref": "S.O. 165(E)",
+      "date": "2026-01-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 17658:2021",
+      "en": "PVC homopolymers",
+      "hi": "पीवीसी होमोपॉलिमर",
+      "ref": "S.O. 5139(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 10951:2020",
+      "en": "Polypropylene for moulding (PP)",
+      "hi": "मोल्डिंग के लिए पॉलीप्रोपाइलीन",
+      "ref": "S.O. 5138(E)",
+      "date": "2025-11-12",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 8637:2020",
+      "en": "H Acid",
+      "hi": "एच एसिड",
+      "ref": "S.O. 5310(E)",
+      "date": "2025-11-20",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 11557:1986",
+      "en": "K Acid",
+      "hi": "के एसिड",
+      "ref": "S.O. 5311(E)",
+      "date": "2025-11-20",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 18340:2023",
+      "en": "Vinyl sulphone",
+      "hi": "विनाइल सल्फोन",
+      "ref": "S.O. 5312(E)",
+      "date": "2025-11-20",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 2782:2023",
+      "en": "Refined nickel",
+      "hi": "परिष्कृत निकल",
+      "ref": "S.O. 5168(E)",
+      "date": "2025-11-13",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 27:2023",
+      "en": "Primary lead",
+      "hi": "प्राथमिक सीसा",
+      "ref": "S.O. 5170(E)",
+      "date": "2025-11-13",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 209:2024",
+      "en": "Refined zinc",
+      "hi": "परिष्कृत जस्ता",
+      "ref": "S.O. 5169(E)",
+      "date": "2025-11-13",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 26:2024",
+      "en": "Tin ingot",
+      "hi": "टिन इंगट",
+      "ref": "S.O. 5167(E)",
+      "date": "2025-11-13",
+      "source": "endedOrders"
+    },
+    {
+      "designation": "IS 16819:2018",
+      "en": "Machinery under the Omnibus Technical Regulation",
+      "hi": "ओम्निबस तकनीकी विनियम के अंतर्गत मशीनरी",
+      "ref": "S.O. 239(E)",
+      "date": "2026-01-16",
+      "source": "endedMachinery"
+    }
+  ]
+}

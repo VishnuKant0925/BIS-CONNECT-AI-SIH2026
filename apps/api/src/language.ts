@@ -84,7 +84,7 @@ export function concept(token: string) {
 export function conflict(terms: string[], input: string) {
   const has = (word: string) => terms.includes(word);
   return (
-    /बारिश होगी|मौसम|weather forecast/.test(input) ||
+    /बारिश होगी|मौसम(?![-\s]*रोधी)|weather (?:forecast|report|today|tomorrow)/.test(input) ||
     (has("helmet") &&
       terms.some((t) =>
         [

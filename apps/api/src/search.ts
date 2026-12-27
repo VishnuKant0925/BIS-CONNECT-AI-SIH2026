@@ -1,8 +1,14 @@
 import { constraints, conflict } from "./language.js";
 import { z } from "zod";
-import type { Lang, Standard } from "@bis/contracts";
+import {
+  listingKey,
+  type Lang,
+  type RelatedItem,
+  type Scheme,
+  type Standard,
+} from "@bis/contracts";
 import type { Sql } from "./db.js";
-import { lookup, records } from "./catalogue.js";
+import { lookup, measured, records } from "./catalogue.js";
 import { encoderId, scrub, tokens } from "./vocabulary.js";
 
 const result = z.object({
@@ -28,6 +34,70 @@ export async function embed(ai: string, text: string) {
   }
 }
 
+// Words too general to identify a product by themselves.
+const weak = new Set([
+  "electric",
+  "steel",
+  "general",
+  "safety",
+  "power",
+  "domestic",
+  "household",
+  "gas",
+  "digital",
+  "wireless",
+  "smart",
+  "water",
+  "air",
+  "fire",
+  "light",
+  "mobile",
+  "plastic",
+  "glass",
+  "safety",
+  "usb",
+  "electrical",
+  "bike",
+  "industrial",
+  "room",
+  "work",
+  "office",
+  "stainless",
+  "white",
+  "replacement",
+  "test",
+  "tests",
+  "sheet",
+  "materials",
+  "standard",
+  "holder",
+  "wire",
+  "led",
+  "plastic",
+  "card",
+  "head",
+  "machine",
+  "screen",
+  "handle",
+  "light",
+  "size",
+  "portable",
+  "cover",
+  "model",
+  "etc",
+  "baby",
+  "street",
+  "home",
+  "building",
+  "led",
+  "protective",
+  "motorcycle",
+]);
+
+const filler =
+  "and or with of on by use used worn type types other general और या वाले वाली वाला पर में हेतु".split(
+    " ",
+  );
 type Hit = {
   source_id: string;
   version: number;
@@ -51,7 +121,7 @@ const fields =
   "p.source_id,p.version,p.serial,p.designation,p.title_en,p.title_hi,p.terms,s.title,v.url,v.checked::text";
 const select = "SELECT " + fields + ", NULL::float AS sim,0 AS hits" + base;
 function present(r: Hit, l: Lang, match?: Standard["match"]): Standard {
-  const scheme = r.source_id === "productsI" ? "I" : "II";
+  const scheme = r.source_id.slice("products".length) as Scheme;
   return {
     id: scheme + String(r.serial),
     designation: r.designation,
@@ -98,9 +168,9 @@ export async function savedProducts(
   const items = new Map<string, Standard>();
   if (!rows.length) return items;
   const keys = rows.map((row) => ({
-    src: row.listing.startsWith("II") ? "productsII" : "productsI",
+    src: listingKey(row.listing).source,
     ver: row.version,
-    num: Number(row.listing.replace(/^I+/, "")),
+    num: listingKey(row.listing).row,
   }));
   const hits = await db.rows<Hit>(
     select +
@@ -122,9 +192,39 @@ export async function followup(
 ): Promise<Selection> {
   const [row] = await db.rows<Hit>(
     select + " AND p.source_id=$1 AND p.serial=$2 AND p.version=$3",
-    [id.startsWith("II") ? "productsII" : "productsI", Number(id.replace(/^I+/, "")), version],
+    [listingKey(id).source, listingKey(id).row, version],
   );
   return { items: row ? [present(row, lang, "exact")] : [], ambiguous: false };
+}
+/**
+ * Other published entries near a confirmed listing. Entries under the same IS number come first.
+ * Neighbours must also share a specific
+ * product word, because vectors alone relate laptops to pads. This is a browsing aid and never a statement that another standard applies.
+ */
+export async function related(
+  db: Sql,
+  lang: Lang,
+  id: string,
+  version: number,
+): Promise<RelatedItem[]> {
+  const rows = await db.rows<Hit & { same: boolean }>(
+    `WITH origin AS (SELECT p.source_id,p.serial,p.is_number,p.terms,p.embedding ${base}
+   AND p.source_id=$1 AND p.serial=$2 AND p.version=$3),
+ near AS (SELECT ${fields},1-(p.embedding <=> (SELECT embedding FROM origin)) AS sim,0 AS hits,
+   p.is_number=(SELECT is_number FROM origin) AS same ${base}
+   AND EXISTS(SELECT 1 FROM origin)
+   AND (p.source_id,p.serial) NOT IN (SELECT source_id,serial FROM origin)),
+ ranked AS (SELECT *,row_number() OVER (PARTITION BY same ORDER BY sim DESC,source_id,serial) AS pos
+   FROM near WHERE same OR (sim>=0.86 AND EXISTS(
+     SELECT 1 FROM unnest(near.terms) AS t WHERE t=ANY((SELECT terms FROM origin)::text[])
+     AND t NOT IN (SELECT jsonb_array_elements_text($4::jsonb)))))
+ SELECT * FROM ranked WHERE pos<=3 ORDER BY same DESC,pos`,
+    [listingKey(id).source, listingKey(id).row, version, JSON.stringify([...weak, ...filler])],
+  );
+  return rows.map((r) => ({
+    ...present(r, lang),
+    relation: r.same ? "same_standard" : "similar_product",
+  }));
 }
 export async function search(
   db: Sql,
@@ -134,11 +234,28 @@ export async function search(
   offset = 0,
   limit = 12,
   legacy?: Awaited<ReturnType<typeof records>>,
+  scheme?: Scheme,
+  category?: string,
 ): Promise<Selection> {
   const { input, number, section, part, year, invalid } = lookup(q);
   const none = { items: [], ambiguous: false };
-  if (invalid || (!number && /^(?:is(?:\s*\/\s*(?:iso|iec))?\s*[-: ]*\d|\d{3,})/i.test(input)))
+  if (
+    invalid ||
+    (!number &&
+      !measured(input) &&
+      /^(?:is(?:\s*\/\s*(?:iso|iec))?\s*[-: ]*\d|\d{3,})/i.test(input))
+  )
     return none;
+  // The scheme filter applies to browsing only. The ranker must see every candidate.
+  if (!input && (scheme || category)) {
+    const rows = await db.rows<Hit>(
+      select +
+        ` AND ($3::text IS NULL OR p.source_id=$3) AND ($4::text IS NULL OR p.category=$4)
+   ORDER BY p.title_en,p.source_id,p.serial LIMIT $1 OFFSET $2`,
+      [limit, offset, scheme ? "products" + scheme : null, category ?? null],
+    );
+    return { items: rows.map((r) => present(r, lang)), ambiguous: false };
+  }
   const old = legacy ?? (await records(db, lang));
   const classic = old.find(input);
   if (!input || number) {
@@ -146,14 +263,14 @@ export async function search(
     const condition = number
       ? ` AND p.is_number=$3 AND ($4::text IS NULL OR p.part=$4)
    AND ($5::text IS NULL OR p.section=$5) AND ($6::text IS NULL OR p.edition=$6)
-   AND (NOT $7::boolean OR p.designation LIKE 'IS/IEC%')`
+   AND ($7::text IS NULL OR p.designation LIKE $7||'%')`
       : "";
+    const body = input.match(/\bis\s*\/\s*(iec|iso)/)?.[1];
+    const adopted = body ? "IS/" + body.toUpperCase() + " " : null;
     const values = [limit - slots, Math.max(0, offset - classic.length)];
     const rows = await db.rows<Hit>(
       select + condition + " ORDER BY p.title_en,p.source_id,p.serial LIMIT $1 OFFSET $2",
-      number
-        ? [...values, number, part ?? null, section ?? null, year ?? null, /\/\s*iec/.test(input)]
-        : values,
+      number ? [...values, number, part ?? null, section ?? null, year ?? null, adopted] : values,
     );
     const items = [
       ...classic.slice(offset, offset + limit),
@@ -202,64 +319,6 @@ export async function search(
       return none;
     return { items: [present(first, lang, "semantic")], ambiguous: true };
   }
-  const weak = new Set([
-    "electric",
-    "steel",
-    "general",
-    "safety",
-    "power",
-    "domestic",
-    "household",
-    "gas",
-    "digital",
-    "wireless",
-    "smart",
-    "water",
-    "air",
-    "fire",
-    "light",
-    "mobile",
-    "plastic",
-    "glass",
-    "safety",
-    "usb",
-    "electrical",
-    "bike",
-    "industrial",
-    "room",
-    "work",
-    "office",
-    "stainless",
-    "white",
-    "replacement",
-    "test",
-    "tests",
-    "sheet",
-    "materials",
-    "standard",
-    "holder",
-    "wire",
-    "led",
-    "plastic",
-    "card",
-    "head",
-    "machine",
-    "screen",
-    "handle",
-    "light",
-    "size",
-    "portable",
-    "cover",
-    "model",
-    "etc",
-    "baby",
-    "street",
-    "home",
-    "building",
-    "led",
-    "protective",
-    "motorcycle",
-  ]);
   const scored = eligible
     .filter(
       (r) =>

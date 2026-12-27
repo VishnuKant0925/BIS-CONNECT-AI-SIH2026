@@ -40,7 +40,11 @@ The Compose gateway is the only published port. It terminates TLS, authenticates
 | GET /metrics | Internal aggregate request and timing metrics |
 | GET /health/live and /health/ready | Process and database health |
 | GET /v1/standards?q=IS%209873&language=en | Exact, multilingual and hybrid search |
+| GET /v1/plan?listing=I260&version=3&origin=india | Ordered, cited certification steps for a listed product |
+| GET /v1/related?listing=I260&version=3 | Entries sharing the IS number or a similar product name |
 | POST /v1/ask | Text, language, optional facts and ISO asOf date for the illustrative toy window |
+| GET /v1/labs/search?q=IS%202347&state=Haryana | Dated LIMS scope for one standard |
+| GET /v1/categories, GET /v1/changes | Product groups, and upcoming or ended orders |
 | GET /v1/labs?edition=2025&tests=A,B&city=Jodhpur | Explicit demo scope example and BIS route |
 | POST /v1/feedback | Interaction UUID and fixed reason |
 | GET /v1/admin | Sources, candidate revisions, recent issues and audit events |

@@ -26,7 +26,7 @@ export function orderEvidence(
   query: Query,
 ): Block | undefined {
   const row = history.find((r) => r.item === item.id && r.designation === item.designation);
-  if (!row || ![1, 2].includes(item.source.version)) return;
+  if (!row || ![1, 2, 3].includes(item.source.version)) return;
   const citations = row.dependencies
     .map((id) => sources.get(id))
     .filter((s): s is Evidence => s?.version === 1);

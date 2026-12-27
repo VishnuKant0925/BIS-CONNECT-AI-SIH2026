@@ -12,12 +12,19 @@ export function normal(text: string) {
     .trim()
     .toLowerCase();
 }
+const units =
+  /^\d+\s*(?:[kmg]?[vw]\b|volts?\b|watts?\b|amps?\b|[kmgt]b\b|mm\b|ml\b|kg\b|lit(?:re|er)s?\b|वोल्ट|वाट|वॉट|एम्पियर|जीबी|मिमी|लीटर|किलो)/;
+/** A leading measurement such as "1100 volts" is part of a product description. */
+export const measured = (input: string) => units.test(input);
 export function lookup(text: string) {
   const input = normal(text).replace(
     /(?:आई\s*एस|আই\s*এস|ஐ\s*எஸ்|આઈ\s*એસ|ఐ\s*ఎస్|ಐ\s*ಎಸ್|ഐ\s*എസ്|ଆଇ\s*ଏସ)(?=\s*[-:]?\s*\d)/g,
     "is ",
   );
-  const exact = input.match(/(?:\bis(?:\s*\/\s*(?:iec|iso))?\s*[-:]?\s*|^)(\d{3,6})\b/);
+  // A few standards have two digits, so those need an edition, a part or nothing after them.
+  const exact =
+    input.match(/\bis(?:\s*\/\s*(?:iec|iso))?\s*[-:]?\s*(\d{3,6}|\d{2}(?=\s*(?::\s*\d|\(|$)))\b/) ??
+    (measured(input) ? null : input.match(/^(\d{3,6})\b/));
   const suffix = exact ? input.slice((exact.index ?? 0) + exact[0].length) : input;
   const part =
     suffix.match(/(?:part|(?<!अनु)भाग)\s*[-:]?\s*(\d+)/) ?? suffix.match(/^\s*[-/]\s*(\d{1,3})\b/);
@@ -31,7 +38,6 @@ export function lookup(text: string) {
       /:\s*(?!\s*part)(?:[a-z]|(?:[0-9]{4}\b)(?<!19\d{2}|20\d{2}))/i.test(suffix) ||
       (suffix.match(/\b(?:19|20)\d{2}\b/g)?.length ?? 0) > 1 ||
       (suffix.match(/\bpart\b|(?<!अनु)भाग/g)?.length ?? 0) > 1 ||
-      /\bis\s*\/\s*iso/.test(input) ||
       /\bis(?:\s*\/\s*(?:iec|iso))?\s*\d{3,}|(?:\band\b|और|&)\s*\d{3,}/.test(suffix) ||
       /(?:part|(?<!अनु)भाग)\s*[-:]?\s*(?![\s:0-9-])/.test(suffix) ||
       /:\s*(?:\d{1,3}|\d{5,})\b/.test(
@@ -95,7 +101,7 @@ export async function records(s: Sql, l: Lang) {
             (!part || d.includes("part " + part + ")")) &&
             (!year || d.endsWith(":" + year)) &&
             (!/\/\s*iec/.test(input) || d.includes("/iec")) &&
-            !input.includes("/iso")
+            !/\/\s*iso/.test(input)
           );
         return !input || normal(a.aliases + " " + d).includes(input);
       })

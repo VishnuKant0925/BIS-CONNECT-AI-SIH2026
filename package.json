@@ -17,6 +17,7 @@
     "models:full": "node scripts/models.mjs",
     "sources:check": "node scripts/ai.mjs sources",
     "sources:guides": "node scripts/ai.mjs guides",
+    "sources:labs": "node scripts/ai.mjs labs",
     "reviews:due": "node --import tsx apps/api/src/manage.ts reviews",
     "test:gateway": "node --import tsx scripts/gateway.mjs",
     "test:pilot": "node --import tsx scripts/load.mjs --pilot",

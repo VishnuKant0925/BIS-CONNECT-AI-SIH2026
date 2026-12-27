@@ -62,7 +62,7 @@ test("retrieved BIS listing and supported follow-up", async ({ page }) => {
   await expect(page.locator(".source").first()).toContainText("Item 327");
   await expect(page.locator(".source").first()).toHaveAttribute(
     "href",
-    /bis.gov.in.*scheme-i-mark-scheme/,
+    /bis.gov.in.*certification\/scheme-1\//,
   );
   await page.screenshot({ path: "test-results/grounded.png", fullPage: true });
   await page.getByRole("button", { name: "Is certification compulsory?" }).click();
@@ -76,7 +76,7 @@ test("mobile search, pagination and unsupported edition", async ({ page }) => {
   await page.getByRole("navigation").getByText("Standards").click();
   await page.getByRole("button", { name: "Next page" }).click();
   await expect(page.getByText("Selected records · Page 2")).toBeVisible();
-  await page.getByRole("button", { name: "மடிக்கணினி" }).click();
+  await page.getByRole("button", { name: "लैपटॉप" }).click();
   await expect(page.locator(".result").first()).toContainText("IS/IEC 62368");
   await expect(page.locator(".result").first()).toContainText("Item 2");
   await page.screenshot({ path: "test-results/catalogue.png", fullPage: true });

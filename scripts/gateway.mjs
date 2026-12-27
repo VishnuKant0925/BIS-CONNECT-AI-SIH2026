@@ -75,7 +75,7 @@ try {
     403,
   );
   assert.equal((await call(path, role, decision)).status, 204);
-  assert.equal((await (await call("coverage")).json()).guides, 15);
+  assert.equal((await (await call("coverage")).json()).guides, 17);
   const prompt = { text: "two factories", language: "en" };
   const result = await (await call("ask", invited, prompt)).json();
   assert.deepEqual(result.retrieval?.ids, ["sites"]);

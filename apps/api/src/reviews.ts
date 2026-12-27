@@ -1,3 +1,4 @@
+import type { Insight } from "@bis/contracts";
 import type { Sql } from "./db.js";
 import { current } from "./catalogue.js";
 
@@ -25,4 +26,14 @@ export async function reminders(db: Sql) {
       daysLeft,
       affectedCases,
     }));
+}
+
+/** Thirty-day outcome counts by topic. No question text exists to include. */
+export async function insights(db: Sql) {
+  return db.rows<Insight>(`SELECT i.intent,count(*)::int AS total,
+ count(*) FILTER (WHERE i.outcome='limited')::int AS limited,
+ count(*) FILTER (WHERE i.outcome='clarify')::int AS clarify,
+ count(*) FILTER (WHERE EXISTS(SELECT 1 FROM feedback f WHERE f.interaction_id=i.id))::int AS reported
+ FROM interactions i WHERE i.created_at > now()-interval '30 days'
+ GROUP BY i.intent ORDER BY total DESC,i.intent`);
 }

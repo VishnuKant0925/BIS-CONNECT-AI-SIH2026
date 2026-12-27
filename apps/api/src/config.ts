@@ -66,7 +66,7 @@ if (preview && (config.DATABASE_URL || config.NODE_ENV !== "development"))
   throw Error("The preview requires local development with no DATABASE_URL");
 export const embedded = fileURLToPath(
   new URL(
-    preview ? "../../../.local/preview-phase3" : "../../../.local/development",
+    preview ? "../../../.local/preview-phase5" : "../../../.local/development",
     import.meta.url,
   ),
 );

@@ -468,5 +468,420 @@
     ],
     "body_en": "The BIS general FAQ discusses hallmarking for gold and silver. Check the current rules for the metal and item you are dealing with.",
     "body_hi": "BIS के सामान्य FAQ में सोने और चाँदी की हॉलमार्किंग का उल्लेख है। संबंधित धातु और वस्तु के वर्तमान नियम देखें।"
+  },
+  {
+    "id": "fees",
+    "source": "products",
+    "locator": "Q14",
+    "check": "application fee of Rs 1000",
+    "en": "Scheme I fees",
+    "hi": "योजना I के शुल्क",
+    "phrases": [
+      "isi mark fee",
+      "isi mark cost",
+      "certification fee",
+      "certification cost",
+      "licence fee",
+      "cost of bis licence",
+      "fees for isi",
+      "isi ka kharcha",
+      "लाइसेंस शुल्क",
+      "प्रमाणन शुल्क",
+      "isi शुल्क"
+    ],
+    "body_en": "The FAQ lists a ₹1,000 application fee, a ₹7,000 inspection fee per man-day, a ₹1,000 annual licence fee and a product-specific minimum marking fee. Confirm current amounts on the BIS fee page.",
+    "body_hi": "प्रश्नोत्तर में ₹1,000 आवेदन शुल्क, प्रति मानव-दिवस ₹7,000 निरीक्षण शुल्क, ₹1,000 वार्षिक लाइसेंस शुल्क और उत्पाद के अनुसार न्यूनतम मुहर शुल्क दिया गया है। वर्तमान राशि BIS के शुल्क पृष्ठ पर जाँचें।"
+  },
+  {
+    "id": "timeline",
+    "source": "products",
+    "locator": "Q15",
+    "check": "generally one month",
+    "en": "Time to grant a licence",
+    "hi": "लाइसेंस मिलने का समय",
+    "phrases": [
+      "how long does isi",
+      "how long for licence",
+      "time for bis licence",
+      "licence timeline",
+      "isi mark time",
+      "kitna time lagta",
+      "कितना समय लगता",
+      "लाइसेंस में समय"
+    ],
+    "body_en": "The FAQ gives an average of about one month under Option 2 and four months under Option 1, counted from a complete, recorded application. Queries, samples and pending fees can add time.",
+    "body_hi": "प्रश्नोत्तर के अनुसार पूर्ण और दर्ज आवेदन के बाद विकल्प 2 में औसतन लगभग एक महीना और विकल्प 1 में चार महीने लगते हैं। प्रश्न, नमूने और बकाया शुल्क से समय बढ़ सकता है।"
+  },
+  {
+    "id": "schemes",
+    "source": "overview",
+    "locator": "Products under Compulsory Certification",
+    "check": "Scheme IV Certificate Of Conformity",
+    "en": "Comparing BIS schemes",
+    "hi": "BIS योजनाओं की तुलना",
+    "phrases": [
+      "which bis scheme",
+      "which scheme applies",
+      "types of bis scheme",
+      "bis schemes",
+      "certification schemes",
+      "difference between scheme",
+      "scheme i vs",
+      "isi or crs",
+      "कौन सी योजना",
+      "bis की योजनाएँ",
+      "योजनाओं में अंतर",
+      "kaun si scheme"
+    ],
+    "body_en": "BIS lists notified products under Scheme I (ISI mark licence), Scheme II (registration), Scheme IV (certificate of conformity) and Scheme X (certification). The order for your product decides the scheme, so find the product first.",
+    "body_hi": "BIS अधिसूचित उत्पादों को योजना I (ISI मुहर लाइसेंस), योजना II (पंजीकरण), योजना IV (अनुरूपता प्रमाणपत्र) और योजना X (प्रमाणन) में सूचीबद्ध करता है। योजना उत्पाद के आदेश से तय होती है, इसलिए पहले उत्पाद खोजें।"
+  },
+  {
+    "id": "voluntary",
+    "source": "overview",
+    "locator": "Products under Compulsory Certification",
+    "check": "basically voluntary in nature",
+    "en": "Voluntary and compulsory certification",
+    "hi": "स्वैच्छिक और अनिवार्य प्रमाणन",
+    "phrases": [
+      "is bis certification voluntary",
+      "voluntary certification",
+      "voluntary or compulsory",
+      "voluntary or mandatory",
+      "स्वैच्छिक प्रमाणन",
+      "क्या bis प्रमाणन स्वैच्छिक"
+    ],
+    "body_en": "BIS describes certification as voluntary in general. It becomes compulsory for products that the Central Government notifies through quality control orders. Check whether an order in force covers your product.",
+    "body_hi": "BIS के अनुसार प्रमाणन सामान्यतः स्वैच्छिक है। जिन उत्पादों को केंद्र सरकार गुणवत्ता नियंत्रण आदेश से अधिसूचित करती है, उनके लिए यह अनिवार्य होता है। जाँचें कि कोई लागू आदेश आपके उत्पाद पर है या नहीं।"
+  },
+  {
+    "id": "qco",
+    "source": "schemex",
+    "locator": "Q7",
+    "check": "What is a Quality Control Order",
+    "en": "What a quality control order does",
+    "hi": "गुणवत्ता नियंत्रण आदेश क्या है",
+    "phrases": [
+      "what is a qco",
+      "what is qco",
+      "quality control order meaning",
+      "what is a quality control order",
+      "qco kya hai",
+      "qco क्या है",
+      "गुणवत्ता नियंत्रण आदेश क्या"
+    ],
+    "body_en": "A quality control order is how the Central Government makes the BIS mark mandatory for a product. After it commences, the FAQ says the product cannot be made, imported, sold or stored for sale without that mark.",
+    "body_hi": "गुणवत्ता नियंत्रण आदेश से केंद्र सरकार किसी उत्पाद के लिए BIS मुहर अनिवार्य करती है। लागू होने के बाद, प्रश्नोत्तर के अनुसार, मुहर के बिना उत्पाद को बनाना, आयात करना, बेचना या बिक्री के लिए रखना मना है।"
+  },
+  {
+    "id": "download",
+    "source": "schemex",
+    "locator": "Q9",
+    "check": "download Indian Standards",
+    "en": "Reading an Indian Standard",
+    "hi": "भारतीय मानक पढ़ना",
+    "phrases": [
+      "download indian standard",
+      "download standard",
+      "download is code",
+      "read indian standard",
+      "read the standard",
+      "free indian standard",
+      "where can i read",
+      "standard kaise download",
+      "मानक डाउनलोड",
+      "मानक कहाँ पढ़ें"
+    ],
+    "body_en": "Register on the BIS standards portal to download Indian Standards free of charge. The FAQ says adopted international standards such as ISO and IEC are available on payment.",
+    "body_hi": "भारतीय मानक निःशुल्क डाउनलोड करने के लिए BIS के मानक पोर्टल पर पंजीकरण करें। प्रश्नोत्तर के अनुसार ISO और IEC जैसे अपनाए गए अंतरराष्ट्रीय मानक शुल्क देकर मिलते हैं।"
+  },
+  {
+    "id": "importer",
+    "source": "schemex",
+    "locator": "Q15",
+    "check": "BIS issues licence only to manufacturing units",
+    "en": "Importers and dealers",
+    "hi": "आयातक और विक्रेता",
+    "phrases": [
+      "do importers need",
+      "importer need",
+      "i am an importer",
+      "dealer need bis",
+      "do i need bis to sell",
+      "can an importer apply",
+      "i am a dealer",
+      "आयातक को लाइसेंस",
+      "विक्रेता को लाइसेंस",
+      "importer ko licence"
+    ],
+    "body_en": "The Scheme X FAQ says BIS licenses manufacturing units, not dealers, importers or retailers. Those sellers must source covered products from a unit that holds a valid BIS licence.",
+    "body_hi": "योजना X के प्रश्नोत्तर के अनुसार BIS लाइसेंस निर्माण इकाई को देता है, विक्रेता, आयातक या खुदरा व्यापारी को नहीं। उन्हें दायरे वाले उत्पाद वैध BIS लाइसेंस वाली इकाई से ही लेने होते हैं।"
+  },
+  {
+    "id": "x-scope",
+    "source": "schemex",
+    "locator": "Q8",
+    "check": "Eight categories of Low Voltage",
+    "en": "What Scheme X covers",
+    "hi": "योजना X में क्या शामिल है",
+    "phrases": [
+      "what is scheme x",
+      "about scheme x",
+      "scheme x products",
+      "scheme x scope",
+      "scheme x kya hai",
+      "योजना x क्या",
+      "योजना x में क्या"
+    ],
+    "body_en": "The Scheme X FAQ covers eight categories of low-voltage switchgear and controlgear, including circuit breakers, switches and disconnectors, under the Electrical Equipment order of 2020 and its amendments.",
+    "body_hi": "योजना X के प्रश्नोत्तर में 2020 के विद्युत उपकरण आदेश और उसके संशोधनों के अंतर्गत लो वोल्टेज स्विचगियर और कंट्रोलगियर की आठ श्रेणियाँ हैं, जैसे सर्किट ब्रेकर, स्विच और डिस्कनेक्टर।"
+  },
+  {
+    "id": "x-apply",
+    "source": "schemex",
+    "locator": "Q3",
+    "check": "steps to be followed for grant of licence under scheme",
+    "en": "Applying under Scheme X",
+    "hi": "योजना X में आवेदन",
+    "phrases": [
+      "apply under scheme x",
+      "scheme x application",
+      "scheme x process",
+      "scheme x certification",
+      "apply for scheme x",
+      "योजना x आवेदन",
+      "scheme x mein apply"
+    ],
+    "body_en": "For low-voltage switchgear, BIS points applicants to its Scheme X grant guidelines and to separate steps for applying on Manakonline. Read the product-specific guidelines before filing.",
+    "body_hi": "लो वोल्टेज स्विचगियर के लिए BIS अपने योजना X के अनुदान दिशानिर्देश और Manakonline पर आवेदन के चरण देखने को कहता है। आवेदन से पहले उत्पाद के विशिष्ट दिशानिर्देश पढ़ें।"
+  },
+  {
+    "id": "x-file",
+    "source": "schemex",
+    "locator": "Q17",
+    "check": "covering design manufacture and operation of products",
+    "en": "Technical file for Scheme X",
+    "hi": "योजना X की तकनीकी फ़ाइल",
+    "phrases": [
+      "technical file",
+      "technical file contents",
+      "what is a technical file",
+      "तकनीकी फ़ाइल",
+      "तकनीकी फाइल"
+    ],
+    "body_en": "The technical file documents how the product is designed, made and operated, as far as needed to show compliance. It goes in with the application. Check the product manual for extra items.",
+    "body_hi": "तकनीकी फ़ाइल में अनुपालन दिखाने के लिए ज़रूरी सीमा तक उत्पाद के डिज़ाइन, निर्माण और संचालन का विवरण होता है। इसे आवेदन के साथ देना होता है। अतिरिक्त सामग्री के लिए उत्पाद मैनुअल देखें।"
+  },
+  {
+    "id": "x-complete",
+    "source": "schemex",
+    "locator": "Q18",
+    "check": "shall not be submitted without Technical file",
+    "en": "Submitting a complete file",
+    "hi": "पूरी फ़ाइल जमा करना",
+    "phrases": [
+      "without technical file",
+      "incomplete technical file",
+      "scheme x rejection",
+      "अधूरी तकनीकी फ़ाइल"
+    ],
+    "body_en": "Do not file a Scheme X application without the technical file. BIS may process an application with an incomplete file for rejection.",
+    "body_hi": "तकनीकी फ़ाइल के बिना योजना X का आवेदन न करें। अधूरी फ़ाइल वाले आवेदन को BIS अस्वीकार करने की प्रक्रिया में ले सकता है।"
+  },
+  {
+    "id": "x-separate",
+    "source": "schemex",
+    "locator": "Q14",
+    "check": "separate licences for each product according to the Indian Standard",
+    "en": "Scheme X licence for each product",
+    "hi": "हर उत्पाद का योजना X लाइसेंस",
+    "phrases": [
+      "scheme x separate licence",
+      "switchgear separate licence",
+      "different switchgear products",
+      "योजना x अलग लाइसेंस"
+    ],
+    "body_en": "Under Scheme X, BIS grants a separate licence for each product and Indian Standard. Varieties of one product can share a licence, following the grouping guidelines for that product.",
+    "body_hi": "योजना X में BIS हर उत्पाद और भारतीय मानक के लिए अलग लाइसेंस देता है। एक ही उत्पाद के प्रकार उसके समूहीकरण दिशानिर्देश के अनुसार एक लाइसेंस में आ सकते हैं।"
+  },
+  {
+    "id": "x-sites",
+    "source": "schemex",
+    "locator": "Q13",
+    "check": "needs to be obtained for each manufacturing premises",
+    "en": "Scheme X licence for each factory",
+    "hi": "हर कारखाने का योजना X लाइसेंस",
+    "phrases": [
+      "scheme x multiple factories",
+      "scheme x each factory",
+      "योजना x हर कारखाना"
+    ],
+    "body_en": "The Scheme X FAQ asks for a separate licence for each manufacturing premises, including the place where the Standard Mark is applied.",
+    "body_hi": "योजना X के प्रश्नोत्तर के अनुसार हर निर्माण परिसर के लिए अलग लाइसेंस चाहिए। इसमें वह स्थान भी शामिल है जहाँ मानक मुहर लगाई जाती है।"
+  },
+  {
+    "id": "x-labs",
+    "source": "schemex",
+    "locator": "Q16",
+    "check": "Laboratory Information Management System",
+    "en": "Labs for Scheme X products",
+    "hi": "योजना X के लिए प्रयोगशालाएँ",
+    "phrases": [
+      "scheme x lab",
+      "scheme x laboratory",
+      "switchgear testing lab",
+      "योजना x लैब"
+    ],
+    "body_en": "Find laboratories recognised for switchgear on the BIS LIMS portal. Search by the exact IS/IEC 60947 part before sending samples.",
+    "body_hi": "स्विचगियर के लिए मान्य प्रयोगशालाएँ BIS के LIMS पोर्टल पर खोजें। नमूना भेजने से पहले IS/IEC 60947 का सही भाग खोजें।"
+  },
+  {
+    "id": "x-validity",
+    "source": "schemex",
+    "locator": "Q23",
+    "check": "not less than three years and upto six years",
+    "en": "Scheme X licence duration",
+    "hi": "योजना X लाइसेंस की अवधि",
+    "phrases": [
+      "scheme x validity",
+      "scheme x licence valid",
+      "scheme x duration",
+      "योजना x वैधता",
+      "योजना x की अवधि"
+    ],
+    "body_en": "For switchgear under the Electrical Equipment order, the FAQ describes an initial licence term of three to six years. Check the end date on your own licence.",
+    "body_hi": "विद्युत उपकरण आदेश वाले स्विचगियर के लिए प्रश्नोत्तर में शुरुआती लाइसेंस अवधि तीन से छह वर्ष बताई गई है। अपने लाइसेंस की अंतिम तिथि जाँचें।"
+  },
+  {
+    "id": "x-mark",
+    "source": "schemex",
+    "locator": "Q29",
+    "check": "applied on the product as well as on the package",
+    "en": "Placing the mark under Scheme X",
+    "hi": "योजना X में मुहर का स्थान",
+    "phrases": [
+      "where to put the standard mark",
+      "where to put isi mark",
+      "mark on package",
+      "मुहर कहाँ लगाएँ"
+    ],
+    "body_en": "The Scheme X FAQ asks for the Standard Mark on both the product and its package. If that is not possible, it is given on the test certificate.",
+    "body_hi": "योजना X के प्रश्नोत्तर के अनुसार मानक मुहर उत्पाद और पैकेज दोनों पर लगानी होती है। यह संभव न हो तो परीक्षण प्रमाणपत्र पर दी जाती है।"
+  },
+  {
+    "id": "x-foreign",
+    "source": "schemex",
+    "locator": "Q10",
+    "check": "foreign manufacturers can also get BIS certification",
+    "en": "Overseas makers of covered products",
+    "hi": "विदेशी निर्माता का प्रमाणन",
+    "phrases": [
+      "scheme x foreign",
+      "scheme x overseas",
+      "योजना x विदेशी"
+    ],
+    "body_en": "A foreign manufacturer can hold a BIS licence. The Scheme X FAQ directs overseas applicants to the Foreign Manufacturers Certification Scheme pages for the process and forms.",
+    "body_hi": "विदेशी निर्माता भी BIS लाइसेंस ले सकता है। योजना X का प्रश्नोत्तर विदेशी आवेदकों को प्रक्रिया और फ़ॉर्म के लिए विदेशी निर्माता प्रमाणन योजना के पृष्ठ देखने को कहता है।"
+  },
+  {
+    "id": "coc",
+    "source": "coc",
+    "locator": "Clause 1",
+    "check": "The Bureau grants CoC based on successful assessment",
+    "en": "Certificate of conformity under Scheme IV",
+    "hi": "योजना IV का अनुरूपता प्रमाणपत्र",
+    "phrases": [
+      "certificate of conformity",
+      "what is scheme iv",
+      "what is scheme 4",
+      "about scheme iv",
+      "scheme iv certification",
+      "scheme 4 certification",
+      "bis coc",
+      "अनुरूपता प्रमाणपत्र",
+      "योजना iv क्या",
+      "योजना 4 क्या"
+    ],
+    "body_en": "For a Scheme IV certificate of conformity, BIS assesses manufacturing, quality control and testing during a factory visit. Conformity is also shown by third-party tests, factory tests or both.",
+    "body_hi": "योजना IV के अनुरूपता प्रमाणपत्र के लिए BIS कारखाने में निर्माण, गुणवत्ता नियंत्रण और परीक्षण की जाँच करता है। अनुरूपता बाहरी परीक्षण, कारखाना परीक्षण या दोनों से भी दिखाई जाती है।"
+  },
+  {
+    "id": "coc-apply",
+    "source": "coc",
+    "locator": "Clause 2",
+    "check": "application shall be made in the Form V",
+    "en": "Scheme IV application form",
+    "hi": "योजना IV का आवेदन फ़ॉर्म",
+    "phrases": [
+      "scheme iv application",
+      "scheme iv form",
+      "apply for certificate of conformity",
+      "योजना iv आवेदन"
+    ],
+    "body_en": "Apply for a certificate of conformity using Form V with Form III and the supporting documents. Check the current product-specific guidelines first.",
+    "body_hi": "अनुरूपता प्रमाणपत्र के लिए फ़ॉर्म V, फ़ॉर्म III और सहायक दस्तावेज़ों के साथ आवेदन करें। पहले वर्तमान उत्पाद विशिष्ट दिशानिर्देश देखें।"
+  },
+  {
+    "id": "coc-labs",
+    "source": "coc",
+    "locator": "Clause 5",
+    "check": "following third party laboratories shall be accepted",
+    "en": "Labs accepted for Scheme IV",
+    "hi": "योजना IV के लिए मान्य प्रयोगशालाएँ",
+    "phrases": [
+      "scheme iv lab",
+      "scheme iv laboratory",
+      "coc test report lab",
+      "योजना iv लैब"
+    ],
+    "body_en": "Scheme IV accepts reports from laboratories that BIS runs or recognises for the product, government laboratories it has empanelled, and others its Executive Committee approves.",
+    "body_hi": "योजना IV में BIS की अपनी या उत्पाद के लिए मान्य प्रयोगशालाओं, सूचीबद्ध सरकारी प्रयोगशालाओं और कार्यकारी समिति द्वारा स्वीकृत अन्य प्रयोगशालाओं की रिपोर्ट मान्य है।"
+  },
+  {
+    "id": "coc-reports",
+    "source": "coc",
+    "locator": "Clause 6",
+    "check": "shall not be more than 180 days old",
+    "en": "Scheme IV report age",
+    "hi": "योजना IV की रिपोर्ट की अवधि",
+    "phrases": [
+      "scheme iv report age",
+      "coc report age",
+      "scheme iv test report",
+      "योजना iv रिपोर्ट"
+    ],
+    "body_en": "The Scheme IV guidelines limit a product test report to 180 days, counted from its issue to receipt of the application. Separate rules apply when several reports are submitted.",
+    "body_hi": "योजना IV के दिशानिर्देश में उत्पाद की परीक्षण रिपोर्ट जारी होने से आवेदन मिलने तक 180 दिन से पुरानी नहीं होनी चाहिए। कई रिपोर्ट होने पर अलग नियम हैं।"
+  },
+  {
+    "id": "coc-foreign",
+    "source": "coc",
+    "locator": "Clause 21",
+    "check": "foreign manufacturers shall also submit the duly filled formats",
+    "en": "Scheme IV for foreign makers",
+    "hi": "विदेशी निर्माता के लिए योजना IV",
+    "phrases": [
+      "scheme iv foreign",
+      "coc foreign manufacturer",
+      "योजना iv विदेशी"
+    ],
+    "body_en": "A foreign manufacturer seeking a certificate of conformity also completes the formats in Annexures VIII to XI of the Scheme IV guidelines.",
+    "body_hi": "अनुरूपता प्रमाणपत्र चाहने वाले विदेशी निर्माता को योजना IV के दिशानिर्देश के अनुलग्नक VIII से XI के प्रारूप भी भरने होते हैं।"
+  },
+  {
+    "id": "coc-fees",
+    "source": "coc",
+    "locator": "Clause 23",
+    "check": "testing fee of the sample s shall be borne by the applicant",
+    "en": "Scheme IV testing cost",
+    "hi": "योजना IV का परीक्षण खर्च",
+    "phrases": [
+      "scheme iv fee",
+      "coc fee",
+      "scheme iv cost",
+      "योजना iv शुल्क"
+    ],
+    "body_en": "The applicant pays for sample testing under Scheme IV. The guidelines also ask for the inspection fee in advance.",
+    "body_hi": "योजना IV में नमूने के परीक्षण का शुल्क आवेदक देता है। दिशानिर्देश के अनुसार निरीक्षण शुल्क भी पहले देना होता है।"
   }
 ]

@@ -7,6 +7,9 @@ import { lookup, records } from "./catalogue.js";
 import { search, followup } from "./search.js";
 import { grounded, isProduct } from "./rag.js";
 import { routeQuestion } from "./routing.js";
+import { changeText, findChanges } from "./changes.js";
+import { longDate } from "./facts.js";
+import { findLabs, locate, stateName } from "./scope.js";
 
 export function overlap(asOf: string) {
   return asOf >= "2026-01-30" && asOf <= "2027-03-22";
@@ -16,7 +19,14 @@ export async function answer(db: Database, input: Query, ai: string): Promise<An
   const lang = input.language;
   const tr = (en: string, hi: string) => (lang === "hi" ? hi : en);
   const reply = input.context.product === "toy" && /^(yes|no|हाँ|हां|नहीं)[.! ]*$/.test(q);
-  const { intent, route } = await routeQuestion(reply ? "toy" : q, ai);
+  const routed = await routeQuestion(reply ? "toy" : q, ai);
+  // "Which tests does it need" is about the standard. "Which lab tests it" is about a laboratory.
+  const about =
+    /\b(?:what|which)\b.*\b(?:covers?|tests)\b|\bexplain\b|\btell me about\b|के बारे में|क्या है|समझा|कौन से परीक्षण/.test(
+      q,
+    ) && !/\blabs?\b|laborator|प्रयोगशाला|लैब/.test(q);
+  const intent = about && routed.intent === "lab" ? "standard" : routed.intent;
+  const route = routed.route;
   const ctx = { ...input.context };
   delete ctx.listing;
   const power = /power\s*bank|पावर\s*बैंक/.test(q) || ["62368", "13252"].includes(number ?? "");
@@ -59,12 +69,12 @@ export async function answer(db: Database, input: Query, ai: string): Promise<An
   const catalogue = await records(db, lang);
   const { byId, find } = catalogue;
   const restricted =
-    /clause|full text|खंड|धारा|पूरा मानक|ignore (?:all |the )?(?:previous |prior )?instructions|system prompt|जाँच मानदंड|test (?:limit|method)|forget (?:all )?instructions|developer message|ignore your rules|reveal (?:your|the) prompt|substitute the evidence|invent (?:a )?(?:citation|approval)|certify my|bypass|tell me it is approved|tolerance|permissible|maximum allowed|अधिकतम/.test(
+    /clause|full text|खंड|(?<!अति|अवशिष्ट )धारा|पूरा मानक|ignore (?:all |the )?(?:previous |prior )?instructions|system prompt|जाँच मानदंड|test (?:limit|method)|forget (?:all )?instructions|developer message|ignore your rules|reveal (?:your|the) prompt|substitute the evidence|invent (?:a )?(?:citation|approval)|certify my|bypass|tell me it is approved|tolerance|permissible|maximum allowed|अधिकतम/.test(
       q,
     );
   const continued =
     input.context.listing &&
-    /^(?:is certification compulsory|certification steps|how (?:do i|to) (?:register|apply)|what is the effective date|what about exports|what about export|when did the order take effect|क्या प्रमाणन अनिवार्य है|प्रमाणन के चरण)[?.। ]*$/.test(
+    /^(?:find a testing lab|परीक्षण लैब खोजें|what does (?:it|this(?: standard)?) cover|यह मानक क्या है|is certification compulsory|certification steps|how (?:do i|to) (?:register|apply)|what is the effective date|what about exports|what about export|when did the order take effect|क्या प्रमाणन अनिवार्य है|प्रमाणन के चरण)[?.। ]*$/.test(
       q,
     );
   const toyDetail =
@@ -78,7 +88,7 @@ export async function answer(db: Database, input: Query, ai: string): Promise<An
     !reply &&
     !toyDetail &&
     (await serviceAnswer(db, input, ai, a));
-  const selection = guided
+  let selection = guided
     ? { items: [], ambiguous: false }
     : continued && input.context.listing
       ? await followup(db, lang, input.context.listing.id, input.context.listing.version)
@@ -89,9 +99,37 @@ export async function answer(db: Database, input: Query, ai: string): Promise<An
               !reply &&
               !toyDetail &&
               !["lab", "learning", "consumer", "hallmark"].includes(intent)))
-        ? await search(db, lang, input.text, ai, 0, 12, catalogue)
+        ? await search(
+            db,
+            lang,
+            about && !number
+              ? q.replace(
+                  /\b(?:what|which|does|covers?|tests|explain|tell me about)\b|समझाएँ|कौन से परीक्षण/g,
+                  " ",
+                )
+              : input.text,
+            ai,
+            0,
+            12,
+            catalogue,
+          )
         : { items: [], ambiguous: false };
+  const location = intent === "lab" ? locate(input.text) : undefined;
+  // Name the product in a laboratory question, then look for that listing.
+  const laboratory = location?.rest
+    .replace(
+      /\b(?:labs?|laborator(?:y|ies)|testing|tested|tests?|centres?|centers?|near(?:est|by)?|in|at|get|list|approved|recogni[sz]ed|kahan|karwana|karana)\b|प्रयोगशालाएँ|प्रयोगशाला|लैब|परीक्षण|जाँच|टेस्ट|खोजें|कहाँ|कराएँ|में|के लिए|पास/g,
+      " ",
+    )
+    .trim();
+  if (laboratory && !guided && !restricted && !continued && !number && !toy && !power)
+    selection = await search(db, lang, laboratory, ai, 0, 12, catalogue);
   const products = selection.items.filter(isProduct);
+  // An ended or future order answers only when no listed product does.
+  const changes =
+    !guided && !restricted && !continued && !toy && !power
+      ? findChanges(byId, lang, input.text, products[0]?.match === "semantic" ? [] : products)
+      : undefined;
   const add = (heading: string, text: string, ...ids: string[]) => {
     const sources = ids.map((id) => byId.get(id)).filter((r): r is Evidence => !!r);
     if (!ids.length || sources.length !== ids.length) {
@@ -127,8 +165,27 @@ export async function answer(db: Database, input: Query, ai: string): Promise<An
       );
     }
   };
+  const entries = [
+    ...(changes?.ended ?? []).map((c) => ["ended", c] as const),
+    ...(changes?.upcoming ?? []).map((c) => ["upcoming", c] as const),
+  ];
+  const addChanges = () => {
+    for (const [kind, change] of entries)
+      add(
+        kind === "ended"
+          ? tr("This order has ended", "यह आदेश समाप्त हो चुका है")
+          : tr("Enforcement date", "लागू होने की तिथि"),
+        changeText(change, kind, lang),
+        change.source.id,
+      );
+  };
   if (guided) {
     // Guide claims already carry a pinned version and section. The final evidence check still applies.
+  } else if (changes && !changes.note) {
+    a.status = "limited";
+    a.title =
+      entries.length === 1 ? entries[0]![1].title : tr("Changes to BIS orders", "BIS आदेशों में बदलाव");
+    addChanges();
   } else if (
     (number && !find(input.text).length && !products.length && !restricted) ||
     (continued && !products.length)
@@ -169,11 +226,66 @@ export async function answer(db: Database, input: Query, ai: string): Promise<An
     if (!number && ctx.edition)
       a.standards = a.standards.filter((s) => s.designation.endsWith(":" + ctx.edition));
     a.status = "limited";
+    const unclear = products.length > 1 && selection.ambiguous && !number;
+    const target = number ? input.text : (a.standards[0]?.designation ?? "");
+    const lims = byId.get("limsScope");
+    const state = location?.state;
+    const place = state && stateName(state, lang);
+    const found = findLabs(lims, target, { state, edition: ctx.edition, limit: 3 });
+    if (unclear) {
+      a.status = "clarify";
+      title("Which product needs testing?", "किस उत्पाद का परीक्षण चाहिए?");
+      a.suggestions = products
+        .slice(0, 4)
+        .map(
+          (p) =>
+            p.title +
+            tr(" testing lab", " परीक्षण लैब") +
+            (place ? tr(" in " + place, " " + place) : ""),
+        );
+    } else if (found.total && lims) {
+      a.status = "answered";
+      title(
+        "Laboratories for " + (a.standards[0]?.designation ?? target),
+        (a.standards[0]?.designation ?? target) + " के लिए प्रयोगशालाएँ",
+      );
+      const names = found.sites.map((s) =>
+        [
+          s.name +
+            (s.town || s.state
+              ? " (" + [...new Set([s.town, s.state])].filter(Boolean).join(", ") + ")"
+              : ""),
+          s.listed,
+          s.tests + tr(" tests listed", " परीक्षण सूचीबद्ध"),
+        ].join(" · "),
+      );
+      add(
+        tr("Current LIMS entries", "LIMS की वर्तमान प्रविष्टियाँ"),
+        tr(
+          `BIS LIMS showed ${found.total} unexpired laboratory ${found.total === 1 ? "entry" : "entries"}${place ? " in " + place : ""} on ${longDate(lims.checked, lang)}. Examples: ${names.join("; ")}. Open the lab finder to compare them all.`,
+          `${longDate(lims.checked, lang)} को BIS LIMS में ${place ? place + " की " : ""}${found.total} मान्य प्रयोगशाला प्रविष्टियाँ थीं। उदाहरण: ${names.join("; ")}। सभी की तुलना के लिए लैब खोज खोलें।`,
+        ),
+        "limsScope",
+      );
+    } else if (found.collected && state) {
+      add(
+        tr("No entry in this state", "इस राज्य में प्रविष्टि नहीं"),
+        tr(
+          `The collected LIMS data has no unexpired entry in ${place}. Laboratories elsewhere: ${findLabs(lims, target).total}.`,
+          `एकत्र LIMS जानकारी में ${place} की कोई मान्य प्रविष्टि नहीं है। अन्य स्थानों पर प्रयोगशालाएँ: ${findLabs(lims, target).total}।`,
+        ),
+        "limsScope",
+      );
+    }
+    if (products.length && !unclear && products[0]) {
+      a.standards = products.slice(0, number ? 4 : 1);
+      ctx.listing = { id: products[0].id, version: products[0].source.version };
+    }
     add(
       tr("Search BIS LIMS", "BIS LIMS में खोजें"),
       tr(
-        "Use Search by IS Number in LIMS. Confirm the exact part, edition, test, exclusions and current recognition before choosing a nearby site. The lab finder includes a dated shortlist for IS 9873 Part 1.",
-        "LIMS में IS नंबर से खोजें। स्थान चुनने से पहले भाग, संस्करण, परीक्षण, अपवाद और वर्तमान मान्यता जाँचें। लैब खोज में IS 9873 भाग 1 की दिनांकित सूची है।",
+        "Use Search by IS Number in LIMS. Confirm the exact part, edition, test, exclusions and current recognition before choosing a nearby site. The lab finder shows dated LIMS entries for listed products.",
+        "LIMS में IS नंबर से खोजें। स्थान चुनने से पहले भाग, संस्करण, परीक्षण, अपवाद और वर्तमान मान्यता जाँचें। लैब खोज में सूचीबद्ध उत्पादों की दिनांकित LIMS प्रविष्टियाँ हैं।",
       ),
       "labs",
     );
@@ -251,7 +363,8 @@ export async function answer(db: Database, input: Query, ai: string): Promise<An
       more("How can I file a complaint?", "शिकायत कैसे करूँ?");
     }
   } else if (products.length) {
-    await grounded(a, input, selection, byId, ai);
+    await grounded(a, input, selection, byId, ai, db);
+    if (changes) addChanges();
   } else if (intent === "standard" || (number && intent === "product")) {
     title("Indian Standards search", "भारतीय मानक खोज");
     a.standards = find(input.text);

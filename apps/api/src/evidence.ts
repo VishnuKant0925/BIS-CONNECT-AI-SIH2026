@@ -1,5 +1,6 @@
 import { productClaims } from "./rag.js";
-import type { Answer, Evidence } from "@bis/contracts";
+import { listingKey, type Answer, type Evidence } from "@bis/contracts";
+import { aboutText, noticeText, productFacts } from "./facts.js";
 import type { Sql } from "./db.js";
 
 function permitted(ref: Evidence) {
@@ -66,6 +67,27 @@ export async function validateClaims(s: Sql, a: Answer) {
         !productClaims(top, a.language).includes(claim.text)
       )
         return false;
+      // Every other statement drawn from the listing is rebuilt from stored facts and compared.
+      const drawn = a.blocks
+        .slice(1)
+        .filter((b) => b.sources.some((c) => c.id.startsWith("products")));
+      if (drawn.length) {
+        const facts = await productFacts(s, top);
+        const allowed = [
+          facts?.notice ? noticeText(facts.notice, a.language) : undefined,
+          aboutText(top, facts, undefined, a.language).text,
+        ];
+        for (const block of drawn) {
+          const lims = block.sources.find((c) => c.id === "limsScope");
+          if (
+            block.sources.some((c) => c !== lims && c.locator !== top.source.locator) ||
+            !(lims
+              ? aboutText(top, facts, lims, a.language).text === block.text
+              : allowed.includes(block.text))
+          )
+            return false;
+        }
+      }
     }
     const evidence = await s.rows<{
       source_id: string;
@@ -78,9 +100,7 @@ export async function validateClaims(s: Sql, a: Answer) {
      WHERE (p.source_id,p.serial) IN (SELECT src,num FROM jsonb_to_recordset($2::jsonb) AS k(src text,num int))`,
       [
         a.language,
-        JSON.stringify(
-          products.map((p) => ({ src: p.source.id, num: Number(p.id.replace(/^I+/, "")) })),
-        ),
+        JSON.stringify(products.map((p) => ({ src: p.source.id, num: listingKey(p.id).row }))),
       ],
     );
     if (

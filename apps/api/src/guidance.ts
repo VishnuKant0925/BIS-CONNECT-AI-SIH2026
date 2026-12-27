@@ -39,13 +39,28 @@ export async function serviceAnswer(db: Sql, query: Query, ai: string, a: Answer
  1-(g.embedding <=> $2::vector) AS similarity
  FROM service_guides g JOIN active_evidence s ON s.id=g.source_id AND s.version=g.version
  WHERE g.model=$3`;
-  const direct = await db.rows<Card>(
-    base +
+  const found = await db.rows<Card & { hits: string[] }>(
+    base.replace(
+      "g.phrases[1] AS suggestion,",
+      `g.phrases[1] AS suggestion,
+ ARRAY(SELECT phrase FROM unnest(g.phrases) AS phrase WHERE strpos($4,' '||phrase||' ')>0) AS hits,`,
+    ) +
       `
  AND EXISTS(SELECT 1 FROM unnest(g.phrases) AS phrase WHERE strpos($4,' '||phrase||' ')>0)
- ORDER BY g.slug LIMIT 3`,
+ ORDER BY g.slug LIMIT 12`,
     [query.language, null, encoderId, input],
   );
+  // "Incomplete technical file" also contains "technical file". The longer phrase is meant.
+  const direct = found
+    .filter((card) =>
+      card.hits.some(
+        (hit) =>
+          !found.some((other) =>
+            other.hits.some((h) => h.length > hit.length && phrase(h).includes(phrase(hit))),
+          ),
+      ),
+    )
+    .slice(0, 3);
   if (!direct.length) {
     if (!service.test(input)) return false;
     const v = await embed(ai, input);

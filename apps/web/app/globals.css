@@ -578,7 +578,7 @@ input {
 .review .block {
   margin: 0;
 }
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   nav {
     display: none;
   }
@@ -836,4 +836,66 @@ footer .wrap > div {
   margin-top: 18px;
   font-weight: 700;
   color: var(--blue);
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.step input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--blue);
+}
+.phase h3,
+.casePanel h3 {
+  font-size: 16px;
+  font-weight: 750;
+  margin: 20px 0 10px;
+}
+.answerTools {
+  margin-bottom: 0;
+}
+.turn {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+.turn summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.turn summary small {
+  display: block;
+}
+.insights {
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+.insights th,
+.insights td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px 8px 0;
+}
+.prompts + .filters {
+  margin-top: 22px;
+}
+.changes {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+.changes small {
+  display: block;
+  color: var(--muted);
+}
+.labSite p {
+  margin: 6px 0;
+}
+.labFinder {
+  margin-top: 26px;
 }

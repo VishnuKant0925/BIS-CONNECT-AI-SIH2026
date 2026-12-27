@@ -27,9 +27,24 @@ export const guideSources = {
     "BIS hallmarking questions",
     "https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en",
   ],
+  overview: [
+    "guideSchemes",
+    "BIS compulsory certification overview",
+    "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/?lang=en",
+  ],
+  schemex: [
+    "guideSchemex",
+    "BIS Scheme X FAQ",
+    "https://www.bis.gov.in/scheme-x-certification/faq-scheme-x-certification/?lang=en",
+  ],
+  coc: [
+    "guideCoc",
+    "BIS Scheme IV guidelines",
+    "https://www.bis.gov.in/wp-content/uploads/2021/03/Grant-of-CoC-Guidelines.pdf",
+  ],
 } as const;
 const sha = z.string().regex(/^[a-f0-9]{64}$/);
-const page = z.enum(["products", "registration", "fmcs", "hallmark"]);
+const page = z.enum(["products", "registration", "fmcs", "hallmark", "overview", "schemex", "coc"]);
 const label = z.string().min(2).max(140);
 const body = z.string().min(10).max(600);
 const entries = z
@@ -72,9 +87,10 @@ export async function seedGuides(s: Sql, local: boolean) {
     const [id, title, url] = guideSources[source];
     const cards = rows.filter((row) => row.source === source);
     if (url !== m.urls[source] || !cards.length) throw Error("Unrecognised guide source");
-    const existing = await s.rows<{ version: number }>("SELECT version FROM sources WHERE id=$1", [
-      id,
-    ]);
+    const existing = await s.rows<{ latest: number }>(
+      "SELECT max(version)::int AS latest FROM source_versions WHERE source_id=$1 HAVING count(*)>0",
+      [id],
+    );
     const prior = await s.rows<{ release_digest: string }>(
       "SELECT release_digest FROM service_guides WHERE source_id=$1 AND version=$2",
       [id, m.version],
@@ -84,8 +100,8 @@ export async function seedGuides(s: Sql, local: boolean) {
         throw Error("Immutable guide release changed");
       continue;
     }
-    if (existing[0] && existing[0].version + 1 !== m.version)
-      throw Error("Expected next guide release");
+    if (existing[0] && m.version <= existing[0].latest)
+      throw Error("Expected a newer guide release");
     if (!existing.length)
       await s.rows("INSERT INTO sources VALUES ($1,$2,$3,$4)", [
         id,

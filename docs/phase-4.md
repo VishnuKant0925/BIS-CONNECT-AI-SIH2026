@@ -4,7 +4,7 @@
 
 ## Workstation and reproducible checks
 
-Use the Node and Python versions in the README. On Windows use `npm.cmd`. The preview command retains the isolated local catalogue under `.local/preview-phase3` so existing users can keep their cases. One process owns each embedded database directory. Stop the preview before browser tests.
+Use the Node and Python versions in the README. On Windows use `npm.cmd`. The preview command keeps an isolated local catalogue under `.local/preview-phase5`. The earlier `.local/preview-phase3` folder is left untouched. One process owns each embedded database directory. Stop the preview before browser tests.
 
 ```sh
 npm ci

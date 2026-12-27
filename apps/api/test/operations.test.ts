@@ -43,7 +43,7 @@ test("runtime role serves grounded answers but cannot replace evidence or remove
     await verifyRuntime(d);
     const a = await answer(d, { language: "en", text: "bike helmet", context: {} }, ai);
     assert.equal(a.standards[0]?.id, "I327");
-    assert.equal((await coverage(d)).guides, 24);
+    assert.equal((await coverage(d)).guides, 47);
     await d.rows(
       "INSERT INTO audit_events(actor,action,subject,reason) VALUES('reviewer','read','test','role rehearsal')",
     );
@@ -62,10 +62,10 @@ test("runtime role serves grounded answers but cannot replace evidence or remove
   }
 });
 test("active counts exclude withdrawn and expired evidence", async () => {
-  assert.equal((await coverage(db)).products, 251);
+  assert.equal((await coverage(db)).products, 712);
   try {
     await db.rows("UPDATE sources SET state='withdrawn' WHERE id='productsII'");
-    assert.equal((await coverage(db)).products, 200);
+    assert.equal((await coverage(db)).products, 646);
   } finally {
     await db.rows("UPDATE sources SET state='published' WHERE id='productsII'");
   }
@@ -79,7 +79,7 @@ test("active counts exclude withdrawn and expired evidence", async () => {
     }),
     /rollback test/,
   );
-  assert.equal((await coverage(db)).guides, 24);
+  assert.equal((await coverage(db)).guides, 47);
 });
 test("two API processes share the same atomic invite budget and omit client data from metrics", async (t) => {
   const a = await listener(),

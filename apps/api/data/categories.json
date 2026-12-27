@@ -1,0 +1,98 @@
+{
+  "building": {
+    "en": "Cement and building materials",
+    "hi": "सीमेंट और भवन सामग्री"
+  },
+  "electrical": {
+    "en": "Electrical fittings, lighting and meters",
+    "hi": "विद्युत फिटिंग, प्रकाश और मीटर"
+  },
+  "battery": {
+    "en": "Batteries",
+    "hi": "बैटरी"
+  },
+  "childcare": {
+    "en": "Baby feeding products",
+    "hi": "शिशु आहार उत्पाद"
+  },
+  "kitchen": {
+    "en": "Kitchen and cooking products",
+    "hi": "रसोई और खाना पकाने के उत्पाद"
+  },
+  "vehicle": {
+    "en": "Vehicle and bicycle products",
+    "hi": "वाहन और साइकिल उत्पाद"
+  },
+  "gas": {
+    "en": "Gas cylinders, valves and hoses",
+    "hi": "गैस सिलेंडर, वाल्व और नली"
+  },
+  "medical": {
+    "en": "Medical and hygiene products",
+    "hi": "चिकित्सा और स्वच्छता उत्पाद"
+  },
+  "steel": {
+    "en": "Steel and iron products",
+    "hi": "इस्पात और लोहे के उत्पाद"
+  },
+  "chemical": {
+    "en": "Chemicals",
+    "hi": "रसायन"
+  },
+  "appliance": {
+    "en": "Appliances, cooling and water treatment",
+    "hi": "घरेलू उपकरण, कूलिंग और जल शोधन"
+  },
+  "glass": {
+    "en": "Glass and laboratory glassware",
+    "hi": "काँच और प्रयोगशाला काँच सामग्री"
+  },
+  "metal": {
+    "en": "Aluminium and copper products",
+    "hi": "एल्युमिनियम और ताँबे के उत्पाद"
+  },
+  "cable": {
+    "en": "Cables",
+    "hi": "केबल"
+  },
+  "packaging": {
+    "en": "Sacks, bags and drums",
+    "hi": "बोरे, बैग और ड्रम"
+  },
+  "hardware": {
+    "en": "Hardware, fasteners and tools",
+    "hi": "हार्डवेयर, फास्टनर और औज़ार"
+  },
+  "paper": {
+    "en": "Paper",
+    "hi": "काग़ज़"
+  },
+  "feed": {
+    "en": "Animal feed",
+    "hi": "पशु आहार"
+  },
+  "footwear": {
+    "en": "Footwear",
+    "hi": "जूते-चप्पल"
+  },
+  "textile": {
+    "en": "Technical textiles and ropes",
+    "hi": "तकनीकी वस्त्र और रस्सियाँ"
+  },
+  "safety": {
+    "en": "Fire and head protection",
+    "hi": "अग्नि और सिर की सुरक्षा"
+  },
+  "wood": {
+    "en": "Wood products and furniture",
+    "hi": "लकड़ी के उत्पाद और फर्नीचर"
+  },
+  "electronics": {
+    "en": "Electronics and IT",
+    "hi": "इलेक्ट्रॉनिक्स और आईटी"
+  },
+  "switchgear": {
+    "en": "Low-voltage switchgear",
+    "hi": "लो वोल्टेज स्विचगियर"
+  }
+}

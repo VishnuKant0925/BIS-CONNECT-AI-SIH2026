@@ -13,10 +13,18 @@ export const intents = z.enum([
   "unknown",
 ]);
 export type Intent = z.infer<typeof intents>;
+export const schemes = z.enum(["I", "II", "IV", "X"]);
+export type Scheme = z.infer<typeof schemes>;
+export const listingId = z.string().regex(/^(?:IV|X|I{1,2})[1-9][0-9]{0,5}$/);
+/** Split an identifier such as "IV2" into its source and row. */
+export function listingKey(id: string) {
+  const [, scheme = "I", row = "0"] = id.match(/^(IV|X|I{1,2})(\d+)$/) ?? [];
+  return { scheme: scheme as Scheme, source: "products" + scheme, row: Number(row) };
+}
 export const facts = z.strictObject({
   listing: z
     .strictObject({
-      id: z.string().regex(/^I{1,2}[1-9][0-9]{0,5}$/),
+      id: listingId,
       version: z.number().int().positive().max(2147483647),
     })
     .optional(),
@@ -47,7 +55,7 @@ export type Standard = {
   title: string;
   source: Evidence;
   match?: "exact" | "hybrid" | "lexical" | "semantic";
-  scheme?: "I" | "II";
+  scheme?: Scheme;
 };
 export type SavedCase = {
   id: string;
@@ -124,4 +132,70 @@ export type Lab = {
   tests: string[];
   coverage: "full" | "partial";
   missing: string[];
+};
+export type OrderNotice = {
+  title: string | null;
+  first: { ref: string; date: string | null };
+  latest: { ref: string; date: string | null } | null;
+  more: number;
+  flags: ("superseded" | "rescinded" | "extended" | "exempted")[];
+};
+export type Category = { id: string; name: string; count: number };
+export type LabSite = {
+  name: string;
+  code: string | null;
+  town: string | null;
+  state: string | null;
+  kind: "recognised" | "bis" | "government";
+  /** The designation and edition exactly as LIMS lists it. */
+  listed: string;
+  edition: string | null;
+  tests: number;
+  exclusions: number;
+  charge: number | null;
+  until: string | null;
+};
+export type LabSearch = {
+  designation: string;
+  source?: Evidence;
+  /** False when this standard is outside the collected data. */
+  collected: boolean;
+  total: number;
+  editions: string[];
+  states: string[];
+  tests: string[];
+  sites: LabSite[];
+};
+export type OrderChange = {
+  designation: string;
+  title: string;
+  date: string;
+  ref?: string;
+  listing?: string;
+  source: Evidence;
+};
+export type OrderChanges = { upcoming: OrderChange[]; ended: OrderChange[] };
+export type RelatedItem = Standard & { relation: "same_standard" | "similar_product" };
+export type PlanStep = {
+  id: string;
+  phase: "prepare" | "apply" | "after";
+  heading: string;
+  text: string;
+  source: Evidence;
+};
+export type Plan = {
+  item: Standard;
+  route: "schemeI" | "schemeII" | "schemeIV" | "schemeX" | "fmcs";
+  /** False when the collection has no reviewed guide for this combination. */
+  covered: boolean;
+  /** Guides that belong to the route but are withdrawn, staged or expired. */
+  unavailable: number;
+  steps: PlanStep[];
+};
+export type Insight = {
+  intent: Intent;
+  total: number;
+  limited: number;
+  clarify: number;
+  reported: number;
 };

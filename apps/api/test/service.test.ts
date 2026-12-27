@@ -138,7 +138,7 @@ async function results(text: string) {
   return (await res.json()) as Answer["standards"];
 }
 test("frozen BIS data and exact part, section and edition matches", async () => {
-  assert.equal((await db.rows("SELECT serial FROM product_index")).length, 251);
+  assert.equal((await db.rows("SELECT serial FROM product_index")).length, 712);
   for (const text of [
     "IS ३०२ भाग २ अनुभाग ७ २०१०",
     "IS 302 (Part 2/Sec 7):2010",
@@ -254,7 +254,7 @@ test("withdrawal, expiry, and version fences remove product evidence", async () 
     assert.deepEqual(await results("IS 2347"), []);
     assert.equal((await ask("Is certification compulsory?", context)).status, "limited");
   } finally {
-    await db.rows("UPDATE source_versions SET checked='2026-12-26' WHERE source_id='productsI'");
+    await db.rows("UPDATE source_versions SET checked='2026-12-27' WHERE source_id='productsI'");
   }
   await db.rows("UPDATE sources SET state='withdrawn' WHERE id='productsI'");
   try {
@@ -367,7 +367,7 @@ test("private cases and review roles require the right account", async () => {
     assert.equal((await call("private/cases", -1)).status, 401);
     const saved = await call("private/cases", 0, {
       listing: "I260",
-      version: 2,
+      version: 3,
       variant: "Personal name",
     });
     assert.equal(saved.status, 201);
@@ -474,7 +474,7 @@ test("every service guide is anchored in English and Hindi without AI", async ()
   const cards = JSON.parse(
     await readFile(new URL("../data/guides.json", import.meta.url), "utf8"),
   ) as Array<{ id: string; locator: string; phrases: string[]; body_en: string; body_hi: string }>;
-  assert.equal(cards.length, 24);
+  assert.equal(cards.length, 47);
   for (const card of cards) {
     for (const language of ["en", "hi"] as const) {
       const text =
@@ -534,7 +534,7 @@ test("review deadlines, controlled staging and withdrawal invalidate stale answe
     {
       action: "stage",
       reason: "Change indexed page",
-      expectedVersion: 1,
+      expectedVersion: 2,
       draft: {
         url: source.url,
         locator: "Test locator",
@@ -547,16 +547,16 @@ test("review deadlines, controlled staging and withdrawal invalidate stale answe
   assert.equal(blocked.status, 409);
   try {
     await db.rows(
-      "UPDATE source_versions SET checked=CURRENT_DATE-76 WHERE source_id='guideProducts' AND version=1",
+      "UPDATE source_versions SET checked=CURRENT_DATE-76 WHERE source_id='guideProducts' AND version=2",
     );
     assert.equal((await reminders(db)).find((r) => r.id === "guideProducts")?.daysLeft, 14);
     await db.rows(
-      "UPDATE source_versions SET checked=CURRENT_DATE-91 WHERE source_id='guideProducts' AND version=1",
+      "UPDATE source_versions SET checked=CURRENT_DATE-91 WHERE source_id='guideProducts' AND version=2",
     );
     assert.equal((await reminders(db)).find((r) => r.id === "guideProducts")?.daysLeft, -1);
     assert.equal((await ask("two factories")).retrieval?.ids.includes("sites") ?? false, false);
     await db.rows(
-      "UPDATE source_versions SET checked=$1 WHERE source_id='guideProducts' AND version=1",
+      "UPDATE source_versions SET checked=$1 WHERE source_id='guideProducts' AND version=2",
       [source.checked],
     );
     await db.rows("UPDATE sources SET state='withdrawn' WHERE id='guideProducts'");
@@ -564,7 +564,7 @@ test("review deadlines, controlled staging and withdrawal invalidate stale answe
     assert.equal((await ask("two factories")).retrieval?.ids.includes("sites") ?? false, false);
   } finally {
     await db.rows(
-      "UPDATE source_versions SET checked=$1 WHERE source_id='guideProducts' AND version=1",
+      "UPDATE source_versions SET checked=$1 WHERE source_id='guideProducts' AND version=2",
       [source.checked],
     );
     await db.rows("UPDATE sources SET state='published' WHERE id='guideProducts'");

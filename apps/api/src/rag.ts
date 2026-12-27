@@ -1,5 +1,8 @@
 import type { Answer, Evidence, Query, Standard } from "@bis/contracts";
 import type { Selection } from "./search.js";
+import type { Sql } from "./db.js";
+import { changeText, upcomingFor } from "./changes.js";
+import { aboutText, noticeText, productFacts } from "./facts.js";
 import { orderEvidence } from "./orders.js";
 import { scrub } from "./vocabulary.js";
 import { z } from "zod";
@@ -52,6 +55,7 @@ export async function grounded(
   selection: Selection,
   sources: Map<string, Evidence>,
   ai: string,
+  db: Sql,
 ) {
   const tr = (en: string, hi: string) => (q.language === "hi" ? hi : en);
   const matches = selection.items.slice(0, 4);
@@ -109,6 +113,28 @@ export async function grounded(
       lower,
     );
   a.status = legal ? "limited" : "answered";
+  const facts = await productFacts(db, top);
+  if (!legal) {
+    const lims = sources.get("limsScope");
+    const about = aboutText(top, facts, lims, q.language);
+    a.blocks.push({
+      heading: tr("About this standard", "इस मानक के बारे में"),
+      text: about.text,
+      sources: about.lab && lims ? [top.source, lims] : [top.source],
+    });
+  } else if (facts?.notice)
+    a.blocks.push({
+      heading: tr("Order on record", "दर्ज आदेश"),
+      text: noticeText(facts.notice, q.language),
+      sources: [top.source],
+    });
+  const change = upcomingFor(sources, q.language, top.id);
+  if (change)
+    a.blocks.push({
+      heading: tr("Enforcement date", "लागू होने की तिथि"),
+      text: changeText(change, "upcoming", q.language),
+      sources: [change.source],
+    });
   if (legal) {
     const history = orderEvidence(top, sources, q);
     if (history) a.blocks.push(history);
@@ -129,7 +155,7 @@ export async function grounded(
           "परीक्षण अनुरोध और प्रयोगशाला चयन के चरणों के लिए सीआरएस पोर्टल देखें।",
         ),
       );
-    else
+    else if (scheme === "I")
       add(
         "apply",
         tr("Licence application", "लाइसेंस आवेदन"),
@@ -147,7 +173,10 @@ export async function grounded(
         "Know Your Standard में संख्या और भाग खोजें। उपयोग से पहले वर्तमान संस्करण और संशोधन जाँचें। इस सूची से अनिवार्यता तय नहीं होती।",
       ),
     );
-    a.suggestions = [tr("Is certification compulsory?", "क्या प्रमाणन अनिवार्य है?")];
+    a.suggestions = [
+      tr("Is certification compulsory?", "क्या प्रमाणन अनिवार्य है?"),
+      tr("Find a testing lab", "परीक्षण लैब खोजें"),
+    ];
   }
 }
 export function isProduct(item: Standard) {

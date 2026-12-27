@@ -24,7 +24,7 @@ try {
   await once(stage, "listening");
   try {
     for (const { id, version } of await db.rows(
-      "SELECT id,version FROM sources WHERE state='staged' AND id IN ('productsI','productsII','guideProducts')",
+      "SELECT id,version FROM sources WHERE state='staged' AND id IN ('productsI','productsII','guideProducts','limsScope')",
     )) {
       const response = await fetch(
         "http://127.0.0.1:" + stage.address().port + "/v1/admin/sources/" + id,
@@ -46,6 +46,11 @@ try {
   assert.deepEqual(
     (await answer(db, { language: "en", text: "two factories", context: {} }, ai)).retrieval.ids,
     ["sites"],
+  );
+  assert.equal(
+    (await answer(db, { language: "en", text: "lab for IS 2347", context: {} }, ai)).blocks[0]
+      .sources[0].id,
+    "limsScope",
   );
   const [release] = await db.rows("SELECT version FROM sources WHERE id='productsI'");
   assert.equal((await search(db, "en", "IS 4151", ai)).items[0].id, "I327");

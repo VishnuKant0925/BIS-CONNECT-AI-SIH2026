@@ -1,11 +1,13 @@
 """Validate public navigation evidence, index only project-authored guide prompts."""
 import argparse
 import base64
+import io
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 import re
 from bs4 import BeautifulSoup
+from pypdf import PdfReader
 from listings import DATA, ROOT, digest, fetch_html
 from weights import MODEL_ID
 
@@ -14,7 +16,19 @@ PAGES = {
     "registration": "https://www.crsbis.in/BIS/registration-page.do",
     "fmcs": "https://www.bis.gov.in/fmcs/certification-process/how-to-apply/?lang=en",
     "hallmark": "https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en",
+    "overview": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/?lang=en",
+    "schemex": "https://www.bis.gov.in/scheme-x-certification/faq-scheme-x-certification/?lang=en",
+    "coc": "https://www.bis.gov.in/wp-content/uploads/2021/03/Grant-of-CoC-Guidelines.pdf",
 }
+MARKERS = {"products": "q ", "schemex": "q"}
+
+
+def page_text(url):
+    if url.endswith(".pdf"):
+        # Read for verification only. The text is never stored.
+        reader = PdfReader(io.BytesIO(fetch_html(url, "application/pdf")))
+        return normalized(" ".join(page.extract_text() for page in reader.pages))
+    return normalized(BeautifulSoup(fetch_html(url), "html.parser").get_text(" ", strip=True))
 
 
 def normalized(value):
@@ -27,7 +41,7 @@ def check(card, text):
         raise ValueError("Evidence anchor missing for " + card["id"])
     if card["locator"].startswith("Q"):
         number = int(card["locator"][1:])
-        marker = "q " if card["source"] == "products" else ""
+        marker = MARKERS.get(card["source"], "")
         pattern = rf"\b{marker}{number} (.*?)(?=\b{marker}{number+1} |$)"
         regions = re.findall(pattern, text)
         if not any(needle in part for part in regions):
@@ -39,10 +53,8 @@ def check(card, text):
 
 def compile_guides(build):
     guides = json.loads((DATA/"guides.json").read_text(encoding="utf8"))
-    def fetch(url):
-        return normalized(BeautifulSoup(fetch_html(url), "html.parser").get_text(" ", strip=True))
     with ThreadPoolExecutor(max_workers=3) as pool:
-        pages = dict(zip(PAGES, pool.map(fetch, PAGES.values())))
+        pages = dict(zip(PAGES, pool.map(page_text, PAGES.values())))
     proofs = {}
     errors = []
     for card in guides:
